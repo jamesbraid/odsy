@@ -165,7 +165,7 @@ None of those six has a mask that touches bit 18 (their masks cover only the 0x3
 
 Outside image transfers the context's word 4 never carries bit 14: every step saves the word and puts it back at exit, and the texture-object merge (`__glOdysseyValidateTextureState`, 0xd9d2cd8, mask `0x007c0001`) takes only bits 22:18 and 0 from the context's copy and the rest from the object, whose word has no bit 14 writer (the object's word at +0xb4 is stored only by the wrap, filter, offset-flag and activation setters, which edit bits 28, 25:23, 17, 13:8 and 7:1).
 
-*Software expectation.* Every draw the library sends is consistent with refusing bit 14 without bit 18, and equally with accepting it. **Unknown** what the board does with bit 14, or with bit 18, in a sampler word: no shipped software or published source depends on it (route: a board measurement). *Test:* run a convolution step's word sequence (bit 14, bit 28 and bit 18 from the default block) and check the draw completes.
+*Inferred from shipped software.* Every draw the library sends is consistent with refusing bit 14 without bit 18, and equally with accepting it. **Unknown** what the board does with bit 14, or with bit 18, in a sampler word: no shipped software or published source depends on it (route: a board measurement). *Test:* run a convolution step's word sequence (bit 14, bit 28 and bit 18 from the default block) and check the draw completes.
 
 ## Placement of stored-border levels and 3D slices, at any size
 
@@ -203,7 +203,7 @@ Short answer: **unknown: no shipped software or published source depends on it.*
 
 **Detail levels.** **Established:** the detail-level loop (0xd9d2254 to 0xd9d2478) uses the ordinary rule for the same object: `(W + 15) >> 4` rounded up to even, with no ICC test, no border term and no halving (0xd9d242c to 0xd9d2458), and stores the level's format index in bits 25:20 as the primary loop does (0xd9d23d8 to 0xd9d23ec). So one ICC object is described to the board with a half-width pitch for its primary levels and a full-width one for its detail levels. That the board reads the two consistently is **unknown** **Test that settles it:** a published description of how the texture unit forms an ICC level's row length from the pitch field; with one board rule for index 48 and 49 they cannot both describe the same density.
 
-*Software expectation.* The library treats an ICC level as ordinary 2-byte (index 48) or 4-byte (index 49) elements, with a row length of the pitch the descriptor carries, and expects the same layout for upload and sample; it never sends the published block layout. *Test:* upload an 8 by 8 level of index 48 through a class 14 destination and sample texel (5, 3): the sample must come from the same address as the texel uploaded at (5, 3); a board that used a different row stride for the upload and the sample would fail.
+*Inferred from shipped software.* The library treats an ICC level as ordinary 2-byte (index 48) or 4-byte (index 49) elements, with a row length of the pitch the descriptor carries, and expects the same layout for upload and sample; it never sends the published block layout. *Test:* upload an 8 by 8 level of index 48 through a class 14 destination and sample texel (5, 3): the sample must come from the same address as the texel uploaded at (5, 3); a board that used a different row stride for the upload and the sample would fail.
 
 ## The offset code (level word 1 bits 28:26) and the offset flag pair
 

@@ -1,7 +1,7 @@
 <!-- generated from devices/buzz/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 4 -->
-<!-- input sha256 942c05615dd7109ad399308248ce3e0c23fa9823f0c927c2f129bf3c24becd17 -->
+<!-- input sha256 17150079454b41dc09e3087c653121d30f28a2498537ee1c6308c934f779fa07 -->
 
 # VPro (Odyssey) "Buzz" graphics ASIC: command and image
 
@@ -405,7 +405,7 @@ Write header type code (bits 8:5).
 | `CMD_REGION_BLOCK_3` | 0x13c2b | established | odsy binary analysis of the shipped GL library and kernel command senders | sixteen operands |
 | `CMD_REGION_ONE_BLOCK` | 0x13c38 | established | odsy binary analysis of the shipped GL library and kernel command senders | sixteen operands |
 | `CMD_SCREEN_MASK` | 0x1204b | established | odsy binary analysis of the shipped GL library and kernel command senders | word; eight operands: four min/max pairs, x in 23:12 and y in 11:0, role inferred |
-| `CMD_STENCIL_CONTROL` | 0x1041f | established | odsy binary analysis of the shipped GL library and kernel command senders | formerly CMD_BLK_01F. stencil control: mask 15:8, reference 7:0, function 27:25, fail, depth-fail and pass operations in 24:22, 21:19 and 18:16 (software expectation, see Stencil in raster-reference.md); one operand |
+| `CMD_STENCIL_CONTROL` | 0x1041f | established | odsy binary analysis of the shipped GL library and kernel command senders | formerly CMD_BLK_01F. stencil control: mask 15:8, reference 7:0, function 27:25, fail, depth-fail and pass operations in 24:22, 21:19 and 18:16 (inferred from shipped software, see Stencil in raster-reference.md); one operand |
 | `CMD_STIPPLE_MODE` | 0x1043f | established | odsy binary analysis of the shipped GL library and kernel command senders | word; the operand's meaning is unknown |
 | `CMD_STIPPLE_ROWS_HI` | 0x13c4e | established | odsy binary analysis of the shipped GL library and kernel command senders | sixteen operands: rows 31 down to 16 of the 32 by 32 polygon stipple |
 | `CMD_STIPPLE_ROWS_LO` | 0x13c4f | established | odsy binary analysis of the shipped GL library and kernel command senders | sixteen operands: rows 15 down to 0 |

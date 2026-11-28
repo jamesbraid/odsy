@@ -2,7 +2,7 @@
 
 Question: for a VPro (Odyssey) format with two fields to a frame, such as `1920x1200_30f`, does the board raise its retrace interrupt, and does the counter that `glXGetVideoSyncSGI` returns advance, once per field or once per frame? A model that raised one per field made a 30 frame-per-second clip play at double speed.
 
-Release IRIX 6.5.30m. Kernel objects `usr/cpu/sysgen/IP30boot/odyssey.a(odsy_retrace.o)`, `usr/cpu/sysgen/IP35boot/odyssey.a(odsy_retrace.o)`, `usr/cpu/sysgen/IP30boot/rrm.o`; library `usr/gfx/arch/IP30ODSY64/libGL.so`; X module `usr/lib/X11/dyDDX/odyssey.so`; format file `usr/gfx/ucode/ODSY/vof/1920x1200_30f.vfo`; compiler rules `usr/gfx/ucode/vfc/rules/VPro_Board.def`. The line-table decode is `tools/vfo_line_tables.py`, which reads all 71 files of `usr/gfx/ucode/ODSY/vof/`. Offsets are in the member or image named. Ratings: established, observed, software expectation, inferred, approximation, unknown. Nothing here is observed: no board was read.
+Release IRIX 6.5.30m. Kernel objects `usr/cpu/sysgen/IP30boot/odyssey.a(odsy_retrace.o)`, `usr/cpu/sysgen/IP35boot/odyssey.a(odsy_retrace.o)`, `usr/cpu/sysgen/IP30boot/rrm.o`; library `usr/gfx/arch/IP30ODSY64/libGL.so`; X module `usr/lib/X11/dyDDX/odyssey.so`; format file `usr/gfx/ucode/ODSY/vof/1920x1200_30f.vfo`; compiler rules `usr/gfx/ucode/vfc/rules/VPro_Board.def`. The line-table decode is `tools/vfo_line_tables.py`, which reads all 71 files of `usr/gfx/ucode/ODSY/vof/`. Offsets are in the member or image named. Ratings: established, inferred, unknown. Nothing here is observed: no board was read.
 
 ## Answers
 
@@ -13,7 +13,7 @@ Release IRIX 6.5.30m. Kernel objects `usr/cpu/sysgen/IP30boot/odyssey.a(odsy_ret
 | 2b | The kernel cannot tell a field interrupt from a frame interrupt, so the interrupt rate is whatever the board's timing program makes it. The compiled tables of all 71 shipped format files carry `VINT` exactly once per frame, never once per field (section 3a). If `VINT` is the retrace interrupt, `1920x1200_30f` raises 29.9 a second and so does the counter, and the interlaced `1920x1080_30i` raises 30, not 60. | established (the pulse count and position); the rate follows only if 2c holds |
 | 2c | `VINT` is what raises the retrace interrupt (source 3). The name, the once-per-frame pulse and the VPro guide's per-frame counter agree, and the other once-per-frame output is named for the swap-ready pin. No register write routes a generator output to an interrupt source, and no shipped software or document states the wiring (section 3b). | inferred, weakly; the wiring itself is unknown |
 | 2d | `VINT` is bit 0 of the low byte of every timed line-table entry (generator output A14, signal index 14): high from the start of line 1 to the start of line 2 of each frame. | established (arithmetic: the compiled edges match the compiler rules to the pixel) |
-| 3 | The two manuals state the counter, not the interrupt. The VPro guide (full frame) agrees with the shipped format rules read as in 2b; the OpenGL guide's generic per-retrace text does not address a progressive two-field format. | software expectation (manuals), inferred (match) |
+| 3 | The two manuals state the counter, not the interrupt. The VPro guide (full frame) agrees with the shipped format rules read as in 2b; the OpenGL guide's generic per-retrace text does not address a progressive two-field format. | inferred (manuals), inferred (match) |
 
 ## 1. What kind of format `1920x1200_30f` is
 
@@ -78,8 +78,8 @@ Taken together, 2c is **inferred**, not read. For: the rules name one output for
 
 Both were read in the Library by document number (`tools/library-pdf text`).
 
-- 007-4271-001 (VPro porting guide), printed p.32, row "SGI video sync": the counter "is incremented upon the completion of the display of each full frame of video data", and for an interlaced monitor this is "typically the rate of displaying both the even and odd fields of a frame". **software expectation**, VPro-titled, per full frame. It matches section 2 (a counter per interrupt) plus section 3 (the interrupt per frame).
-- 007-2392-003 (OpenGL on Silicon Graphics systems), printed p.288, "SGI_video_sync": "incremented upon each vertical retrace", and for an interlaced monitor "the synchronization is actually with the field rate instead". **software expectation**, platform-generic text. It does not address a progressive two-field format: counted per vertical retrace as the monitor sees it, `1920x1200_30f` would give 59.8 a second, counted per frame 29.9. The two manuals therefore disagree only if the interlaced sentences are carried over to formats like this one. Neither speaks of the interrupt itself.
+- 007-4271-001 (VPro porting guide), printed p.32, row "SGI video sync": the counter "is incremented upon the completion of the display of each full frame of video data", and for an interlaced monitor this is "typically the rate of displaying both the even and odd fields of a frame". **inferred**, VPro-titled, per full frame. It matches section 2 (a counter per interrupt) plus section 3 (the interrupt per frame).
+- 007-2392-003 (OpenGL on Silicon Graphics systems), printed p.288, "SGI_video_sync": "incremented upon each vertical retrace", and for an interlaced monitor "the synchronization is actually with the field rate instead". **inferred**, platform-generic text. It does not address a progressive two-field format: counted per vertical retrace as the monitor sees it, `1920x1200_30f` would give 59.8 a second, counted per frame 29.9. The two manuals therefore disagree only if the interlaced sentences are carried over to formats like this one. Neither speaks of the interrupt itself.
 
 ## What is unknown, and what would settle it
 
