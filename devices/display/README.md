@@ -59,7 +59,7 @@ Clock part identity (pass 12):
 2. write 0x2b00 = +208 & 7. Read the host-interface control word back through the register window (board +0x233804), put +212 & 7 into bits 14:12 and +216 & 7 into bits 17:15, and write 0x2700 with bit 18 clear.
 3. write 0x27cc = 0 (the genlock word is cleared before the clock changes).
 4. Program the clock part on the option two-wire port (record +0xb408), eight register writes. With the record's variant word (+292) at 0 or below: device 0x26, registers 5, 4, 2, 3, 0, 1, 7, 6 from the low bytes of +96 to +124 in that order, then register 8 = 90 (reset). Above 0: device 0x58, registers 0 to 7 from +128 to +156. **A failed write logs one severity-1 message naming the register, skips the remaining clock writes (including the reset write) and carries on with step 5**; the mode set is not abandoned.
-5. Wait 100 ms (`odsy_usdelay(100000)`). Level 13.
+5. Wait 100 ms (`odsy_usdelay(100000)`). Level 13; a timeout here returns 16 (see below).
 6. write 0x2700 again with bit 18 set (the clock is now running), then write 0x2481 = 1.
 7. Clear the two table areas: 128 zero words at 0x2400 and 1024 zero words at 0x2000, then send the caller's frame table (header at 0x2400) and line table (header at 0x2000), four 16-bit entries to a doubleword, waiting for level 0 every 64 entries ([frame and line tables](#frame-and-line-tables)).
 8. Level 15, then level 3. write 0x2802 = +176 and 0x2803 = +180 (twice the width in 0x2802 when +200 bit 4 is set on a two-channel board, with the record's second-channel flag at +302 set), 0x2804 = +200 & 3, 0x2805 = the record's second-channel flag (+302), 0x2806 = +200 & 0x20, 0x2929 = +200 & 0x20.
