@@ -5,8 +5,7 @@ What the RE corpus and the manuals show about the arithmetic BUZZ itself uses, o
 ## Grades
 
 - **established**: read from a shipped binary, a published document or a measurement on a real V10, with the source named. A row says "(simulator)" when the only basis is a frame stored by the vendor's C simulator of the board, which [raster.md](raster.md) explains is the diagnostics' expected value, not a board capture. Such a fact is established for the simulator and, for the board, no better than **inferred**; the row gives both.
-- **software expectation**: what the shipped driver encodes or assumes (a register layout, a clamp, a conversion). It shows what software sends, not what the board does with it.
-- **inferred**: a reasoned reading, or a partial fit. The row gives the reasoning.
+- **inferred**: a reasoned reading, a partial fit, or what the shipped driver encodes or assumes (a register layout, a clamp, a conversion). The last shows what software sends, not what the board does with it. The row gives the reasoning.
 - **unknown**: no held evidence.
 
 Clean-room note: every row rests on shipped binaries (6.5.30m N32 `libGLcore.so` and the kernel driver, with their line tables), the diagnostics package, published patents and manuals, and V10 and simulator runs recorded in this repository. No row rests on the 6.5.7 source readings that some pages cite (the pixel-mode block and frame-buffer layout in [measured.md](measured.md)), and no IRIX source was opened for this page. "Source line" in the cited pages means the line table of the 6.5.30m binary.
@@ -39,12 +38,12 @@ So: f32 is supported for host input, transform and depth. For colour the publish
 | Vertex snap and setup | established (simulator), inferred (board) | Window x, y truncate toward minus infinity to 1/256; separated only by `checkr3d.sml` (rounding moves 5 px). Driver reports GL_SUBPIXEL_BITS 3, which conflicts | A frame with vertices between 1/256 steps, or a V10 readback of a sub-pixel-offset primitive |
 | Edge and tie rule | established (simulator) for centre sampling; unknown for ties | Triangles light pixels whose centre is inside; no stored frame has a centre on an edge; patent says one owner per shared subpixel | The edge-tie test in [raster.md](raster.md), on a V10 |
 | Colour and alpha interpolation | inferred | Perspective-correct, 12-bit modules; stored as floor(256 c); exact arithmetic unknown (1070 px residue) | Fit the three-vertex frames against patent forms; vendor simulator constants; capture |
-| Depth interpolation and store | inferred (interpolation); established (software expectation) for the word | Float, perspective-corrected, eye-linear; host reads 24-bit exponent/mantissa word; board rounding unknown | A depth-test frame, or a V10 clear/draw/readback at a depth that needs rounding |
-| Stencil | software expectation (layout corroborated by stream values) | One block carries function, reference, mask and three ops; stencil is 8 bits beside 24-bit depth; no arithmetic shown | V10 test of INCR/DECR at 255/0 and INVERT with masks |
+| Depth interpolation and store | inferred (interpolation); inferred from shipped software for the word | Float, perspective-corrected, eye-linear; host reads 24-bit exponent/mantissa word; board rounding unknown | A depth-test frame, or a V10 clear/draw/readback at a depth that needs rounding |
+| Stencil | inferred from shipped software (layout corroborated by stream values) | One block carries function, reference, mask and three ops; stencil is 8 bits beside 24-bit depth; no arithmetic shown | V10 test of INCR/DECR at 255/0 and INVERT with masks |
 | Alpha test | established (simulator) for the comparisons; inferred for precision | Eight comparisons act as GL; reference is 12 bits, compared in 12-bit steps rather than divided by 4095 | A frame with alpha within 1/256 of the reference |
 | Blending arithmetic | inferred | 12 bits per component, 12-bit constant colour; AA frames fit source-over on all four bytes; rounding unknown | V10 blendtest readback with chosen values; blend diagnostic frames |
 | Logic ops | inferred | Bitwise over the whole 32-bit word, alpha included; selected by blend bit 17 with equation 5 in the diagnostics | Same frame fixed by the colour residue; a V10 XOR test |
-| Fog | software expectation (form); unknown (arithmetic) | Computed, not tabulated: a cubic through four 12-bit control values (8 fraction bits) over eye distance; scale is a depth-format float | A fogged V10 readback; any microcode or raster reading of block 0x01a |
+| Fog | inferred from shipped software (form); unknown (arithmetic) | Computed, not tabulated: a cubic through four 12-bit control values (8 fraction bits) over eye distance; scale is a depth-format float | A fogged V10 readback; any microcode or raster reading of block 0x01a |
 | Texture coordinates and LOD | inferred | s/w, t/w, r/w, 1/w interpolated, exact divide in the simulator; per-quad diagonal LOD (patent); LOD fields 14-bit, 8 fraction bits | Diagnostic frame with minification; patent equation image |
 | Texture filtering | unknown | Every stored texture frame is nearest; weights and sub-texel widths are not in any file | V10 ramp-texture readback with linear and mip filtering |
 | Lines and points | established (V10 measurement) for aliased; established (simulator) for centre rule; inferred for AA | Aliased pixels match the IRIS model for widths 1 to 10; AA coverage is a fitted curve of pixel area | Reconcile the two line rules; AA cap and oblique residual |
@@ -78,14 +77,14 @@ So: f32 is supported for host input, transform and depth. For colour the publish
 ### Depth interpolation, store format and rounding
 
 - Interpolation: **inferred** float, perspective-corrected barycentrics, linear in eye distance (US 6,259,460, US 6,104,415; the fog scale and clear value use the same format).
-- Store format: **software expectation**, 24-bit word, bits 23:18 exponent, 17:0 mantissa with implied one, value (1 + m/2^18) 2^(e-31), 2S = 2^33 - 2^15 at the far plane (`__glOdySpanFloatToEyeZ24` 0x0d9a6d80 truncates the low 5 bits of an IEEE single; decoders at 0x0d9a6960, 0x0d9a6ba0). That the board plane holds these bits is inferred.
-- Rounding when the board stores a float depth, and the clear's single-to-word mapping: **unknown**. Polygon offset adds to the encoded word (inferred, four readings in [raster.md](raster.md) "Polygon offset"). Depth compare: block 0x020 bits 2:0 hold the GL comparison minus 0x200 (software expectation); no stored frame depth-tests.
+- Store format: **inferred** from shipped software, 24-bit word, bits 23:18 exponent, 17:0 mantissa with implied one, value (1 + m/2^18) 2^(e-31), 2S = 2^33 - 2^15 at the far plane (`__glOdySpanFloatToEyeZ24` 0x0d9a6d80 truncates the low 5 bits of an IEEE single; decoders at 0x0d9a6960, 0x0d9a6ba0). That the board plane holds these bits is inferred.
+- Rounding when the board stores a float depth, and the clear's single-to-word mapping: **unknown**. Polygon offset adds to the encoded word (inferred, four readings in [raster.md](raster.md) "Polygon offset"). Depth compare: block 0x020 bits 2:0 hold the GL comparison minus 0x200 (inferred from shipped software); no stored frame depth-tests.
 - Measured (V10): a glDrawPixels depth probe reads back 0.5000010, 0.6249990, 0.7499999 ([measured.md](measured.md) section 13), which bounds the stored resolution near those values only.
 - Settle: a clear at a depth whose float(d x 2S) has a bit below the 18th mantissa bit (0.3), read back through the library decoder; or diagnostic expected values (`sk_DepthFunc*`, `sm_diff_z` are named in the diagnostics test lists but ship no expected values).
 
 ### Stencil
 
-- Grade: **software expectation**. Block 0x01f (word 0x0001041f, shadow word +0x7c2c) carries the mask in bits 15:8, reference in 7:0, function in 27:25 and operation codes KEEP 0, ZERO 1, REPLACE 2, INCR 3, DECR 4, INVERT 5 in bits 24:22 (stencil fail), 21:19 (depth fail) and 18:16 (depth pass), read from `__glOdyim_StencilFunc` (0xd95d830) and `__glOdyim_StencilOp` (0xd95da60); the write mask is block 0x052 bits 19:12, enable block 0x004 bit 15 ([libglcore-odyssey-reads.md](../../software/opengl/libglcore-odyssey-reads.md)). [tokens.md](tokens.md) still lists block 0x01f contents as unknown; the readings above supersede that row.
+- Grade: **inferred** from shipped software. Block 0x01f (word 0x0001041f, shadow word +0x7c2c) carries the mask in bits 15:8, reference in 7:0, function in 27:25 and operation codes KEEP 0, ZERO 1, REPLACE 2, INCR 3, DECR 4, INVERT 5 in bits 24:22 (stencil fail), 21:19 (depth fail) and 18:16 (depth pass), read from `__glOdyim_StencilFunc` (0xd95d830) and `__glOdyim_StencilOp` (0xd95da60); the write mask is block 0x052 bits 19:12, enable block 0x004 bit 15 ([libglcore-odyssey-reads.md](../../software/opengl/libglcore-odyssey-reads.md)). [tokens.md](tokens.md) still lists block 0x01f contents as unknown; the readings above supersede that row.
 - Corroboration (replay): every diagnostic stream sends block 0x01f as 0x0e000000 and 0x0e92ff00 around its clears. Under the layout above these are function ALWAYS (7), reference 0, mask 0x00 and 0xff, with KEEP and REPLACE on all three outcomes. The values fit the layout; no frame draws under a stencil test (block 0x004 bit 15 is set only on the clear states, 0x1b200).
 - Storage: stencil is 8 bits; depth and stencil share a 4-byte field (bytes 8 to 11 of the 16-byte pixel), division of the bits inferred ([measured.md](measured.md) section 8). A V10 readback of drawn stencil values passes.
 - Unknown: whether INCR and DECR saturate, as GL requires, and the order of the stencil and depth tests; no frame or measurement.
@@ -94,13 +93,13 @@ So: f32 is supported for host input, transform and depth. For colour the publish
 ### Alpha test
 
 - Comparison: **established (simulator)**, eight functions act as GL under reference 0.5 ([raster.md](raster.md) "Alpha test").
-- Reference encoding: **software expectation**: 12 bits, 1.0 sent as 4095, else truncation of ref x 4096 (`__glOdyim_AlphaFunc` 0xd95aea0).
+- Reference encoding: **inferred** from shipped software: 12 bits, 1.0 sent as 4095, else truncation of ref x 4096 (`__glOdyim_AlphaFunc` 0xd95aea0).
 - Precision of the comparison: **inferred**: field/4095 is rejected by the frames; field/4096 and a 12-bit comparison both pass. Whether alpha is truncated or rounded to 12 bits: unknown.
 - Settle: a frame with alpha within 1/256 of a non-0.5 reference.
 
 ### Blending arithmetic
 
-- Width: **established (published)** blending at 12 bits per component, constants 12 bits ([11:0]); register layout is **software expectation** (block 0x021, equation codes 0 to 7, factor codes six bits; [BUZZ.h](BUZZ.h) section 4).
+- Width: **established (published)** blending at 12 bits per component, constants 12 bits ([11:0]); register layout is **inferred** from shipped software (block 0x021, equation codes 0 to 7, factor codes six bits; [BUZZ.h](BUZZ.h) section 4).
 - Constant colour: every diagnostic stream sends block 0x021 words 1 and 2 as zero, and every stream's post-filter block 0x03b as scale 1.0, bias 0 (replay of `__clog_*`). No frame exercises a non-zero constant colour. The antialiased frames send word 0 as 0x639, which is equation 0 with factor codes 0x18 and 0x39 (SRC_ALPHA, ONE_MINUS_SRC_ALPHA in the library's table), so the factor codes are corroborated for that pair.
 - Arithmetic: **inferred (simulator)**: the antialiased frames fit source alpha over destination on all four bytes with alpha equal to coverage. Rounding of the product, the 12-bit intermediate, and the constant-colour factors: **unknown**. No stored frame blends with a non-trivial constant colour, and the `blend` frame's colour residue taints its other panels.
 - Settle: the `blendtest` program in the IRIS repository, run on a V10 with chosen source and destination values and constant colours and read back with glReadPixels (needs agreement before a physical run); the AA frames already bound the 8-bit result.
@@ -113,7 +112,7 @@ So: f32 is supported for host input, transform and depth. For colour the publish
 
 ### Fog
 
-- Form: **software expectation**. `__glOdysseyValidateFog` (0xd980cd0) describes fog as a cubic through four control values over eye distance. For GL_EXP and GL_EXP2 it samples the exponential at the range start, one third, two thirds and end (range end limited to 3.912/density and 1.83096/density) and converts the four samples to cubic control values; GL_LINEAR is the straight line 1, 2/3, 1/3, 0. Control values and offset go out as signed 12-bit fields times 256, a 3-bit power-of-two exponent and a depth-format float scale (block 0x01a, [tokens.md](tokens.md)). So fog is computed from a curve, not a table, and the exponent curves are approximated by the host before the board sees them.
+- Form: **inferred** from shipped software. `__glOdysseyValidateFog` (0xd980cd0) describes fog as a cubic through four control values over eye distance. For GL_EXP and GL_EXP2 it samples the exponential at the range start, one third, two thirds and end (range end limited to 3.912/density and 1.83096/density) and converts the four samples to cubic control values; GL_LINEAR is the straight line 1, 2/3, 1/3, 0. Control values and offset go out as signed 12-bit fields times 256, a 3-bit power-of-two exponent and a depth-format float scale (block 0x01a, [tokens.md](tokens.md)). So fog is computed from a curve, not a table, and the exponent curves are approximated by the host before the board sees them.
 - Board evaluation: **unknown**: the cubic's evaluation precision, rounding, the colour blend width (12-bit fog colour is the register width), and whether per-vertex or per-pixel. The patent places fog in the shader. No stored frame is fogged.
 - Settle: a V10 readback of fogged geometry at several depths; or a raster-unit reading of block 0x01a.
 
@@ -121,7 +120,7 @@ So: f32 is supported for host input, transform and depth. For colour the publish
 
 - Interpolation: **established** that the transform emits s/w, t/w, r/w and 1/w; **inferred (simulator, `checkr3d.sml`)** that each pixel divides the plane of s/w by the plane of 1/w, exactly enough that a coordinate equal at all vertices arrives unchanged (summing weighted vertex values in double precision moves 111 pixels). Divide width: **unknown**. Address reformatter is float to fixed (published); widths unknown.
 - Nearest sampling: floor(32 u) per axis; index 32 under GL_CLAMP wraps in the small frame and is limited to 31 in the large one, which come from different simulator runs ([raster.md](raster.md)). Treat the board's behaviour at exactly 1.0 as unknown.
-- LOD: per-quad value from the larger of the two diagonal s, t differences (US 6,232,981), **inferred**; the equation and widths were not in the text read. Registers: bias, minimum, maximum are 14-bit two's complement with 8 fraction bits, detail weight table index is 1/32 level, weight 12 bits (**software expectation**, block 0x013, [BUZZ.h](BUZZ.h)). Computed LOD fraction width: unknown.
+- LOD: per-quad value from the larger of the two diagonal s, t differences (US 6,232,981), **inferred**; the equation and widths were not in the text read. Registers: bias, minimum, maximum are 14-bit two's complement with 8 fraction bits, detail weight table index is 1/32 level, weight 12 bits (**inferred** from shipped software, block 0x013, [BUZZ.h](BUZZ.h)). Computed LOD fraction width: unknown.
 - Settle: a diagnostic frame with minification or perspective at a texel boundary; the patent figure.
 
 ### Texture filtering
@@ -133,7 +132,7 @@ So: f32 is supported for host input, transform and depth. For colour the publish
 
 - Aliased, **established (V10 measurement)**: widths 1 to 10, x- and y-major, stipples and polygon modes match pixel for pixel the IRIS model: diamond exit for thin lines, width replicated along the minor axis, square points ([measured.md](measured.md) section 2). The IRIS model's rule text is not held in this repository.
 - Aliased, **established (simulator)**: a width-one line lights the columns (rows) whose centre lies between the ends, the row holding y at the column centre, exact crossings to the lower pixel on the minor axis; a point lights floor(x), floor(y); end-pixel inclusion and minor-axis ties on y are untested. Whether this and the diamond-exit rule are the same rule is not shown here and should not be assumed; an end that lands exactly on a centre separates them.
-- Width encoding: **software expectation** 128 x width, truncated, 24 bits; aliased sizes rounded to integer, smoothed clamped (lines 0.5 to 10, points 0.5 to 2) (block 0x04a).
+- Width encoding: **inferred** from shipped software 128 x width, truncated, 24 bits; aliased sizes rounded to integer, smoothed clamped (lines 0.5 to 10, points 0.5 to 2) (block 0x04a).
 - Antialiased: **inferred (simulator)**: coverage is a monotone curve G of exact pixel area (tabulated at 1/16 in [raster.md](raster.md)); line ends and oblique lines unfit. Replay (new): extending the strip past each end by 0.5 pixel cuts the mean error over the 89 edge pixels within 1.5 of an end from 8.86 to 1.83 steps of 204, and any extension from 0.5 to 1.25 stays at 1.83 to 1.92. That agrees with the V10 note below and replaces the earlier statement in [raster.md](raster.md) that extending the strip is worse; the tool's output is the current evidence. The cap shape is still unfit. **Measured (V10)**: the line ends at its endpoint pixel at full coverage, and a width-1 line centred at y = 9.6 stores 219 and 42 of 255 in rows 9 and 10. Reading the simulator's table at the same areas (0.9 and 0.1) gives about 0.87 and 0.25, so the low-coverage tail disagrees (about 42 against about 64 of 255), unless the V10 values include a background blend not recorded. Treat the simulator's G as not confirmed for the board.
 - Settle: repeat the V10 readbacks against a recorded background; reconcile the two aliased rules on an end that falls on a centre.
 
@@ -219,7 +218,7 @@ Streams: block 0x004 is 0x3200, 0x7200, 0x2200, 0x22200, 0x23201 or 0x23202 for 
 | Depth rounding | No drawn primitive has the depth test on | unchanged: unknown |
 | Texture filtering | The one textured frame uses TEXMODE4 0x13002a00, filter field 0 (nearest) | unchanged: unknown |
 | Dither | Only the begin/end with no vertex and the clears set bit 18 | unchanged: unknown |
-| Stencil word layout | Stream values 0x0e000000 and 0x0e92ff00 fit the library layout | software expectation, now with stream values that fit |
+| Stencil word layout | Stream values 0x0e000000 and 0x0e92ff00 fit the library layout | inferred from shipped software, now with stream values that fit |
 | AA line ends | A strip extended by at least 0.5 pixel fits to 1.83 steps | unfit to inferred (cap extension of about half a pixel) |
 
 ### Tool changes that would help, not built

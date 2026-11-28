@@ -438,7 +438,7 @@ CLASS0_ID_DATA = { value = 0x341, grade = "established" }
 CLASS0_WRITE_ADDR = { value = 0x740, grade = "established" }
 CLASS0_WRITE_DATA = { value = 0x741, grade = "established" }
 CMD_ALPHA_TEST = { value = 0x1041e, grade = "established", doc = "see ALPHA_TEST above" }
-CMD_STENCIL_CONTROL = { value = 0x1041f, grade = "established", doc = "formerly CMD_BLK_01F. stencil control: mask 15:8, reference 7:0, function 27:25, fail, depth-fail and pass operations in 24:22, 21:19 and 18:16 (software expectation, see Stencil in raster-reference.md); one operand" }
+CMD_STENCIL_CONTROL = { value = 0x1041f, grade = "established", doc = "formerly CMD_BLK_01F. stencil control: mask 15:8, reference 7:0, function 27:25, fail, depth-fail and pass operations in 24:22, 21:19 and 18:16 (inferred from shipped software, see Stencil in raster-reference.md); one operand" }
 CMD_IMAGE_CHAIN_SETUP = { value = 0x10842, grade = "established", doc = "formerly CMD_BLK_042. two operands, image-chain set-up" }
 # UNSURE: positional name, the TOML does not say what this command or word does; old name CMD_BLK_047.
 CMD_WORD_11847 = { value = 0x11847, grade = "established", doc = "formerly CMD_BLK_047. six operands, only zeros are ever sent" }
