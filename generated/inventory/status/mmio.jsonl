@@ -1,0 +1,67 @@
+{"doc":"devices/display/README.md#kernel-cursor-request","grade":"understood","row":0,"section":"Kernel cursor request","state":"Done"}
+{"doc":"devices/board/board-registers.md#crossbar-widget-header-0x00-to-0x5c","grade":"understood","row":1,"section":"Crossbar widget header (0x00 to 0x5c)","state":"Done"}
+{"doc":"devices/board/board-registers.md#crossbar-widget-header-0x00-to-0x5c","grade":"understood","row":2,"section":"Crossbar widget header (0x00 to 0x5c)","state":"Done"}
+{"doc":"devices/board/board-registers.md#crossbar-widget-header-0x00-to-0x5c","grade":"understood","row":3,"section":"Crossbar widget header (0x00 to 0x5c)","state":"Done"}
+{"doc":"devices/board/board-registers.md#crossbar-widget-header-0x00-to-0x5c","grade":"understood","row":4,"section":"Crossbar widget header (0x00 to 0x5c)","state":"Done"}
+{"doc":"devices/board/board-registers.md#crossbar-widget-header-0x00-to-0x5c","grade":"understood","row":5,"section":"Crossbar widget header (0x00 to 0x5c)","state":"Done"}
+{"doc":"devices/board/board-registers.md#crossbar-widget-header-0x00-to-0x5c","grade":"understood","row":6,"section":"Crossbar widget header (0x00 to 0x5c)","state":"Done"}
+{"doc":"devices/board/board-registers.md#crossbar-widget-header-0x00-to-0x5c","grade":"understood","row":7,"section":"Crossbar widget header (0x00 to 0x5c)","state":"Done"}
+{"doc":"devices/board/board-registers.md#crossbar-widget-header-0x00-to-0x5c","grade":"understood","row":8,"section":"Crossbar widget header (0x00 to 0x5c)","state":"Done"}
+{"doc":"devices/board/board-registers.md#system-block-0x1000-to-0x10d4","grade":"understood","row":9,"section":"System block (0x1000 to 0x10d4)","state":"Done"}
+{"doc":"devices/board/board-registers.md#system-block-0x1000-to-0x10d4","grade":"understood","row":10,"section":"System block (0x1000 to 0x10d4)","state":"Done"}
+{"doc":"devices/board/board-registers.md#system-block-0x1000-to-0x10d4","grade":"understood","row":11,"section":"System block (0x1000 to 0x10d4)","state":"Done"}
+{"doc":"devices/board/board-registers.md#system-block-0x1000-to-0x10d4","grade":"understood","row":12,"section":"System block (0x1000 to 0x10d4)","state":"Done"}
+{"doc":"devices/board/board-registers.md#system-block-0x1000-to-0x10d4","grade":"understood","row":13,"section":"System block (0x1000 to 0x10d4)","state":"Done"}
+{"doc":"devices/board/board-registers.md#system-block-0x1000-to-0x10d4","grade":"understood","row":14,"section":"System block (0x1000 to 0x10d4)","state":"Done"}
+{"doc":"devices/board/board-registers.md#system-block-0x1000-to-0x10d4","grade":"understood","row":15,"section":"System block (0x1000 to 0x10d4)","state":"Done"}
+{"doc":"devices/board/board-registers.md#system-block-0x1000-to-0x10d4","grade":"understood","row":16,"section":"System block (0x1000 to 0x10d4)","state":"Done"}
+{"doc":"devices/board/board-registers.md#system-block-0x1000-to-0x10d4","grade":"understood","row":17,"section":"System block (0x1000 to 0x10d4)","state":"Done"}
+{"doc":"devices/board/board-registers.md#system-block-0x1000-to-0x10d4","grade":"understood","row":18,"section":"System block (0x1000 to 0x10d4)","state":"Done"}
+{"doc":"devices/board/board-registers.md#system-block-0x1000-to-0x10d4","grade":"understood","row":19,"section":"System block (0x1000 to 0x10d4)","state":"Done"}
+{"doc":"devices/board/board-registers.md#system-block-0x1000-to-0x10d4","grade":"understood","row":20,"section":"System block (0x1000 to 0x10d4)","state":"Done"}
+{"doc":"devices/board/board-registers.md#system-block-0x1000-to-0x10d4","grade":"understood","row":21,"section":"System block (0x1000 to 0x10d4)","state":"Done"}
+{"doc":"devices/board/board-registers.md#system-block-0x1000-to-0x10d4","grade":"understood","row":22,"section":"System block (0x1000 to 0x10d4)","state":"Done"}
+{"doc":"devices/board/board-registers.md#system-block-0x1000-to-0x10d4","grade":"understood","row":23,"section":"System block (0x1000 to 0x10d4)","state":"Done"}
+{"doc":"software/kernel/driver-functions.md#kernel-driver-functions-one-entry-each","grade":"named-only","row":24,"section":"Kernel driver functions, one entry each","state":"To do"}
+{"doc":"devices/board/board-registers.md#system-block-0x1000-to-0x10d4","grade":"located","row":25,"section":"System block (0x1000 to 0x10d4)","state":"Partial"}
+{"doc":"devices/board/board-registers.md#system-block-0x1000-to-0x10d4","grade":"located","row":26,"section":"System block (0x1000 to 0x10d4)","state":"Partial"}
+{"doc":"devices/board/board-registers.md#system-block-0x1000-to-0x10d4","grade":"located","row":27,"section":"System block (0x1000 to 0x10d4)","state":"Partial"}
+{"doc":"devices/board/board-registers.md#system-block-0x1000-to-0x10d4","grade":"understood","row":28,"section":"System block (0x1000 to 0x10d4)","state":"Done"}
+{"doc":"devices/board/board-registers.md#system-block-0x1000-to-0x10d4","grade":"understood","row":29,"section":"System block (0x1000 to 0x10d4)","state":"Done"}
+{"doc":"devices/board/board-registers.md#system-block-0x1000-to-0x10d4","grade":"understood","row":30,"section":"System block (0x1000 to 0x10d4)","state":"Done"}
+{"doc":"devices/board/board-registers.md#system-block-0x1000-to-0x10d4","grade":"understood","row":31,"section":"System block (0x1000 to 0x10d4)","state":"Done"}
+{"doc":"devices/board/board-registers.md#system-block-0x1000-to-0x10d4","grade":"understood","row":32,"section":"System block (0x1000 to 0x10d4)","state":"Done"}
+{"doc":"devices/board/board-registers.md#context-save-and-statistics-group-0x4000-to-0x405c","grade":"understood","row":33,"section":"Context-save and statistics group (0x4000 to 0x405c)","state":"Done"}
+{"doc":"devices/board/board-registers.md#context-save-and-statistics-group-0x4000-to-0x405c","grade":"understood","row":34,"section":"Context-save and statistics group (0x4000 to 0x405c)","state":"Done"}
+{"doc":"devices/board/board-registers.md#context-save-and-statistics-group-0x4000-to-0x405c","grade":"understood","row":35,"section":"Context-save and statistics group (0x4000 to 0x405c)","state":"Done"}
+{"doc":"devices/board/board-registers.md#context-save-and-statistics-group-0x4000-to-0x405c","grade":"understood","row":36,"section":"Context-save and statistics group (0x4000 to 0x405c)","state":"Done"}
+{"doc":"devices/board/board-registers.md#context-save-and-statistics-group-0x4000-to-0x405c","grade":"understood","row":37,"section":"Context-save and statistics group (0x4000 to 0x405c)","state":"Done"}
+{"doc":"devices/board/board-registers.md#context-save-and-statistics-group-0x4000-to-0x405c","grade":"understood","row":38,"section":"Context-save and statistics group (0x4000 to 0x405c)","state":"Done"}
+{"doc":"devices/board/board-registers.md#context-save-and-statistics-group-0x4000-to-0x405c","grade":"understood","row":39,"section":"Context-save and statistics group (0x4000 to 0x405c)","state":"Done"}
+{"doc":"devices/board/board-registers.md#context-save-and-statistics-group-0x4000-to-0x405c","grade":"understood","row":40,"section":"Context-save and statistics group (0x4000 to 0x405c)","state":"Done"}
+{"doc":"devices/board/board-registers.md#context-save-and-statistics-group-0x4000-to-0x405c","grade":"understood","row":41,"section":"Context-save and statistics group (0x4000 to 0x405c)","state":"Done"}
+{"doc":"software/kernel/driver-functions.md#kernel-driver-functions-one-entry-each","grade":"named-only","row":42,"section":"Kernel driver functions, one entry each","state":"To do"}
+{"doc":"devices/board/board-registers.md#context-save-and-statistics-group-0x4000-to-0x405c","grade":"located","row":43,"section":"Context-save and statistics group (0x4000 to 0x405c)","state":"Partial"}
+{"doc":"devices/board/board-registers.md#context-save-and-statistics-group-0x4000-to-0x405c","grade":"located","row":44,"section":"Context-save and statistics group (0x4000 to 0x405c)","state":"Partial"}
+{"doc":"devices/board/board-registers.md#fifo-ports-and-windows","grade":"understood","row":45,"section":"FIFO ports and windows","state":"Done"}
+{"doc":"devices/board/board-registers.md#fifo-ports-and-windows","grade":"understood","row":46,"section":"FIFO ports and windows","state":"Done"}
+{"doc":"devices/board/board-registers.md#fifo-ports-and-windows","grade":"understood","row":47,"section":"FIFO ports and windows","state":"Done"}
+{"doc":"devices/board/board-registers.md#fifo-ports-and-windows","grade":"understood","row":48,"section":"FIFO ports and windows","state":"Done"}
+{"doc":"devices/board/board-registers.md#fifo-ports-and-windows","grade":"understood","row":49,"section":"FIFO ports and windows","state":"Done"}
+{"doc":"devices/pbj/README.md#display-address-registers-one-entry-each","grade":"understood","row":50,"section":"Display-address registers, one entry each","state":"Done"}
+{"doc":"devices/pbj/README.md#display-address-registers-one-entry-each","grade":"understood","row":51,"section":"Display-address registers, one entry each","state":"Done"}
+{"doc":"devices/pbj/README.md#display-address-registers-one-entry-each","grade":"understood","row":52,"section":"Display-address registers, one entry each","state":"Done"}
+{"doc":"devices/pbj/README.md#display-address-registers-one-entry-each","grade":"understood","row":53,"section":"Display-address registers, one entry each","state":"Done"}
+{"doc":"devices/pbj/README.md#display-address-registers-one-entry-each","grade":"located","row":54,"section":"Display-address registers, one entry each","state":"Partial"}
+{"doc":"devices/pbj/README.md#display-address-registers-one-entry-each","grade":"understood","row":55,"section":"Display-address registers, one entry each","state":"Done"}
+{"doc":"devices/pbj/README.md#display-address-registers-one-entry-each","grade":"understood","row":56,"section":"Display-address registers, one entry each","state":"Done"}
+{"doc":"devices/pbj/README.md#display-address-registers-one-entry-each","grade":"understood","row":57,"section":"Display-address registers, one entry each","state":"Done"}
+{"doc":"devices/pbj/README.md#display-address-registers-one-entry-each","grade":"understood","row":58,"section":"Display-address registers, one entry each","state":"Done"}
+{"doc":"devices/pbj/README.md#display-address-registers-one-entry-each","grade":"located","row":59,"section":"Display-address registers, one entry each","state":"Partial"}
+{"doc":"devices/pbj/README.md#display-address-registers-one-entry-each","grade":"understood","row":60,"section":"Display-address registers, one entry each","state":"Done"}
+{"doc":"devices/pbj/README.md#display-address-registers-one-entry-each","grade":"understood","row":61,"section":"Display-address registers, one entry each","state":"Done"}
+{"doc":"devices/pbj/README.md#display-address-registers-one-entry-each","grade":"understood","row":62,"section":"Display-address registers, one entry each","state":"Done"}
+{"doc":"devices/pbj/README.md#display-address-registers-one-entry-each","grade":"understood","row":63,"section":"Display-address registers, one entry each","state":"Done"}
+{"doc":"devices/pbj/README.md#display-address-registers-one-entry-each","grade":"understood","row":64,"section":"Display-address registers, one entry each","state":"Done"}
+{"doc":"devices/pbj/README.md#display-address-registers-one-entry-each","grade":"understood","row":65,"section":"Display-address registers, one entry each","state":"Done"}
+{"doc":"devices/pbj/README.md#display-address-registers-one-entry-each","grade":"understood","row":66,"section":"Display-address registers, one entry each","state":"Done"}

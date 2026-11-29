@@ -1,12 +1,12 @@
 /* generated from devices/buzz/registers.toml by defs-gen - do not edit, change
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
-/* defs-gen 4 */
+/* defs-gen 5 */
 /* input sha256 17150079454b41dc09e3087c653121d30f28a2498537ee1c6308c934f779fa07 */
 /* VPro (Odyssey) "Buzz" graphics ASIC: command and image */
 /* Names are VPRO_BUZZ_*; name source: ours. */
-#ifndef HW_SGI_GPU_VPRO_BUZZ_REGS_H
-#define HW_SGI_GPU_VPRO_BUZZ_REGS_H
+#ifndef HW_VPRO_BUZZ_REGS_H
+#define HW_VPRO_BUZZ_REGS_H
 
 #include "hw/core/registerfields.h"
 
@@ -64,6 +64,12 @@ FIELD(VPRO_BUZZ_PIXEL_MODE_DESCRIPTOR_1, SIZE_FIELD, 13, 3) /* established */
 FIELD(VPRO_BUZZ_PIXEL_MODE_DESCRIPTOR_1, STORAGE, 10, 3) /* established */
 FIELD(VPRO_BUZZ_PIXEL_MODE_DESCRIPTOR_1, LAYOUT, 7, 3) /* established */
 FIELD(VPRO_BUZZ_PIXEL_MODE_DESCRIPTOR_1, FIELD_FORMAT, 4, 3) /* established */
+#define VPRO_BUZZ_PIXEL_MODE_DESCRIPTOR_1_FIELD_FORMAT_INDEX 0 /* established */
+#define VPRO_BUZZ_PIXEL_MODE_DESCRIPTOR_1_FIELD_FORMAT_ONE 2 /* established */
+#define VPRO_BUZZ_PIXEL_MODE_DESCRIPTOR_1_FIELD_FORMAT_TWO 3 /* established */
+#define VPRO_BUZZ_PIXEL_MODE_DESCRIPTOR_1_FIELD_FORMAT_RGBA 5 /* established */
+/* established */
+#define VPRO_BUZZ_PIXEL_MODE_DESCRIPTOR_1_FIELD_FORMAT_RGBA_SHORT_A 6
 
 #define VPRO_BUZZ_POST_FILTER_VALUE_WIDTH 32 /* established; word */
 FIELD(VPRO_BUZZ_POST_FILTER_VALUE, VALUE, 0, 16) /* established */
@@ -75,6 +81,14 @@ FIELD(VPRO_BUZZ_READ_HEADER, SECOND_FIELD_CODE, 24, 4) /* established */
 FIELD(VPRO_BUZZ_READ_HEADER, FIRST_FIELD_CODE, 20, 4) /* established */
 FIELD(VPRO_BUZZ_READ_HEADER, PIXEL_SIZE_BIT19, 19, 1) /* unknown */
 FIELD(VPRO_BUZZ_READ_HEADER, PIXEL_SIZE, 16, 3) /* inferred */
+#define VPRO_BUZZ_READ_HEADER_PIXEL_SIZE_2B 0 /* established */
+#define VPRO_BUZZ_READ_HEADER_PIXEL_SIZE_4B 1 /* established */
+#define VPRO_BUZZ_READ_HEADER_PIXEL_SIZE_8B 2 /* established */
+#define VPRO_BUZZ_READ_HEADER_PIXEL_SIZE_16B 3 /* established */
+#define VPRO_BUZZ_READ_HEADER_PIXEL_SIZE_12B 4 /* established */
+#define VPRO_BUZZ_READ_HEADER_PIXEL_SIZE_1B 5 /* established */
+#define VPRO_BUZZ_READ_HEADER_PIXEL_SIZE_6B 6 /* established */
+#define VPRO_BUZZ_READ_HEADER_PIXEL_SIZE_3B 7 /* established */
 FIELD(VPRO_BUZZ_READ_HEADER, SIZE_FIELD, 13, 3) /* established */
 FIELD(VPRO_BUZZ_READ_HEADER, BIT12, 12, 1) /* established */
 FIELD(VPRO_BUZZ_READ_HEADER, CODE, 3, 5) /* established */
@@ -88,10 +102,33 @@ FIELD(VPRO_BUZZ_SAMPLER, IMAGE_FLAG_BIT18, 18, 1) /* established */
 FIELD(VPRO_BUZZ_SAMPLER, TRILINEAR, 17, 1) /* established */
 FIELD(VPRO_BUZZ_SAMPLER, IMAGE_FLAG_BIT14, 14, 1) /* established */
 FIELD(VPRO_BUZZ_SAMPLER, WRAP_S, 12, 2) /* established */
+#define VPRO_BUZZ_SAMPLER_WRAP_S_REPEAT 0 /* established */
+#define VPRO_BUZZ_SAMPLER_WRAP_S_EDGE 1 /* established */
+#define VPRO_BUZZ_SAMPLER_WRAP_S_CLAMP 2 /* established */
+#define VPRO_BUZZ_SAMPLER_WRAP_S_BORDER 3 /* established */
 FIELD(VPRO_BUZZ_SAMPLER, WRAP_T, 10, 2) /* established */
+#define VPRO_BUZZ_SAMPLER_WRAP_T_REPEAT 0 /* established */
+#define VPRO_BUZZ_SAMPLER_WRAP_T_EDGE 1 /* established */
+#define VPRO_BUZZ_SAMPLER_WRAP_T_CLAMP 2 /* established */
+#define VPRO_BUZZ_SAMPLER_WRAP_T_BORDER 3 /* established */
 FIELD(VPRO_BUZZ_SAMPLER, WRAP_R, 8, 2) /* established */
+#define VPRO_BUZZ_SAMPLER_WRAP_R_REPEAT 0 /* established */
+#define VPRO_BUZZ_SAMPLER_WRAP_R_EDGE 1 /* established */
+#define VPRO_BUZZ_SAMPLER_WRAP_R_CLAMP 2 /* established */
+#define VPRO_BUZZ_SAMPLER_WRAP_R_BORDER 3 /* established */
 FIELD(VPRO_BUZZ_SAMPLER, MIN, 5, 3) /* established */
+#define VPRO_BUZZ_SAMPLER_MIN_NEAREST 0 /* established */
+#define VPRO_BUZZ_SAMPLER_MIN_LINEAR 1 /* established */
+#define VPRO_BUZZ_SAMPLER_MIN_NEAREST_MIP_NEAREST 2 /* established */
+#define VPRO_BUZZ_SAMPLER_MIN_LINEAR_MIP_NEAREST 3 /* established */
+#define VPRO_BUZZ_SAMPLER_MIN_NEAREST_MIP_LINEAR 4 /* established */
+#define VPRO_BUZZ_SAMPLER_MIN_LINEAR_MIP_LINEAR 5 /* established */
 FIELD(VPRO_BUZZ_SAMPLER, MAG, 1, 4) /* established */
+#define VPRO_BUZZ_SAMPLER_MAG_NEAREST 0 /* established */
+#define VPRO_BUZZ_SAMPLER_MAG_LINEAR 1 /* established */
+#define VPRO_BUZZ_SAMPLER_MAG_DETAIL 2 /* established */
+#define VPRO_BUZZ_SAMPLER_MAG_DETAIL_ALPHA 3 /* established */
+#define VPRO_BUZZ_SAMPLER_MAG_DETAIL_COLOR 4 /* established */
 FIELD(VPRO_BUZZ_SAMPLER, COLOUR_TABLE, 0, 1) /* established */
 
 #define VPRO_BUZZ_TEXTURE_LEVEL_DESCRIPTOR_0_WIDTH 32 /* unknown; word */
@@ -113,11 +150,43 @@ FIELD(VPRO_BUZZ_WRITE_HEADER, DIFFERS, 30, 1) /* established */
 FIELD(VPRO_BUZZ_WRITE_HEADER, TRANSFORM, 27, 1) /* established */
 FIELD(VPRO_BUZZ_WRITE_HEADER, READ_DIR, 24, 1) /* established */
 FIELD(VPRO_BUZZ_WRITE_HEADER, PIXEL_SIZE, 16, 3) /* established */
+#define VPRO_BUZZ_WRITE_HEADER_PIXEL_SIZE_2B 0 /* established */
+#define VPRO_BUZZ_WRITE_HEADER_PIXEL_SIZE_4B 1 /* established */
+#define VPRO_BUZZ_WRITE_HEADER_PIXEL_SIZE_8B 2 /* established */
+#define VPRO_BUZZ_WRITE_HEADER_PIXEL_SIZE_16B 3 /* established */
+#define VPRO_BUZZ_WRITE_HEADER_PIXEL_SIZE_12B 4 /* established */
+#define VPRO_BUZZ_WRITE_HEADER_PIXEL_SIZE_1B 5 /* established */
+#define VPRO_BUZZ_WRITE_HEADER_PIXEL_SIZE_6B 6 /* established */
+#define VPRO_BUZZ_WRITE_HEADER_PIXEL_SIZE_3B 7 /* established */
 FIELD(VPRO_BUZZ_WRITE_HEADER, SIZE_FIELD, 13, 3) /* established */
 FIELD(VPRO_BUZZ_WRITE_HEADER, SWAP, 10, 1) /* inferred */
 FIELD(VPRO_BUZZ_WRITE_HEADER, EXPAND, 9, 1) /* established */
 FIELD(VPRO_BUZZ_WRITE_HEADER, TYPE, 5, 4) /* established */
+#define VPRO_BUZZ_WRITE_HEADER_TYPE_BYTE 2 /* established */
+#define VPRO_BUZZ_WRITE_HEADER_TYPE_SHORT 3 /* established */
+#define VPRO_BUZZ_WRITE_HEADER_TYPE_INT 4 /* established */
+#define VPRO_BUZZ_WRITE_HEADER_TYPE_332 5 /* established */
+#define VPRO_BUZZ_WRITE_HEADER_TYPE_4444 6 /* established */
+#define VPRO_BUZZ_WRITE_HEADER_TYPE_5551 7 /* established */
+#define VPRO_BUZZ_WRITE_HEADER_TYPE_1010102 8 /* established */
+#define VPRO_BUZZ_WRITE_HEADER_TYPE_565 10 /* established */
+#define VPRO_BUZZ_WRITE_HEADER_TYPE_BYTE_12 11 /* established */
+#define VPRO_BUZZ_WRITE_HEADER_TYPE_565_CLASS10 12 /* established */
 FIELD(VPRO_BUZZ_WRITE_HEADER, FORMAT, 0, 5) /* established */
+#define VPRO_BUZZ_WRITE_HEADER_FORMAT_DEPTH_STENCIL 0 /* established */
+#define VPRO_BUZZ_WRITE_HEADER_FORMAT_INDEX 1 /* established */
+#define VPRO_BUZZ_WRITE_HEADER_FORMAT_LUMINANCE 2 /* established */
+#define VPRO_BUZZ_WRITE_HEADER_FORMAT_INTENSITY 3 /* established */
+#define VPRO_BUZZ_WRITE_HEADER_FORMAT_RED 4 /* established */
+#define VPRO_BUZZ_WRITE_HEADER_FORMAT_GREEN 5 /* established */
+#define VPRO_BUZZ_WRITE_HEADER_FORMAT_BLUE 6 /* established */
+#define VPRO_BUZZ_WRITE_HEADER_FORMAT_ALPHA 7 /* established */
+#define VPRO_BUZZ_WRITE_HEADER_FORMAT_LUM_ALPHA 8 /* established */
+#define VPRO_BUZZ_WRITE_HEADER_FORMAT_RGB 9 /* established */
+#define VPRO_BUZZ_WRITE_HEADER_FORMAT_RGBA 11 /* established */
+#define VPRO_BUZZ_WRITE_HEADER_FORMAT_ABGR 12 /* established */
+#define VPRO_BUZZ_WRITE_HEADER_FORMAT_BGR 13 /* established */
+#define VPRO_BUZZ_WRITE_HEADER_FORMAT_BGRA 17 /* established */
 
 #define VPRO_BUZZ_ALPHA_TEST_FUNC_ALWAYS 0x7u /* established */
 #define VPRO_BUZZ_ALPHA_TEST_FUNC_EQUAL 0x2u /* established */
@@ -261,4 +330,4 @@ FIELD(VPRO_BUZZ_WRITE_HEADER, FORMAT, 0, 5) /* established */
 #define VPRO_BUZZ_WORD_TABLE4_B_LOW24 0x8091eau /* established */
 #define VPRO_BUZZ_WORD_TOP_BYTE_90 0x90u /* established */
 
-#endif /* HW_SGI_GPU_VPRO_BUZZ_REGS_H */
+#endif /* HW_VPRO_BUZZ_REGS_H */

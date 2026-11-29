@@ -43,7 +43,7 @@ The toolchain needs `dwarfdump` (build the `libdwarf` submodule), big-endian MIP
 - `extract_libglcore_odsy.py`, `extract_odsy_ddx.py`: extract compile units, types and functions from `libGLcore.so` and the X module. A binary without DWARF falls back to its symbol table.
 - `analyze_fifo.py`, `extract_gl_tokens.py`, `fifo_words.py`: find accesses to a hardware window and the words a routine stores to a command window. They take the address window as an argument; none is built in.
 - `texfmt_sweep.py`, `glcore_probe.py`: run libGLcore routines under Unicorn. The result is the shipped code's behaviour, not the board's.
-- `inventory.py`: measure coverage from the binaries and write `generated/inventory/*.tsv`.
+- `inventory.py`: `checklist` lists what the binaries contain and `status` grades each row against the pages; both write `generated/inventory/`.
 
 ## Evidence order
 
@@ -67,9 +67,9 @@ Write findings in your own words. Never paste vendor source, HDL, comments, macr
 
 A coverage row is done when every inventory entry in its area (`generated/inventory/`) is `understood` or `no-software-dependency`. `understood` needs a label, a role and hardware effect, and a citation specific to the item (offset, address, callee or archive member), in an entry whose subject the item is. Other names in an entry are mentions. A function is understood only in the binary the entry cites, plus builds with identical code. More than five entries sharing one sentence pattern count at most as `located`, so write each item its own sentence. `located` and `named-only` are partial. [generated/inventory/README.md](generated/inventory/README.md) has the exact rule. The repository is finished when every inventory table is done, not when the rows look full.
 
-- Deep readers take the Priority list in `COVERAGE.md` in order, and take the `mmio.tsv`, `tokens.tsv`, `ioctls.tsv` and `ucode.tsv` rows of each item to `understood`.
-- Bulk readers pick rows below `understood`, `undocumented` first, one cluster at a time (rows sharing a function, register group or block). Start with `mmio.tsv` and `tokens.tsv`, then the `board-` functions in `functions.tsv`. A `named-only` or `located` row needs its role, hardware effect and derivation written. Backfill `COVERAGE.md` the same way.
-- Regenerate the inventory with `retools/tools/inventory.py` and commit the changed `generated/inventory/` and `COVERAGE.md` in the same commit as the doc or header that moves the rows. A row you claim must show `understood` in the regenerated file. If it does not, the entry lacks a label, citation or role, names more than three items on a line, or does not name the thing. If the script mis-detects a row, fix `tools/config/inventory-config.json` and say why in the commit. `inventory.py` is shared byte for byte with the other graphics workspaces; this family's settings are in that config.
+- Deep readers take the Priority list in `COVERAGE.md` in order, and take the `mmio.jsonl`, `tokens.jsonl`, `ioctls.jsonl` and `ucode.jsonl` rows of each item to `understood`.
+- Bulk readers pick rows below `understood`, `undocumented` first, one cluster at a time (rows sharing a function, register group or block). Start with `mmio.jsonl` and `tokens.jsonl`, then the `board-` functions in `functions.jsonl`. A `named-only` or `located` row needs its role, hardware effect and derivation written. Backfill `COVERAGE.md` the same way.
+- Run `retools/tools/re-run python3 retools/tools/inventory.py status` and commit what it changes (see Inventory status below) in the same commit as the doc or header that moves the rows. A row you claim must show `understood` in its `status/<table>.jsonl` line. If it does not, the entry lacks a label, citation or role, names more than three items on a line, or does not name the thing. If the script mis-detects a row, fix `tools/config/inventory-config.json` and say why in the commit. `inventory.py` is shared byte for byte with the other graphics workspaces; this family's settings are in that config.
 - Findings go in the headers and pages under `devices/`, `software/` (readings under `<subject>/readings/`) and `references/`, labelled with their derivation: binary and release, function or offset, or the published document. Findings may rest only on IRIX binaries, the IRIX source tree, published documents, captures, or public open-source code cited by project, revision and file.
 - Readers of the headers and docs should not need to read the binaries.
 - When you finish a task, regenerate the inventory and take the next entries below `understood`. Hand off only when your area meets the definition above or you must stop. Then say in `questions/README.md` where you stopped and what comes next.
@@ -88,8 +88,29 @@ There is no `evidence/` directory. File each page by what it is about:
 - `references/`: what we hold and cite: binary, PROM and firmware lists with checksums, scope lists, source lists.
   Code submodules stay under `references/code/`.
 - `generated/`: tool output that is regenerated and never hand-edited (`generated/inventory/`, diff tables, symbol
-  tables, register output). Hand-kept audit tables sit in `generated/inventory/audits.tsv` by exception.
+  tables, register output). Hand-kept audit tables sit in `generated/inventory/audits.jsonl` by exception.
 - `COVERAGE.md` at the root: progress tallies. The inventory block in it is rewritten by `retools/tools/inventory.py`.
 - `questions/`: open questions.
 
 `retools/tools/defs/ci-check` fails when an `evidence/` directory comes back.
+
+## Inventory status
+
+- Never edit anything under `generated/inventory/`, nor the `inventory:` and `re-status:` blocks of
+  `COVERAGE.md` and `README.md`. They are generated. Fix the page or header, then regenerate.
+- Before pushing a change to a page or header, run `retools/tools/re-run python3 retools/tools/inventory.py
+  status` (no `root/` needed) and commit what it changes in the same commit as the page.
+- Rebuild the checklist with `retools/tools/re-run python3 retools/tools/inventory.py checklist` (needs
+  `root/`) only when `inventory.py checklist --check` says it is stale: you changed the binaries, the inventory
+  config, a header or table the config names, a family block's pattern, or retools' `inventory.py`.
+  Commit the rebuilt files with that change.
+- To do: no entry explains the row, or an entry only names it. Partial: an entry says where it is but not
+  what it does. Done: an entry states its role and effect with a derivation of its own, or says no shipped
+  software depends on it.
+- The README block is produced by `inventory.py status` from `generated/inventory/summary.json`, between
+  `<!-- re-status:begin -->` and `<!-- re-status:end -->`. If a README has no markers, status inserts them after
+  the first paragraph.
+- When CI fails the status check: run `inventory.py status` locally and commit the result. If it says the
+  checklist is stale, run `inventory.py checklist --check` to see which part changed and rebuild the checklist.
+  If a sibling pin has no `roles.json`, run `inventory.py status --update-pins` after the sibling has landed
+  one. Never rebase around a generated file: take either side and regenerate.
