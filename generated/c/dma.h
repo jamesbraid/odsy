@@ -1,7 +1,7 @@
 /* generated from devices/dma/registers.toml by defs-gen - do not edit, change
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
-/* defs-gen 4 */
+/* defs-gen 5 */
 /* input sha256 b3aab3e19d204aee2d490751da96428ffd0a33ad1f0f3e449e42b05f2040c926 */
 /* VPro (Odyssey) "Buzz" graphics ASIC: host DMA engine */
 #ifndef DMA_GEN_H

@@ -1,0 +1,247 @@
+{"_names":[],"_record":0,"address":"0","detail":"end_mark=7 records=8 beyond_ram=no","kind":"image start","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":12,"address":"12","detail":"end_mark=21 records=10 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":26,"address":"26","detail":"end_mark=35 records=10 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":40,"address":"40","detail":"end_mark=46 records=7 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":51,"address":"51","detail":"end_mark=72 records=22 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":77,"address":"77","detail":"end_mark=77 records=1 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":82,"address":"82","detail":"end_mark=82 records=1 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":87,"address":"87","detail":"end_mark=87 records=1 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":92,"address":"92","detail":"end_mark=92 records=1 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":97,"address":"97","detail":"end_mark=97 records=1 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":102,"address":"102","detail":"end_mark=102 records=1 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":107,"address":"107","detail":"end_mark=114 records=8 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":108,"address":"108","detail":"end_mark=114 records=7 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":119,"address":"119","detail":"end_mark=140 records=22 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":123,"address":"123","detail":"end_mark=140 records=18 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":127,"address":"127","detail":"end_mark=140 records=14 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":145,"address":"145","detail":"end_mark=209 records=65 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":159,"address":"159","detail":"end_mark=209 records=51 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":214,"address":"214","detail":"end_mark=238 records=25 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":243,"address":"243","detail":"end_mark=255 records=13 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":260,"address":"260","detail":"end_mark=273 records=14 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":278,"address":"278","detail":"end_mark=298 records=21 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":303,"address":"303","detail":"end_mark=319 records=17 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":324,"address":"324","detail":"end_mark=355 records=32 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":360,"address":"360","detail":"end_mark=405 records=46 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":410,"address":"410","detail":"end_mark=413 records=4 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":418,"address":"418","detail":"end_mark=438 records=21 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":443,"address":"443","detail":"end_mark=451 records=9 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":456,"address":"456","detail":"end_mark=474 records=19 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":479,"address":"479","detail":"end_mark=485 records=7 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":490,"address":"490","detail":"end_mark=510 records=21 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":515,"address":"515","detail":"end_mark=515 records=1 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":520,"address":"520","detail":"end_mark=520 records=1 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":525,"address":"525","detail":"end_mark=537 records=13 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":542,"address":"542","detail":"end_mark=558 records=17 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":563,"address":"563","detail":"end_mark=579 records=17 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":584,"address":"584","detail":"end_mark=600 records=17 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":605,"address":"605","detail":"end_mark=606 records=2 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":606,"address":"606","detail":"end_mark=606 records=1 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":611,"address":"611","detail":"end_mark=621 records=11 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":626,"address":"626","detail":"end_mark=636 records=11 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":641,"address":"641","detail":"end_mark=651 records=11 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":656,"address":"656","detail":"end_mark=663 records=8 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":668,"address":"668","detail":"end_mark=689 records=22 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":694,"address":"694","detail":"end_mark=714 records=21 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":719,"address":"719","detail":"end_mark=729 records=11 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":734,"address":"734","detail":"end_mark=753 records=20 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":758,"address":"758","detail":"end_mark=763 records=6 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":768,"address":"768","detail":"end_mark=787 records=20 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":779,"address":"779","detail":"end_mark=787 records=9 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":792,"address":"792","detail":"end_mark=886 records=95 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":891,"address":"891","detail":"end_mark=897 records=7 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":902,"address":"902","detail":"end_mark=906 records=5 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":911,"address":"911","detail":"end_mark=915 records=5 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":920,"address":"920","detail":"end_mark=959 records=40 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":931,"address":"931","detail":"end_mark=959 records=29 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":964,"address":"964","detail":"end_mark=970 records=7 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":975,"address":"975","detail":"end_mark=981 records=7 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":986,"address":"986","detail":"end_mark=992 records=7 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":997,"address":"997","detail":"end_mark=1008 records=12 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1013,"address":"1013","detail":"end_mark=1018 records=6 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1023,"address":"1023","detail":"end_mark=1030 records=8 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1035,"address":"1035","detail":"end_mark=1040 records=6 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1045,"address":"1045","detail":"end_mark=1052 records=8 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1057,"address":"1057","detail":"end_mark=1066 records=10 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1071,"address":"1071","detail":"end_mark=1089 records=19 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1094,"address":"1094","detail":"end_mark=1101 records=8 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1106,"address":"1106","detail":"end_mark=1114 records=9 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1119,"address":"1119","detail":"end_mark=1131 records=13 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1136,"address":"1136","detail":"end_mark=1148 records=13 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1153,"address":"1153","detail":"end_mark=1153 records=1 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1158,"address":"1158","detail":"end_mark=1158 records=1 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1163,"address":"1163","detail":"end_mark=1163 records=1 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1168,"address":"1168","detail":"end_mark=1168 records=1 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1173,"address":"1173","detail":"end_mark=1173 records=1 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1178,"address":"1178","detail":"end_mark=1178 records=1 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1183,"address":"1183","detail":"end_mark=1183 records=1 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1188,"address":"1188","detail":"end_mark=1188 records=1 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1193,"address":"1193","detail":"end_mark=1193 records=1 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1198,"address":"1198","detail":"end_mark=1206 records=9 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1200,"address":"1200","detail":"end_mark=1206 records=7 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1211,"address":"1211","detail":"end_mark=1211 records=1 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1216,"address":"1216","detail":"end_mark=1216 records=1 beyond_ram=no","kind":"host entry","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1221,"address":"1221","detail":"end_mark=1221 records=1 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1226,"address":"1226","detail":"end_mark=1260 records=35 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1265,"address":"1265","detail":"end_mark=1281 records=17 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1286,"address":"1286","detail":"end_mark=1290 records=5 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1295,"address":"1295","detail":"end_mark=1299 records=5 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1304,"address":"1304","detail":"end_mark=1308 records=5 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1313,"address":"1313","detail":"end_mark=1343 records=31 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1348,"address":"1348","detail":"end_mark=1363 records=16 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1368,"address":"1368","detail":"end_mark=1385 records=18 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1390,"address":"1390","detail":"end_mark=1428 records=39 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1433,"address":"1433","detail":"end_mark=1452 records=20 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1457,"address":"1457","detail":"end_mark=1478 records=22 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1483,"address":"1483","detail":"end_mark=1515 records=33 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1520,"address":"1520","detail":"end_mark=1540 records=21 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1545,"address":"1545","detail":"end_mark=1575 records=31 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1580,"address":"1580","detail":"end_mark=1596 records=17 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1601,"address":"1601","detail":"end_mark=1618 records=18 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1623,"address":"1623","detail":"end_mark=1645 records=23 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1650,"address":"1650","detail":"end_mark=1684 records=35 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1689,"address":"1689","detail":"end_mark=1715 records=27 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1720,"address":"1720","detail":"end_mark=1747 records=28 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1752,"address":"1752","detail":"end_mark=1770 records=19 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1775,"address":"1775","detail":"end_mark=1793 records=19 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1798,"address":"1798","detail":"end_mark=1823 records=26 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1828,"address":"1828","detail":"end_mark=1857 records=30 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1862,"address":"1862","detail":"end_mark=1895 records=34 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1900,"address":"1900","detail":"end_mark=1950 records=51 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1955,"address":"1955","detail":"end_mark=1989 records=35 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":1994,"address":"1994","detail":"end_mark=2045 records=52 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":2050,"address":"2050","detail":"end_mark=2084 records=35 beyond_ram=yes","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":2089,"address":"2089","detail":"end_mark=2140 records=52 beyond_ram=yes","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":2145,"address":"2145","detail":"end_mark=2179 records=35 beyond_ram=yes","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":2184,"address":"2184","detail":"end_mark=2235 records=52 beyond_ram=yes","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":2240,"address":"2240","detail":"end_mark=2263 records=24 beyond_ram=yes","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":2268,"address":"2268","detail":"end_mark=2295 records=28 beyond_ram=yes","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":2300,"address":"2300","detail":"end_mark=2327 records=28 beyond_ram=yes","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":2332,"address":"2332","detail":"end_mark=2360 records=29 beyond_ram=yes","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":2365,"address":"2365","detail":"end_mark=2403 records=39 beyond_ram=yes","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":2408,"address":"2408","detail":"end_mark=2471 records=64 beyond_ram=yes","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":2476,"address":"2476","detail":"end_mark=2515 records=40 beyond_ram=yes","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":2520,"address":"2520","detail":"end_mark=2585 records=66 beyond_ram=yes","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":2590,"address":"2590","detail":"end_mark=2625 records=36 beyond_ram=yes","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":2630,"address":"2630","detail":"end_mark=2686 records=57 beyond_ram=yes","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":2691,"address":"2691","detail":"end_mark=2727 records=37 beyond_ram=yes","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":2732,"address":"2732","detail":"end_mark=2789 records=58 beyond_ram=yes","kind":"follows end mark","name":"","program":"buzz_xform.bin"}
+{"_names":[],"_record":0,"address":"0","detail":"end_mark=7 records=8 beyond_ram=no","kind":"image start","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":12,"address":"12","detail":"end_mark=21 records=10 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":26,"address":"26","detail":"end_mark=35 records=10 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":40,"address":"40","detail":"end_mark=46 records=7 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":51,"address":"51","detail":"end_mark=72 records=22 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":77,"address":"77","detail":"end_mark=77 records=1 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":82,"address":"82","detail":"end_mark=82 records=1 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":87,"address":"87","detail":"end_mark=87 records=1 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":92,"address":"92","detail":"end_mark=92 records=1 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":97,"address":"97","detail":"end_mark=97 records=1 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":102,"address":"102","detail":"end_mark=102 records=1 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":107,"address":"107","detail":"end_mark=114 records=8 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":108,"address":"108","detail":"end_mark=114 records=7 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":119,"address":"119","detail":"end_mark=140 records=22 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":123,"address":"123","detail":"end_mark=140 records=18 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":127,"address":"127","detail":"end_mark=140 records=14 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":145,"address":"145","detail":"end_mark=209 records=65 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":159,"address":"159","detail":"end_mark=209 records=51 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":214,"address":"214","detail":"end_mark=238 records=25 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":243,"address":"243","detail":"end_mark=255 records=13 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":260,"address":"260","detail":"end_mark=273 records=14 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":278,"address":"278","detail":"end_mark=298 records=21 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":303,"address":"303","detail":"end_mark=319 records=17 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":324,"address":"324","detail":"end_mark=355 records=32 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":360,"address":"360","detail":"end_mark=405 records=46 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":410,"address":"410","detail":"end_mark=413 records=4 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":418,"address":"418","detail":"end_mark=438 records=21 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":443,"address":"443","detail":"end_mark=451 records=9 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":456,"address":"456","detail":"end_mark=474 records=19 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":479,"address":"479","detail":"end_mark=485 records=7 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":490,"address":"490","detail":"end_mark=510 records=21 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":515,"address":"515","detail":"end_mark=515 records=1 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":520,"address":"520","detail":"end_mark=520 records=1 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":525,"address":"525","detail":"end_mark=537 records=13 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":542,"address":"542","detail":"end_mark=558 records=17 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":563,"address":"563","detail":"end_mark=579 records=17 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":584,"address":"584","detail":"end_mark=600 records=17 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":605,"address":"605","detail":"end_mark=606 records=2 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":606,"address":"606","detail":"end_mark=606 records=1 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":611,"address":"611","detail":"end_mark=621 records=11 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":626,"address":"626","detail":"end_mark=636 records=11 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":641,"address":"641","detail":"end_mark=651 records=11 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":656,"address":"656","detail":"end_mark=663 records=8 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":668,"address":"668","detail":"end_mark=689 records=22 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":694,"address":"694","detail":"end_mark=714 records=21 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":719,"address":"719","detail":"end_mark=729 records=11 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":734,"address":"734","detail":"end_mark=753 records=20 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":758,"address":"758","detail":"end_mark=763 records=6 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":768,"address":"768","detail":"end_mark=787 records=20 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":779,"address":"779","detail":"end_mark=787 records=9 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":792,"address":"792","detail":"end_mark=798 records=7 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":803,"address":"803","detail":"end_mark=807 records=5 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":812,"address":"812","detail":"end_mark=816 records=5 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":821,"address":"821","detail":"end_mark=860 records=40 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":832,"address":"832","detail":"end_mark=860 records=29 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":865,"address":"865","detail":"end_mark=871 records=7 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":876,"address":"876","detail":"end_mark=882 records=7 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":887,"address":"887","detail":"end_mark=893 records=7 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":898,"address":"898","detail":"end_mark=909 records=12 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":914,"address":"914","detail":"end_mark=919 records=6 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":924,"address":"924","detail":"end_mark=931 records=8 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":936,"address":"936","detail":"end_mark=941 records=6 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":946,"address":"946","detail":"end_mark=953 records=8 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":958,"address":"958","detail":"end_mark=967 records=10 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":972,"address":"972","detail":"end_mark=990 records=19 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":995,"address":"995","detail":"end_mark=1002 records=8 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1007,"address":"1007","detail":"end_mark=1015 records=9 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1020,"address":"1020","detail":"end_mark=1032 records=13 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1037,"address":"1037","detail":"end_mark=1049 records=13 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1054,"address":"1054","detail":"end_mark=1054 records=1 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1059,"address":"1059","detail":"end_mark=1059 records=1 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1064,"address":"1064","detail":"end_mark=1064 records=1 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1069,"address":"1069","detail":"end_mark=1069 records=1 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1074,"address":"1074","detail":"end_mark=1074 records=1 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1079,"address":"1079","detail":"end_mark=1079 records=1 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1084,"address":"1084","detail":"end_mark=1084 records=1 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1089,"address":"1089","detail":"end_mark=1089 records=1 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1094,"address":"1094","detail":"end_mark=1094 records=1 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1099,"address":"1099","detail":"end_mark=1107 records=9 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1101,"address":"1101","detail":"end_mark=1107 records=7 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1112,"address":"1112","detail":"end_mark=1112 records=1 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1117,"address":"1117","detail":"end_mark=1117 records=1 beyond_ram=no","kind":"host entry","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1122,"address":"1122","detail":"end_mark=1122 records=1 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1127,"address":"1127","detail":"end_mark=1161 records=35 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1166,"address":"1166","detail":"end_mark=1182 records=17 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1187,"address":"1187","detail":"end_mark=1191 records=5 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1196,"address":"1196","detail":"end_mark=1200 records=5 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1205,"address":"1205","detail":"end_mark=1209 records=5 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1214,"address":"1214","detail":"end_mark=1244 records=31 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1249,"address":"1249","detail":"end_mark=1264 records=16 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1269,"address":"1269","detail":"end_mark=1286 records=18 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1291,"address":"1291","detail":"end_mark=1329 records=39 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1334,"address":"1334","detail":"end_mark=1353 records=20 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1358,"address":"1358","detail":"end_mark=1379 records=22 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1384,"address":"1384","detail":"end_mark=1416 records=33 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1421,"address":"1421","detail":"end_mark=1441 records=21 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1446,"address":"1446","detail":"end_mark=1476 records=31 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1481,"address":"1481","detail":"end_mark=1497 records=17 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1502,"address":"1502","detail":"end_mark=1519 records=18 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1524,"address":"1524","detail":"end_mark=1546 records=23 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1551,"address":"1551","detail":"end_mark=1585 records=35 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1590,"address":"1590","detail":"end_mark=1616 records=27 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1621,"address":"1621","detail":"end_mark=1648 records=28 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1653,"address":"1653","detail":"end_mark=1671 records=19 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1676,"address":"1676","detail":"end_mark=1694 records=19 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1699,"address":"1699","detail":"end_mark=1724 records=26 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1729,"address":"1729","detail":"end_mark=1758 records=30 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1763,"address":"1763","detail":"end_mark=1796 records=34 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1801,"address":"1801","detail":"end_mark=1851 records=51 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1856,"address":"1856","detail":"end_mark=1890 records=35 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1895,"address":"1895","detail":"end_mark=1946 records=52 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1951,"address":"1951","detail":"end_mark=1985 records=35 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":1990,"address":"1990","detail":"end_mark=2041 records=52 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":2046,"address":"2046","detail":"end_mark=2080 records=35 beyond_ram=no","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":2085,"address":"2085","detail":"end_mark=2136 records=52 beyond_ram=yes","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":2141,"address":"2141","detail":"end_mark=2164 records=24 beyond_ram=yes","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":2169,"address":"2169","detail":"end_mark=2196 records=28 beyond_ram=yes","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":2201,"address":"2201","detail":"end_mark=2228 records=28 beyond_ram=yes","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
+{"_names":[],"_record":2233,"address":"2233","detail":"end_mark=2261 records=29 beyond_ram=yes","kind":"follows end mark","name":"","program":"buzz_ucode_ip30.bin"}
