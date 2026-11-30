@@ -18172,7 +18172,7 @@
 {"doc":"software/kernel/driver-functions.md#kernel-driver-functions-one-entry-each","grade":"understood","row":18171,"section":"Kernel driver functions, one entry each","state":"Done"}
 {"doc":"software/kernel/driver-functions.md#kernel-driver-functions-one-entry-each","grade":"understood","row":18172,"section":"Kernel driver functions, one entry each","state":"Done"}
 {"doc":"software/kernel/driver-functions.md#kernel-driver-functions-one-entry-each","grade":"understood","row":18173,"section":"Kernel driver functions, one entry each","state":"Done"}
-{"doc":"software/kernel/ip30/readings/builds-vpro-patch-4103-odyssey.a-odsy_tport.o.md#readings-buildsvpro-patch-4103usrcpusysgenip30bootodysseyaodsy_tporto","grade":"located","row":18174,"section":"Readings: `builds/vpro-patch-4103/usr/cpu/sysgen/IP30boot/odyssey.a(odsy_tport.o)`","state":"Partial"}
+{"doc":"software/kernel/ip30/readings/builds-vpro-patch-4103-usr-cpu-sysgen-IP30boot-odyssey.a(odsy_tport.o)-roles-haiku.md#role-readings-buildsvpro-patch-4103usrcpusysgenip30bootodysseyaodsy_tporto","grade":"understood","row":18174,"section":"Role readings: `builds/vpro-patch-4103/usr/cpu/sysgen/IP30boot/odyssey.a(odsy_tport.o)`","state":"Done"}
 {"doc":"software/kernel/driver-functions.md#kernel-driver-functions-one-entry-each","grade":"understood","row":18175,"section":"Kernel driver functions, one entry each","state":"Done"}
 {"doc":"software/kernel/driver-functions.md#kernel-driver-functions-one-entry-each","grade":"understood","row":18176,"section":"Kernel driver functions, one entry each","state":"Done"}
 {"doc":"software/kernel/driver-functions.md#kernel-driver-functions-one-entry-each","grade":"understood","row":18177,"section":"Kernel driver functions, one entry each","state":"Done"}
@@ -35748,7 +35748,7 @@
 {"doc":"software/kernel/driver-functions.md#kernel-driver-functions-one-entry-each","grade":"understood","row":35747,"section":"Kernel driver functions, one entry each","state":"Done"}
 {"doc":"software/kernel/driver-functions.md#kernel-driver-functions-one-entry-each","grade":"understood","row":35748,"section":"Kernel driver functions, one entry each","state":"Done"}
 {"doc":"software/kernel/driver-functions.md#kernel-driver-functions-one-entry-each","grade":"understood","row":35749,"section":"Kernel driver functions, one entry each","state":"Done"}
-{"doc":"software/kernel/ip30/readings/builds-vpro-patch-4103-odyssey.a-odsy_tport.o.md#readings-buildsvpro-patch-4103usrcpusysgenip30bootodysseyaodsy_tporto","grade":"located","row":35750,"section":"Readings: `builds/vpro-patch-4103/usr/cpu/sysgen/IP30boot/odyssey.a(odsy_tport.o)`","state":"Partial"}
+{"doc":"software/kernel/ip30/readings/builds-vpro-patch-4103-usr-cpu-sysgen-IP30boot-odyssey.a(odsy_tport.o)-roles-haiku.md#role-readings-buildsvpro-patch-4103usrcpusysgenip30bootodysseyaodsy_tporto","grade":"understood","row":35750,"section":"Role readings: `builds/vpro-patch-4103/usr/cpu/sysgen/IP30boot/odyssey.a(odsy_tport.o)`","state":"Done"}
 {"doc":"software/kernel/driver-functions.md#kernel-driver-functions-one-entry-each","grade":"understood","row":35751,"section":"Kernel driver functions, one entry each","state":"Done"}
 {"doc":"software/kernel/driver-functions.md#kernel-driver-functions-one-entry-each","grade":"understood","row":35752,"section":"Kernel driver functions, one entry each","state":"Done"}
 {"doc":"software/kernel/driver-functions.md#kernel-driver-functions-one-entry-each","grade":"understood","row":35753,"section":"Kernel driver functions, one entry each","state":"Done"}
