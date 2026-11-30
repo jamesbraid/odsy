@@ -190,7 +190,7 @@ The board record itself is driver state, not hardware. Its offsets are defined i
 
 | Routine | Words | Grade |
 |---|---|---|
-| the set graphics-context Odyssey driver request (textport state) | 0x10019, 0x10404, 0x10422, 0x10424, 0x10c21, 0x11017, 0x11023, colour words 0xc580c406, 0xc580cc08, 0xce80cc08 | established (constant forms) |
+| `ODSY_SET_GC` (textport state) | 0x10019, 0x10404, 0x10422, 0x10424, 0x10c21, 0x11017, 0x11023, colour words 0xc580c406, 0xc580cc08, 0xce80cc08 | established (constant forms) |
 | `odsy_sboxfi`, `odsy_pnt2i` | 0x10019, 0x10046, 0x10443, 0x14001, 0x14400 (pnt2i), 0x8080c800 (pnt2i) | established (constant forms) |
 | `odsy_drawbitmap` | 0x10019, 0x10046, 0x1043f, 0x10443, 0x13c4e, 0x13c4f, 0x14001, 0x14400, 0x8080c800 | established (constant forms) |
 | `odsy_color` | 0xc580c406 | established (constant forms) |

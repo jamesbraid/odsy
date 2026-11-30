@@ -6,7 +6,7 @@ Bit-level detail of the flags and status words is in `BUZZ.h`; the display-side 
 
 ## Crossbar widget header (0x00 to 0x5c)
 
-The layout of this block is published in the shipped header the Odyssey stack header 6 (6.5.30) and in the public Linux IP30 port's asm/xtalk/xwidget.h. The board follows it.
+The layout of this block is published in the shipped header `sys/xtalk/xwidget.h` (6.5.30) and in the public Linux IP30 port's asm/xtalk/xwidget.h. The board follows it.
 
 | Offset | Access | Role and derivation |
 |---|---|---|
