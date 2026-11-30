@@ -47,6 +47,8 @@ The toolchain needs `dwarfdump` (build the `libdwarf` submodule), big-endian MIP
 
 ## Evidence order
 
+IRIX source rules: `retools/docs/irix-source.md`.
+
 Take a register or behaviour fact from the highest source that states it, and grade it by that source. The order, the reset-value rules and the checks that enforce them are in [retools/tools/README-analysis.md](retools/tools/README-analysis.md#evidence-order). In short: IRIX source, shipped binaries, public Linux, OpenBSD and NetBSD drivers (established once the IRIX source confirms them), published manuals, then other projects' notes and emulator code, which may confirm or contradict a fact and never supply one. Emulator runs are model behaviour, never hardware evidence. A physical hardware read is a last resort and needs the repository owner's approval.
 
 ## 5. Evidence: software only, any source
@@ -55,7 +57,7 @@ No hardware is available. Do not plan, request or wait for measurements on a rea
 
 Running a shipped routine in `retools/tools/mips_shim.py` shows what that software computes. It says nothing about the board, so label it as the software's behaviour.
 
-Write findings in your own words. Never paste vendor source, HDL, comments, macro bodies or proprietary binaries into the repository. Cite IRIX source by path in the tree. Symbol names from a shipped binary and names in published headers and manuals are fine.
+Write findings in your own words. Never paste vendor source, HDL, comments, macro bodies or proprietary binaries into the repository. Cite IRIX source in the tree. Symbol names from a shipped binary and names in published headers and manuals are fine.
 
 - Before you call a fact unknown, search the binaries, the published documents and captures, the PROM code and the IRIX source tree, and list those routes among the routes tried.
 - Use "established" only for what you read in full: the whole function body or table in a binary, the passage in a published document, or the IRIX source passage that defines the fact. A reading built from call lists, store summaries, a sibling build or a name is "inferred". Never reword an entry to change its grade. Independent audits sample entries against the binaries, and their rates are published beside the coverage figures.
