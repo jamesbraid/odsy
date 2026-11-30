@@ -82,14 +82,14 @@ Done is a role written, graded and cited; Partial is located but not yet explain
 | Table | Rows | To do | Partial | Done | % Done |
 |---|---:|---:|---:|---:|---:|
 | binaries | 276 | 8 | 0 | 268 | 97.1 |
-| functions | 106592 | 24853 | 61754 | 19985 | 18.7 |
+| functions | 106592 | 24853 | 62172 | 19567 | 18.4 |
 | mmio | 67 | 2 | 7 | 58 | 86.6 |
 | tokens | 271 | 3 | 2 | 266 | 98.2 |
 | ioctls | 92 | 0 | 0 | 92 | 100.0 |
 | ucode | 247 | 0 | 0 | 247 | 100.0 |
 | spec-registers | 0 | 0 | 0 | 0 | 0.0 |
 
-Checklist key `14e482ab293a` (276 files in scope); cross-workspace check: skipped crime: no roles.json at c35c46ce1f30, skipped kona: no roles.json at 0ca97bd79ebf.
+Checklist key `14e482ab293a` (276 files in scope); cross-workspace check: crime c7dde701b41d, kona 4f7b988ce39e.
 <!-- re-status:end -->
 
 ## License
