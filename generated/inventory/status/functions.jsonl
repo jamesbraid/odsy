@@ -1038,7 +1038,7 @@
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1037,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1038,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1039,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1040,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":1040,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-from-the-body-alone","grade":"understood","row":1041,"section":"O32 IP30 routines read from the body alone","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-from-the-body-alone","grade":"understood","row":1042,"section":"O32 IP30 routines read from the body alone","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1043,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
@@ -1061,8 +1061,8 @@
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1060,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1061,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1062,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-memory-object-and-transfer-paths","grade":"located","row":1063,"section":"64-bit IP30 library: memory-object and transfer paths","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1064,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":1063,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":1064,"section":"Copies that differ","state":"Done"}
 {"doc":"devices/buzz/words.md#validator-only-raster-blocks-stored-to-the-fifo","grade":"located","row":1065,"section":"Validator-only raster blocks stored to the FIFO","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1066,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1067,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
@@ -1084,10 +1084,10 @@
 {"doc":"software/opengl/libglcore-functions.md#o32-attribute-setters-read-from-the-6530-media-build","grade":"understood","row":1083,"section":"o32 attribute setters read from the 6.5.30 media build","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"understood","row":1084,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-polygon-material-and-stipple-paths","grade":"located","row":1085,"section":"64-bit IP30 library: polygon, material and stipple paths","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1086,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":1086,"section":"Copies that differ","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"understood","row":1087,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-polygon-material-and-stipple-paths","grade":"located","row":1088,"section":"64-bit IP30 library: polygon, material and stipple paths","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1089,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":1089,"section":"Copies that differ","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-polygon-material-and-stipple-paths","grade":"located","row":1090,"section":"64-bit IP30 library: polygon, material and stipple paths","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-polygon-material-and-stipple-paths","grade":"located","row":1091,"section":"64-bit IP30 library: polygon, material and stipple paths","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1092,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
@@ -1157,7 +1157,7 @@
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1156,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"understood","row":1157,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"understood","row":1158,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Done"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1159,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":1159,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1160,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1161,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-usrgfxarchip30odsylibglcoreso","grade":"located","row":1162,"section":"Readings: `usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
@@ -1174,13 +1174,13 @@
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1173,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1174,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1175,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1176,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":1176,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1177,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"understood","row":1178,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1179,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1180,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1181,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1182,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":1182,"section":"Copies that differ","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-usrgfxarchip30odsylibglcoreso","grade":"located","row":1183,"section":"Readings: `usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-in-full","grade":"understood","row":1184,"section":"O32 IP30 routines read in full","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-in-full","grade":"understood","row":1185,"section":"O32 IP30 routines read in full","state":"Done"}
@@ -1216,18 +1216,18 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-usrgfxarchip30odsylibglcoreso","grade":"located","row":1215,"section":"Readings: `usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-usrgfxarchip30odsylibglcoreso","grade":"located","row":1216,"section":"Readings: `usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1217,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1218,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1219,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1220,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":1218,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":1219,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":1220,"section":"Copies that differ","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1221,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-in-full","grade":"understood","row":1222,"section":"O32 IP30 routines read in full","state":"Done"}
-{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":1223,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":1223,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-filter-and-display-list-paths","grade":"located","row":1224,"section":"64-bit IP30 library: filter and display-list paths","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-filter-and-display-list-paths","grade":"located","row":1225,"section":"64-bit IP30 library: filter and display-list paths","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-from-the-body-alone","grade":"understood","row":1226,"section":"O32 IP30 routines read from the body alone","state":"Done"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1227,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1228,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1229,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":1227,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":1228,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":1229,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-filter-and-display-list-paths","grade":"located","row":1230,"section":"64-bit IP30 library: filter and display-list paths","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1231,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1232,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
@@ -1276,14 +1276,14 @@
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-from-the-body-alone","grade":"understood","row":1275,"section":"O32 IP30 routines read from the body alone","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-from-the-body-alone","grade":"understood","row":1276,"section":"O32 IP30 routines read from the body alone","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-from-the-body-alone","grade":"understood","row":1277,"section":"O32 IP30 routines read from the body alone","state":"Done"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1278,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1279,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1280,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1281,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1282,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1283,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1284,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1285,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":1278,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":1279,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":1280,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":1281,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":1282,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":1283,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":1284,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":1285,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1286,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-in-full","grade":"understood","row":1287,"section":"O32 IP30 routines read in full","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1288,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
@@ -1368,8 +1368,8 @@
 {"doc":"devices/buzz/pixel-paths.md#raster-distance","grade":"located","row":1367,"section":"Raster distance","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":1368,"section":"Copies that differ","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":1369,"section":"Copies that differ","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1370,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1371,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":1370,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":1371,"section":"Copies that differ","state":"Done"}
 {"doc":"devices/buzz/pixel-paths.md#raster-distance","grade":"located","row":1372,"section":"Raster distance","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-usrgfxarchip30odsylibglcoreso","grade":"located","row":1373,"section":"Readings: `usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-usrgfxarchip30odsylibglcoreso","grade":"located","row":1374,"section":"Readings: `usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
@@ -1619,7 +1619,7 @@
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-from-the-body-alone","grade":"understood","row":1618,"section":"O32 IP30 routines read from the body alone","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-from-the-body-alone","grade":"understood","row":1619,"section":"O32 IP30 routines read from the body alone","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1620,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1621,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":1621,"section":"Copies that differ","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1622,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"understood","row":1623,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"understood","row":1624,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Done"}
@@ -1636,14 +1636,14 @@
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"understood","row":1635,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"understood","row":1636,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1637,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1638,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":1638,"section":"Copies that differ","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1639,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1640,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":1641,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":1640,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":1641,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1642,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1643,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1644,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":1645,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":1645,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1646,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-in-full","grade":"understood","row":1647,"section":"O32 IP30 routines read in full","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1648,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
@@ -12809,7 +12809,7 @@
 {"doc":"software/opengl/libglcore-odyssey-builds.md#64-bit-ip30-routines-read-in-full","grade":"understood","row":12808,"section":"64-bit IP30 routines read in full","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":12809,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-drawing-and-command-senders","grade":"located","row":12810,"section":"64-bit IP30 library: drawing and command senders","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so-roles-haiku.md#role-readings-builds6530-mediausrgfxarchip30odsy64libglcoreso","grade":"understood","row":12811,"section":"Role readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so`","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":12811,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#64-bit-ip30-routines-read-in-full","grade":"understood","row":12812,"section":"64-bit IP30 routines read in full","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":12813,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":12814,"section":"Copies that differ","state":"Done"}
@@ -12889,7 +12889,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":12888,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so.md#builds6530-mediausrgfxarchip30odsy64libglcoreso-at-0x21a8e30","grade":"understood","row":12889,"section":"`builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so` at `0x21a8e30`","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so.md#builds6530-mediausrgfxarchip30odsy64libglcoreso-at-0x231ff80","grade":"understood","row":12890,"section":"`builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so` at `0x231ff80`","state":"Done"}
-{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":12891,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":12891,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#64-bit-ip30-routines-read-in-full","grade":"understood","row":12892,"section":"64-bit IP30 routines read in full","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so-roles-haiku.md#role-readings-builds6530-mediausrgfxarchip30odsy64libglcoreso","grade":"understood","row":12893,"section":"Role readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so.md#builds6530-mediausrgfxarchip30odsy64libglcoreso-at-0x21a8e30","grade":"located","row":12894,"section":"`builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so` at `0x21a8e30`","state":"Partial"}
@@ -13100,8 +13100,8 @@
 {"doc":"devices/buzz/pixel-paths.md#raster-distance","grade":"located","row":13099,"section":"Raster distance","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":13100,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":13101,"section":"Copies that differ","state":"Done"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so-roles-haiku.md#role-readings-builds6530-mediausrgfxarchip30odsy64libglcoreso","grade":"understood","row":13102,"section":"Role readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so`","state":"Done"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so-roles-haiku.md#role-readings-builds6530-mediausrgfxarchip30odsy64libglcoreso","grade":"understood","row":13103,"section":"Role readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so`","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":13102,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":13103,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so-roles-haiku.md#skipped","grade":"understood","row":13104,"section":"Skipped","state":"Done"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":13105,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":13106,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
@@ -18880,7 +18880,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":18879,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":18880,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-memory-object-and-transfer-paths","grade":"located","row":18881,"section":"64-bit IP30 library: memory-object and transfer paths","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":18882,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":18882,"section":"Copies that differ","state":"Done"}
 {"doc":"devices/buzz/words.md#validator-only-raster-blocks-stored-to-the-fifo","grade":"located","row":18883,"section":"Validator-only raster blocks stored to the FIFO","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":18884,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":18885,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
@@ -18973,7 +18973,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":18972,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-vpro-patch-4103-routines-read-in-full","grade":"understood","row":18973,"section":"O32 vpro-patch-4103 routines read in full","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-vpro-patch-4103-routines-read-in-full","grade":"understood","row":18974,"section":"O32 vpro-patch-4103 routines read in full","state":"Done"}
-{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":18975,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":18975,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":18976,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/diagnostics-and-libgl-functions.md#libglso","grade":"named-only","row":18977,"section":"`libGL.so`","state":"To do"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-buildsvpro-patch-4103usrgfxarchip30odsylibglcoreso","grade":"located","row":18978,"section":"Readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
@@ -18990,7 +18990,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":18989,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"devices/buzz/README.md#command-stream-register-blocks","grade":"named-only","row":18990,"section":"Command-stream register blocks","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":18991,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":18992,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":18992,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#64-bit-ip30-routines-read-in-full","grade":"named-only","row":18993,"section":"64-bit IP30 routines read in full","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-vpro-patch-4103-routines-read-in-full","grade":"understood","row":18994,"section":"O32 vpro-patch-4103 routines read in full","state":"Done"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":18995,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
@@ -19033,13 +19033,13 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19032,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19033,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19034,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":19035,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":19035,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-filter-and-display-list-paths","grade":"located","row":19036,"section":"64-bit IP30 library: filter and display-list paths","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-filter-and-display-list-paths","grade":"located","row":19037,"section":"64-bit IP30 library: filter and display-list paths","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19038,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19039,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19040,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":19041,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":19041,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-filter-and-display-list-paths","grade":"located","row":19042,"section":"64-bit IP30 library: filter and display-list paths","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19043,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19044,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
@@ -19180,8 +19180,8 @@
 {"doc":"devices/buzz/pixel-paths.md#raster-distance","grade":"located","row":19179,"section":"Raster distance","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":19180,"section":"Copies that differ","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":19181,"section":"Copies that differ","state":"Partial"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19182,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19183,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":19182,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":19183,"section":"Copies that differ","state":"Done"}
 {"doc":"devices/buzz/pixel-paths.md#raster-distance","grade":"located","row":19184,"section":"Raster distance","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19185,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19186,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
@@ -19442,11 +19442,11 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19441,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19442,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19443,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":19444,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":19444,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19445,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/kernel/driver-functions.md#kernel-driver-functions-one-entry-each","grade":"named-only","row":19446,"section":"Kernel driver functions, one entry each","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19447,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":19448,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":19448,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":19449,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-in-full","grade":"understood","row":19450,"section":"O32 IP30 routines read in full","state":"Done"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19451,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
@@ -24933,8 +24933,8 @@
 {"doc":"devices/buzz/pixel-paths.md#raster-distance","grade":"located","row":24932,"section":"Raster distance","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":24933,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":24934,"section":"Copies that differ","state":"Done"}
-{"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":24935,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
-{"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":24936,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":24935,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":24936,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":24937,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":24938,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":24939,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
@@ -30738,8 +30738,8 @@
 {"doc":"devices/buzz/pixel-paths.md#raster-distance","grade":"located","row":30737,"section":"Raster distance","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":30738,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":30739,"section":"Copies that differ","state":"Done"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30740,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30741,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":30740,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":30741,"section":"Copies that differ","state":"Done"}
 {"doc":"devices/buzz/pixel-paths.md#raster-distance","grade":"located","row":30742,"section":"Raster distance","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30743,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30744,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
@@ -36456,7 +36456,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36455,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36456,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-memory-object-and-transfer-paths","grade":"located","row":36457,"section":"64-bit IP30 library: memory-object and transfer paths","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":36458,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":36458,"section":"Copies that differ","state":"Done"}
 {"doc":"devices/buzz/words.md#validator-only-raster-blocks-stored-to-the-fifo","grade":"located","row":36459,"section":"Validator-only raster blocks stored to the FIFO","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36460,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36461,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
@@ -36549,7 +36549,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36548,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-vpro-patch-4103-routines-read-in-full","grade":"understood","row":36549,"section":"O32 vpro-patch-4103 routines read in full","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-vpro-patch-4103-routines-read-in-full","grade":"understood","row":36550,"section":"O32 vpro-patch-4103 routines read in full","state":"Done"}
-{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":36551,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":36551,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36552,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/diagnostics-and-libgl-functions.md#libglso","grade":"named-only","row":36553,"section":"`libGL.so`","state":"To do"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-buildsvpro-patch-4103usrgfxarchip30odsylibglcoreso","grade":"located","row":36554,"section":"Readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
@@ -36566,7 +36566,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36565,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"devices/buzz/README.md#command-stream-register-blocks","grade":"named-only","row":36566,"section":"Command-stream register blocks","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36567,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":36568,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":36568,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#64-bit-ip30-routines-read-in-full","grade":"named-only","row":36569,"section":"64-bit IP30 routines read in full","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-vpro-patch-4103-routines-read-in-full","grade":"understood","row":36570,"section":"O32 vpro-patch-4103 routines read in full","state":"Done"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36571,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
@@ -36609,13 +36609,13 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36608,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36609,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36610,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":36611,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":36611,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-filter-and-display-list-paths","grade":"located","row":36612,"section":"64-bit IP30 library: filter and display-list paths","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-filter-and-display-list-paths","grade":"located","row":36613,"section":"64-bit IP30 library: filter and display-list paths","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36614,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36615,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36616,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":36617,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":36617,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-filter-and-display-list-paths","grade":"located","row":36618,"section":"64-bit IP30 library: filter and display-list paths","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36619,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36620,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
@@ -36756,8 +36756,8 @@
 {"doc":"devices/buzz/pixel-paths.md#raster-distance","grade":"located","row":36755,"section":"Raster distance","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":36756,"section":"Copies that differ","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":36757,"section":"Copies that differ","state":"Partial"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36758,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36759,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":36758,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":36759,"section":"Copies that differ","state":"Done"}
 {"doc":"devices/buzz/pixel-paths.md#raster-distance","grade":"located","row":36760,"section":"Raster distance","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36761,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36762,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
@@ -37018,11 +37018,11 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":37017,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":37018,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":37019,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":37020,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":37020,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":37021,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/kernel/driver-functions.md#kernel-driver-functions-one-entry-each","grade":"named-only","row":37022,"section":"Kernel driver functions, one entry each","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":37023,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":37024,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":37024,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":37025,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-in-full","grade":"understood","row":37026,"section":"O32 IP30 routines read in full","state":"Done"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":37027,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
@@ -42509,8 +42509,8 @@
 {"doc":"devices/buzz/pixel-paths.md#raster-distance","grade":"located","row":42508,"section":"Raster distance","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":42509,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":42510,"section":"Copies that differ","state":"Done"}
-{"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":42511,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
-{"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":42512,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":42511,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":42512,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":42513,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":42514,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":42515,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
@@ -48314,8 +48314,8 @@
 {"doc":"devices/buzz/pixel-paths.md#raster-distance","grade":"located","row":48313,"section":"Raster distance","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":48314,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":48315,"section":"Copies that differ","state":"Done"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48316,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48317,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":48316,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":48317,"section":"Copies that differ","state":"Done"}
 {"doc":"devices/buzz/pixel-paths.md#raster-distance","grade":"located","row":48318,"section":"Raster distance","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48319,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48320,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
@@ -68089,7 +68089,7 @@
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68088,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68089,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68090,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68091,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":68091,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-from-the-body-alone","grade":"understood","row":68092,"section":"O32 IP30 routines read from the body alone","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-from-the-body-alone","grade":"understood","row":68093,"section":"O32 IP30 routines read from the body alone","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68094,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
@@ -68112,8 +68112,8 @@
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68111,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68112,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68113,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-memory-object-and-transfer-paths","grade":"located","row":68114,"section":"64-bit IP30 library: memory-object and transfer paths","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68115,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":68114,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":68115,"section":"Copies that differ","state":"Done"}
 {"doc":"devices/buzz/words.md#validator-only-raster-blocks-stored-to-the-fifo","grade":"located","row":68116,"section":"Validator-only raster blocks stored to the FIFO","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68117,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68118,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
@@ -68135,10 +68135,10 @@
 {"doc":"software/opengl/libglcore-functions.md#o32-attribute-setters-read-from-the-6530-media-build","grade":"understood","row":68134,"section":"o32 attribute setters read from the 6.5.30 media build","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"understood","row":68135,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-polygon-material-and-stipple-paths","grade":"located","row":68136,"section":"64-bit IP30 library: polygon, material and stipple paths","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68137,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":68137,"section":"Copies that differ","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"understood","row":68138,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-polygon-material-and-stipple-paths","grade":"located","row":68139,"section":"64-bit IP30 library: polygon, material and stipple paths","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68140,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":68140,"section":"Copies that differ","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-polygon-material-and-stipple-paths","grade":"located","row":68141,"section":"64-bit IP30 library: polygon, material and stipple paths","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-polygon-material-and-stipple-paths","grade":"located","row":68142,"section":"64-bit IP30 library: polygon, material and stipple paths","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68143,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
@@ -68208,7 +68208,7 @@
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68207,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"understood","row":68208,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"understood","row":68209,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Done"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68210,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":68210,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68211,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68212,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-usrgfxarchip30odsylibglcoreso","grade":"located","row":68213,"section":"Readings: `usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
@@ -68225,13 +68225,13 @@
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68224,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68225,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68226,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68227,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":68227,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68228,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"understood","row":68229,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68230,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68231,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68232,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68233,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":68233,"section":"Copies that differ","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-usrgfxarchip30odsylibglcoreso","grade":"located","row":68234,"section":"Readings: `usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-in-full","grade":"understood","row":68235,"section":"O32 IP30 routines read in full","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-in-full","grade":"understood","row":68236,"section":"O32 IP30 routines read in full","state":"Done"}
@@ -68267,18 +68267,18 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-usrgfxarchip30odsylibglcoreso","grade":"located","row":68266,"section":"Readings: `usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-usrgfxarchip30odsylibglcoreso","grade":"located","row":68267,"section":"Readings: `usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68268,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68269,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68270,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68271,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":68269,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":68270,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":68271,"section":"Copies that differ","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68272,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-in-full","grade":"understood","row":68273,"section":"O32 IP30 routines read in full","state":"Done"}
-{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":68274,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":68274,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-filter-and-display-list-paths","grade":"located","row":68275,"section":"64-bit IP30 library: filter and display-list paths","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-filter-and-display-list-paths","grade":"located","row":68276,"section":"64-bit IP30 library: filter and display-list paths","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-from-the-body-alone","grade":"understood","row":68277,"section":"O32 IP30 routines read from the body alone","state":"Done"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68278,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68279,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68280,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":68278,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":68279,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":68280,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-filter-and-display-list-paths","grade":"located","row":68281,"section":"64-bit IP30 library: filter and display-list paths","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68282,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68283,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
@@ -68327,14 +68327,14 @@
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-from-the-body-alone","grade":"understood","row":68326,"section":"O32 IP30 routines read from the body alone","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-from-the-body-alone","grade":"understood","row":68327,"section":"O32 IP30 routines read from the body alone","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-from-the-body-alone","grade":"understood","row":68328,"section":"O32 IP30 routines read from the body alone","state":"Done"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68329,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68330,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68331,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68332,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68333,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68334,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68335,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68336,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":68329,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":68330,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":68331,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":68332,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":68333,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":68334,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":68335,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":68336,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68337,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-in-full","grade":"understood","row":68338,"section":"O32 IP30 routines read in full","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68339,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
@@ -68419,8 +68419,8 @@
 {"doc":"devices/buzz/pixel-paths.md#raster-distance","grade":"located","row":68418,"section":"Raster distance","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":68419,"section":"Copies that differ","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":68420,"section":"Copies that differ","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68421,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68422,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":68421,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":68422,"section":"Copies that differ","state":"Done"}
 {"doc":"devices/buzz/pixel-paths.md#raster-distance","grade":"located","row":68423,"section":"Raster distance","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-usrgfxarchip30odsylibglcoreso","grade":"located","row":68424,"section":"Readings: `usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-usrgfxarchip30odsylibglcoreso","grade":"located","row":68425,"section":"Readings: `usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
@@ -68670,7 +68670,7 @@
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-from-the-body-alone","grade":"understood","row":68669,"section":"O32 IP30 routines read from the body alone","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-from-the-body-alone","grade":"understood","row":68670,"section":"O32 IP30 routines read from the body alone","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68671,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68672,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":68672,"section":"Copies that differ","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68673,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"understood","row":68674,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"understood","row":68675,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Done"}
@@ -68687,14 +68687,14 @@
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"understood","row":68686,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"understood","row":68687,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68688,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68689,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":68689,"section":"Copies that differ","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68690,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68691,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":68692,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":68691,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":68692,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68693,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68694,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68695,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":68696,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":68696,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68697,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-in-full","grade":"understood","row":68698,"section":"O32 IP30 routines read in full","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68699,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
@@ -79860,7 +79860,7 @@
 {"doc":"software/opengl/libglcore-odyssey-builds.md#64-bit-ip30-routines-read-in-full","grade":"understood","row":79859,"section":"64-bit IP30 routines read in full","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":79860,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-drawing-and-command-senders","grade":"located","row":79861,"section":"64-bit IP30 library: drawing and command senders","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so-roles-haiku.md#role-readings-builds6530-mediausrgfxarchip30odsy64libglcoreso","grade":"understood","row":79862,"section":"Role readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so`","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":79862,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#64-bit-ip30-routines-read-in-full","grade":"understood","row":79863,"section":"64-bit IP30 routines read in full","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":79864,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":79865,"section":"Copies that differ","state":"Done"}
@@ -79940,7 +79940,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":79939,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so.md#builds6530-mediausrgfxarchip30odsy64libglcoreso-at-0x21a8e30","grade":"understood","row":79940,"section":"`builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so` at `0x21a8e30`","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-viewport-and-window-state-paths","grade":"located","row":79941,"section":"64-bit IP30 library: viewport and window state paths","state":"Partial"}
-{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":79942,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":79942,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#64-bit-ip30-routines-read-in-full","grade":"understood","row":79943,"section":"64-bit IP30 routines read in full","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so-roles-haiku.md#role-readings-builds6530-mediausrgfxarchip30odsy64libglcoreso","grade":"understood","row":79944,"section":"Role readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-clear-scissor-and-fog-dispatch","grade":"located","row":79945,"section":"64-bit IP30 library: clear scissor and fog dispatch","state":"Partial"}
@@ -80151,8 +80151,8 @@
 {"doc":"devices/buzz/pixel-paths.md#raster-distance","grade":"located","row":80150,"section":"Raster distance","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":80151,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":80152,"section":"Copies that differ","state":"Done"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so-roles-haiku.md#role-readings-builds6530-mediausrgfxarchip30odsy64libglcoreso","grade":"understood","row":80153,"section":"Role readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so`","state":"Done"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so-roles-haiku.md#role-readings-builds6530-mediausrgfxarchip30odsy64libglcoreso","grade":"understood","row":80154,"section":"Role readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so`","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":80153,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":80154,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so-roles-haiku.md#skipped","grade":"understood","row":80155,"section":"Skipped","state":"Done"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":80156,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":80157,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
@@ -85628,7 +85628,7 @@
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85627,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85628,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85629,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85630,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":85630,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-from-the-body-alone","grade":"understood","row":85631,"section":"O32 IP30 routines read from the body alone","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-from-the-body-alone","grade":"understood","row":85632,"section":"O32 IP30 routines read from the body alone","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85633,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
@@ -85651,8 +85651,8 @@
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85650,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85651,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85652,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-memory-object-and-transfer-paths","grade":"located","row":85653,"section":"64-bit IP30 library: memory-object and transfer paths","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85654,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":85653,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":85654,"section":"Copies that differ","state":"Done"}
 {"doc":"devices/buzz/words.md#validator-only-raster-blocks-stored-to-the-fifo","grade":"located","row":85655,"section":"Validator-only raster blocks stored to the FIFO","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85656,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85657,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
@@ -85674,10 +85674,10 @@
 {"doc":"software/opengl/libglcore-functions.md#o32-attribute-setters-read-from-the-6530-media-build","grade":"understood","row":85673,"section":"o32 attribute setters read from the 6.5.30 media build","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"understood","row":85674,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-polygon-material-and-stipple-paths","grade":"located","row":85675,"section":"64-bit IP30 library: polygon, material and stipple paths","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85676,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":85676,"section":"Copies that differ","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"understood","row":85677,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-polygon-material-and-stipple-paths","grade":"located","row":85678,"section":"64-bit IP30 library: polygon, material and stipple paths","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85679,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":85679,"section":"Copies that differ","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-polygon-material-and-stipple-paths","grade":"located","row":85680,"section":"64-bit IP30 library: polygon, material and stipple paths","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-polygon-material-and-stipple-paths","grade":"located","row":85681,"section":"64-bit IP30 library: polygon, material and stipple paths","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85682,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
@@ -85747,7 +85747,7 @@
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85746,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"understood","row":85747,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"understood","row":85748,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Done"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85749,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":85749,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85750,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85751,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-usrgfxarchip30odsylibglcoreso","grade":"located","row":85752,"section":"Readings: `usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
@@ -85764,13 +85764,13 @@
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85763,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85764,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85765,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85766,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":85766,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85767,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"understood","row":85768,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85769,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85770,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85771,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85772,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":85772,"section":"Copies that differ","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-usrgfxarchip30odsylibglcoreso","grade":"located","row":85773,"section":"Readings: `usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-in-full","grade":"understood","row":85774,"section":"O32 IP30 routines read in full","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-in-full","grade":"understood","row":85775,"section":"O32 IP30 routines read in full","state":"Done"}
@@ -85806,18 +85806,18 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-usrgfxarchip30odsylibglcoreso","grade":"located","row":85805,"section":"Readings: `usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-usrgfxarchip30odsylibglcoreso","grade":"located","row":85806,"section":"Readings: `usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85807,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85808,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85809,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85810,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":85808,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":85809,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":85810,"section":"Copies that differ","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85811,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-in-full","grade":"understood","row":85812,"section":"O32 IP30 routines read in full","state":"Done"}
-{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":85813,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":85813,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-filter-and-display-list-paths","grade":"located","row":85814,"section":"64-bit IP30 library: filter and display-list paths","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-filter-and-display-list-paths","grade":"located","row":85815,"section":"64-bit IP30 library: filter and display-list paths","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-from-the-body-alone","grade":"understood","row":85816,"section":"O32 IP30 routines read from the body alone","state":"Done"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85817,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85818,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85819,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":85817,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":85818,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":85819,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-filter-and-display-list-paths","grade":"located","row":85820,"section":"64-bit IP30 library: filter and display-list paths","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85821,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85822,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
@@ -85866,14 +85866,14 @@
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-from-the-body-alone","grade":"understood","row":85865,"section":"O32 IP30 routines read from the body alone","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-from-the-body-alone","grade":"understood","row":85866,"section":"O32 IP30 routines read from the body alone","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-from-the-body-alone","grade":"understood","row":85867,"section":"O32 IP30 routines read from the body alone","state":"Done"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85868,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85869,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85870,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85871,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85872,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85873,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85874,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85875,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":85868,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":85869,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":85870,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":85871,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":85872,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":85873,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":85874,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":85875,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85876,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-in-full","grade":"understood","row":85877,"section":"O32 IP30 routines read in full","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85878,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
@@ -85958,8 +85958,8 @@
 {"doc":"devices/buzz/pixel-paths.md#raster-distance","grade":"located","row":85957,"section":"Raster distance","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":85958,"section":"Copies that differ","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":85959,"section":"Copies that differ","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85960,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85961,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":85960,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":85961,"section":"Copies that differ","state":"Done"}
 {"doc":"devices/buzz/pixel-paths.md#raster-distance","grade":"located","row":85962,"section":"Raster distance","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-usrgfxarchip30odsylibglcoreso","grade":"located","row":85963,"section":"Readings: `usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-usrgfxarchip30odsylibglcoreso","grade":"located","row":85964,"section":"Readings: `usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
@@ -86209,7 +86209,7 @@
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-from-the-body-alone","grade":"understood","row":86208,"section":"O32 IP30 routines read from the body alone","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-from-the-body-alone","grade":"understood","row":86209,"section":"O32 IP30 routines read from the body alone","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":86210,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":86211,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":86211,"section":"Copies that differ","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":86212,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"understood","row":86213,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"understood","row":86214,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Done"}
@@ -86226,14 +86226,14 @@
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"understood","row":86225,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"understood","row":86226,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":86227,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":86228,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":86228,"section":"Copies that differ","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":86229,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":86230,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":86231,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":86230,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":86231,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":86232,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":86233,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":86234,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":86235,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":86235,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":86236,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-ip30-routines-read-in-full","grade":"understood","row":86237,"section":"O32 IP30 routines read in full","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":86238,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
@@ -97399,7 +97399,7 @@
 {"doc":"software/opengl/libglcore-odyssey-builds.md#64-bit-ip30-routines-read-in-full","grade":"understood","row":97398,"section":"64-bit IP30 routines read in full","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":97399,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-drawing-and-command-senders","grade":"located","row":97400,"section":"64-bit IP30 library: drawing and command senders","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so-roles-haiku.md#role-readings-builds6530-mediausrgfxarchip30odsy64libglcoreso","grade":"understood","row":97401,"section":"Role readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so`","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":97401,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#64-bit-ip30-routines-read-in-full","grade":"understood","row":97402,"section":"64-bit IP30 routines read in full","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":97403,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":97404,"section":"Copies that differ","state":"Done"}
@@ -97479,7 +97479,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":97478,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so.md#builds6530-mediausrgfxarchip30odsy64libglcoreso-at-0x21a8e30","grade":"understood","row":97479,"section":"`builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so` at `0x21a8e30`","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so.md#builds6530-mediausrgfxarchip30odsy64libglcoreso-at-0x231ff80","grade":"understood","row":97480,"section":"`builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so` at `0x231ff80`","state":"Done"}
-{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":97481,"section":"Copies that differ","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":97481,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#64-bit-ip30-routines-read-in-full","grade":"understood","row":97482,"section":"64-bit IP30 routines read in full","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so-roles-haiku.md#role-readings-builds6530-mediausrgfxarchip30odsy64libglcoreso","grade":"understood","row":97483,"section":"Role readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so.md#builds6530-mediausrgfxarchip30odsy64libglcoreso-at-0x21a8e30","grade":"located","row":97484,"section":"`builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so` at `0x21a8e30`","state":"Partial"}
@@ -97690,8 +97690,8 @@
 {"doc":"devices/buzz/pixel-paths.md#raster-distance","grade":"located","row":97689,"section":"Raster distance","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":97690,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":97691,"section":"Copies that differ","state":"Done"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so-roles-haiku.md#role-readings-builds6530-mediausrgfxarchip30odsy64libglcoreso","grade":"understood","row":97692,"section":"Role readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so`","state":"Done"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so-roles-haiku.md#role-readings-builds6530-mediausrgfxarchip30odsy64libglcoreso","grade":"understood","row":97693,"section":"Role readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so`","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":97692,"section":"Copies that differ","state":"Done"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":97693,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so-roles-haiku.md#skipped","grade":"understood","row":97694,"section":"Skipped","state":"Done"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":97695,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":97696,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
