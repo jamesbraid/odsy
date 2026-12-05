@@ -18,6 +18,7 @@
 | [compositor-probe.md](kernel/compositor-probe.md) | The compositor probe and the gfxinfo compositor lines | How the driver decides a compositor is fitted, and what `gfxinfo` prints from the result. |
 | [diag-messages.md](kernel/diag-messages.md) | Diagnostic and kernel-driver messages | The table diag-messages.tsv lists every call that prints, in four shipped targets of IRIX 6.5.30m and its diagnostic... |
 | [driver-functions.md](kernel/driver-functions.md) | Kernel driver functions, one entry each | Release IRIX 6.5.30m, `odyssey.a` members of the IP30 kernel build. |
+| [partial-command-recovery.md](kernel/partial-command-recovery.md) | A command cut short: what IRIX does at a context switch | Release IRIX 6.5.30m, IP30 `odsy_ctxsw.o`: the save request, the partial-command words of the saved record and their replay, the teardown paths. |
 | [ioctls.md](kernel/ioctls.md) | Ioctl entries, one per request | Release IRIX 6.5.30m, IP30 kernel objects (`odyssey.a` members, `gfx.o`, `rrm.o`). |
 | [kernel-config.md](kernel/kernel-config.md) | Kernel configuration files for the VPro driver | Three small text files under `var/sysgen/` tell the kernel configuration tool how to build the driver in or out. |
 | [kernel-flow-control.md](kernel/kernel-flow-control.md) | Kernel flow-control routines, one entry each | Release IRIX 6.5.30m, the flow-control credit manager `gfx_flow.o` inside the support archive `gfxs.a` of the IP30... |

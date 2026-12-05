@@ -44,7 +44,8 @@ The record is 16 KB, kernel-allocated and zeroed when the node is created (`odsy
 | 132 | vertex descriptor word 0 for `odsyRestoreVB`; selectors for the attribute slots | `odsyRestartContext` |
 | 140 + 8v | vertex descriptor for vertex v = 0 to 3 | `odsyRestoreVertex` |
 | 172 | pixel count of an interrupted programmed-I/O transfer | `odsyRestoreGfe`, `odsyRestartContext` |
-| 176, 180, 188 | the partial command words and their count | `odsyRestartContext` |
+| 176, 180, 188 | the partial command words and their count ([partial-command-recovery.md](../../software/kernel/partial-command-recovery.md)) | `odsyRestartContext` |
+| 184 | transfer-format word of an interrupted pixel transfer | `odsyRestoreGfe`, `odsyRestorePIOPixel` |
 | 256 + 4v, 768 + 16v + 4j | position command word and operands of vertex v | `odsyRestoreVertex` |
 | 272 to 544 in steps of 16 (not 464), operands 832 to 1920 | the seventeen attribute slots, four entries each | `odsyRestoreVB` |
 | 576, 592, 608, 624 with payloads at 2048, 2112, 2176, 2240 | four saved packets, header with payload length in bits 13:10 | `odsyRestoreGfe` |
