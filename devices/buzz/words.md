@@ -298,6 +298,7 @@ after the settle group, and the kernel's `odsyRestoreRaster`, which replays the 
   `__glOdysseySwapBuffers` ORs bit 23 into the third operand of the last of its three sends.
 - `0x00010424` (block 0x024, one operand, `odsy_tport.o`).
   Stored by the text-port state set-up routine, `odsyPushBufferSelect` (`odsy_drawable.o`) and replayed by `odsyRestoreRaster`. `odsyPushBufferSelect` builds the operand as a 4-bit mask copied from bits 0 to 3 of the board record word at +568, except that when the related record's word at +32 has any bit of 0x3c00 set the operand is 12 if any of those four flags is set and 0 otherwise; it sends the word after a settle sequence and also copies the four window-descriptor words (block 0x017) from +6948. The operand is a draw-buffer select (by inference, because no code names the field).
+  Geometry, clears and image writes all follow this one mask: a rectangle drawn after `glDrawBuffer(GL_FRONT_AND_BACK)` is sent once and reaches both buffers, while `GL_FRONT` only or `GL_BACK` only lands in one ([measured.md](measured.md) section 11, measured on a V10 and traced in the project's emulator; the exchange of the front and back pairs by pane swap state is in [pixel-paths.md](pixel-paths.md)). **inferred** for the field's role; the bits are front-left, front-right, back-left, back-right (**established** from the library's draw-buffer routine, 0x0d95bad0).
 
 ## Edge-flag words stored to the FIFO
 

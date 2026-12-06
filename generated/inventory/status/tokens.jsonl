@@ -106,7 +106,7 @@
 {"doc":"devices/buzz/words.md#validator-only-raster-blocks-stored-to-the-fifo","grade":"understood","row":105,"section":"Validator-only raster blocks stored to the FIFO","state":"Done"}
 {"doc":"devices/buzz/words.md#raster-state-words-stored-to-the-fifo","grade":"understood","row":106,"section":"Raster-state words stored to the FIFO","state":"Done"}
 {"doc":"devices/buzz/words.md#words-re-read-against-the-shipped-code","grade":"understood","row":107,"section":"Words re-read against the shipped code","state":"Done"}
-{"doc":"devices/buzz/words.md#words-re-read-against-the-shipped-code","grade":"understood","row":108,"section":"Words re-read against the shipped code","state":"Done"}
+{"doc":"devices/buzz/words.md#raster-state-words-stored-to-the-fifo","grade":"understood","row":108,"section":"Raster-state words stored to the FIFO","state":"Done"}
 {"doc":"devices/buzz/words.md#words-re-read-against-the-shipped-code","grade":"understood","row":109,"section":"Words re-read against the shipped code","state":"Done"}
 {"doc":"devices/buzz/words.md#framing-and-synchronisation-words-stored-to-the-fifo","grade":"understood","row":110,"section":"Framing and synchronisation words stored to the FIFO","state":"Done"}
 {"doc":"devices/buzz/words.md#framing-and-synchronisation-words-stored-to-the-fifo","grade":"no-software-dependency","row":111,"section":"Framing and synchronisation words stored to the FIFO","state":"Done"}
