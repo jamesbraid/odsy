@@ -104,16 +104,26 @@ Release IRIX 6.5.30m, `odyssey.a` members of the IP30 kernel build. Each entry s
   path parked.
 - `odsySwapBuffer` (`odsy_retrace.o`, offset 0x13c, 580 bytes): **established.**
   Build: `6.5.30-media/usr/cpu/sysgen/IP30boot/odyssey.a(odsy_retrace.o)`.
-  Swaps the front and back buffers of one window id. It rejects ids of 32 or more with error 22, splits
-  the ids that swap now by their new buffer bit (the ones with the bit set go to 0x10c4 and the others to
-  0x10cc), writes the ids whose buffer shadow differs to 0x10b4, writes the group mask to 0x10bc and
-  updates its record shadow at +28528, calling `odsyValidateBuffer` for each window that completes.
+  Swaps the front and back buffers of one window id. It rejects ids of 32 or more with error 22. A window
+  whose retrace target (per-id record +12) is above the retrace counter (+128) and whose bit is clear in the
+  immediate mask +28576 is only added to the waiting set +28552 (waiting for its retrace count), and the call
+  returns 0. Otherwise it adds the id to the ready set +28556, drops it from +28552, removes the unscheduled
+  windows (+28564) from the id's group mask (record +16) and from the 0x10bc shadow at +28544, and stores
+  0x10bc with a `sync` when that changed. While a member of the group is not yet in the ready set it counts a
+  retry in the per-id word at +28620 + 40 x id and returns 0 (the retrace handler calls it again on every
+  retrace); on the 301st try it cuts the group down to the id alone and zeroes the count. With the whole group
+  ready, the members leave the ready set. Those whose bit is set in +28576 are swapped now: the ones whose bit
+  in the wanted-buffer word +28572 is set go to 0x10c4, the rest to 0x10cc, each store followed by `sync`, and
+  `odsyValidateBuffer` runs for each. The other members whose bit in the buffer shadow +28528 differs from the
+  wanted bit are written to 0x10b4 as one mask, 0x10bc is stored again without the pending group members that
+  do not flip, and these members join the issued set +28560. The shadow takes the wanted bits of every member
+  and the id's retry count is zeroed. The routine returns 0.
 - `odsyRetraceHandler` (`odsy_retrace.o`, offset 0x1274, 716 bytes): **established.**
   Build: `6.5.30-media/usr/cpu/sysgen/IP30boot/odyssey.a(odsy_retrace.o)`.
   Handles the retrace interrupt, source 3. It takes the retrace mutex, counts the retrace, loads the
   buffer-select word at 0x10d4 and XORs it with the record shadow at +28528 to find windows whose buffer
   changed, then for each of the 32 ids with a pending swap it validates, swaps with `odsySwapBuffer` or
-  writes the id to 0x10b4 after a repeat count, forcing a swap that has waited 300 retraces.
+  writes the id to 0x10b4 after a repeat count, forcing a parked swap on its 301st retrace.
 - `gf_OdsySchedSwapBuf` (`odsy_retrace.o`, offset 0x380, 1108 bytes): **established.**
   Build: `6.5.30-media/usr/cpu/sysgen/IP30boot/odyssey.a(odsy_retrace.o)`.
   Schedules a buffer swap for the manager. It rejects an id of 32 or more, attaches the caller to flow
