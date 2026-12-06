@@ -20081,3 +20081,9 @@ One entry per routine, filed here from the reading batches by binary.
   Range: 0x374b8-0x374d8 (32 bytes).
   It occupies 32 bytes.
   The return at 0x374d0 has v0 = ?.
+
+- `assbuffer` in `usr/cpu/sysgen/IP35boot/kernel.o` at 0x21870 (n64).
+  Evidence grade: inferred.
+  Exact binary: `usr/cpu/sysgen/IP35boot/kernel.o`.
+  Range: 0x21870-0x21874 (4 bytes).
+  It occupies 4 bytes.
