@@ -1,7 +1,7 @@
 // @generated from devices/dma/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 b3aab3e19d204aee2d490751da96428ffd0a33ad1f0f3e449e42b05f2040c926
+// input sha256 8fa927e39ca3dc39f29acc216ac44a72e3de2cfdceb208cf64d9200aa6e746c9
 // VPro (Odyssey) "Buzz" graphics ASIC: host DMA engine
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -229,7 +229,7 @@ pub mod kick_b_lo {
         }
     }
 }
-/// Page entry: 8 bytes, two words, one per run of host memory in order. established as the arithmetic the page-list builder performs; the unit of the cou (established)
+/// Page entry: 8 bytes, two words, one per run of host memory in order. established as the arithmetic the page-list builder performs. The count is bytes  (established)
 pub mod page_w0 {
     pub const WIDTH: u32 = 32;
     pub mod addr { // bits 31:0, established
@@ -243,7 +243,7 @@ pub mod page_w0 {
         }
     }
 }
-/// (inferred)
+/// (established)
 pub mod page_w1 {
     pub const WIDTH: u32 = 32;
     pub mod addr_lo { // bits 31:16, established
@@ -256,7 +256,7 @@ pub mod page_w1 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod count { // bits 15:0, inferred
+    pub mod count { // bits 15:0, established
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0xffff;
         pub const fn get(v: u32) -> u32 {

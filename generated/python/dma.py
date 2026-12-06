@@ -1,12 +1,12 @@
 """generated from devices/dma/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 b3aab3e19d204aee2d490751da96428ffd0a33ad1f0f3e449e42b05f2040c926
+input sha256 8fa927e39ca3dc39f29acc216ac44a72e3de2cfdceb208cf64d9200aa6e746c9
 VPro (Odyssey) "Buzz" graphics ASIC: host DMA engine"""
 
 UNIT = 'dma'
 REGISTERS = {}
-WORDS = {'ENTRY_W7': {'width': 32, 'grade': 'inferred'}, 'KICK_A_HI': {'width': 32, 'grade': 'established'}, 'KICK_A_LO': {'width': 32, 'grade': 'established'}, 'KICK_B_HI': {'width': 32, 'grade': 'established'}, 'KICK_B_LO': {'width': 32, 'grade': 'established'}, 'PAGE_W0': {'width': 32, 'grade': 'established'}, 'PAGE_W1': {'width': 32, 'grade': 'inferred'}, 'TAG_W0': {'width': 32, 'grade': 'inferred'}, 'TAG_W1': {'width': 32, 'grade': 'established'}}
+WORDS = {'ENTRY_W7': {'width': 32, 'grade': 'inferred'}, 'KICK_A_HI': {'width': 32, 'grade': 'established'}, 'KICK_A_LO': {'width': 32, 'grade': 'established'}, 'KICK_B_HI': {'width': 32, 'grade': 'established'}, 'KICK_B_LO': {'width': 32, 'grade': 'established'}, 'PAGE_W0': {'width': 32, 'grade': 'established'}, 'PAGE_W1': {'width': 32, 'grade': 'established'}, 'TAG_W0': {'width': 32, 'grade': 'inferred'}, 'TAG_W1': {'width': 32, 'grade': 'established'}}
 FIELDS = {'ENTRY_W7': {'irq_after': (31, 31), 'differs': (30, 30), 'fixed29': (29, 29), 'fixed28': (28, 28), 'transform': (27, 27), 'fixed25': (25, 25), 'read_dir': (24, 24)}, 'KICK_A_HI': {'id': (11, 0)}, 'KICK_A_LO': {'addr_hi': (29, 23), 'addr_lo': (16, 0)}, 'KICK_B_HI': {'addr_hi': (29, 23), 'addr_lo': (16, 0)}, 'KICK_B_LO': {'zero': (31, 0)}, 'PAGE_W0': {'addr': (31, 0)}, 'PAGE_W1': {'addr_lo': (31, 16), 'count': (15, 0)}, 'TAG_W0': {'flag': (15, 15), 'slot': (14, 0)}, 'TAG_W1': {'marker': (15, 8), 'tag': (7, 0)}}
 ENUMS = {'ENTRY_W7.transform': {0: 'plain', 1: 'transform'}, 'ENTRY_W7.read_dir': {0: 'write', 1: 'read'}, 'KICK_A_HI.id': {3585: 'plain', 3587: 'variant'}, 'TAG_W0.flag': {1: 'set'}, 'TAG_W1.marker': {90: 'tag'}}
 FIELD_ENUM = {'ENTRY_W7.transform': 'ENTRY_W7.transform', 'ENTRY_W7.read_dir': 'ENTRY_W7.read_dir', 'KICK_A_HI.id': 'KICK_A_HI.id', 'TAG_W0.flag': 'TAG_W0.flag', 'TAG_W1.marker': 'TAG_W1.marker'}

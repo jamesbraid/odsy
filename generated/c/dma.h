@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 b3aab3e19d204aee2d490751da96428ffd0a33ad1f0f3e449e42b05f2040c926 */
+/* input sha256 8fa927e39ca3dc39f29acc216ac44a72e3de2cfdceb208cf64d9200aa6e746c9 */
 /* VPro (Odyssey) "Buzz" graphics ASIC: host DMA engine */
 #ifndef DMA_GEN_H
 #define DMA_GEN_H
@@ -86,9 +86,13 @@
 
 /*
  * Page entry: 8 bytes, two words, one per run of host memory in order.
- * established as the arithmetic the page-list builder performs; the unit
- * of the count is inferred from the loop that fills it (bytes). The
- * address fields hold the run's host physical address; values omitted.
+ * established as the arithmetic the page-list builder performs. The count
+ * is bytes of row data only: the builder adds the row bytes it takes from
+ * a run and drops the header's gap after each row without counting it, so
+ * a run's address span is longer than its count when the gap is nonzero,
+ * and a gap that runs past the end of a run moves the next entry's address
+ * on. The address fields hold the run's host physical address; values
+ * omitted.
  *   word 0  the physical address shifted right by 16 (bits 47:16)
  *   word 1  the physical address bits 15:0 in 31:16, the count in 15:0
  */
@@ -101,11 +105,11 @@
 
 /* word PAGE_W1: 32 bits; odsy binary analysis of the shipped kernel DMA
  * routines */
-#define DMA_PAGE_W1_WIDTH                            32 /* inferred */
+#define DMA_PAGE_W1_WIDTH                            32 /* established */
 #define DMA_PAGE_W1_ADDR_LO_SHIFT                    16 /* established */
 #define DMA_PAGE_W1_ADDR_LO_MASK                     0xffffu
 #define DMA_PAGE_W1_ADDR_LO_INPLACE (DMA_PAGE_W1_ADDR_LO_MASK << DMA_PAGE_W1_ADDR_LO_SHIFT)
-#define DMA_PAGE_W1_COUNT_SHIFT                      0 /* inferred */
+#define DMA_PAGE_W1_COUNT_SHIFT                      0 /* established */
 #define DMA_PAGE_W1_COUNT_MASK                       0xffffu
 #define DMA_PAGE_W1_COUNT_INPLACE (DMA_PAGE_W1_COUNT_MASK << DMA_PAGE_W1_COUNT_SHIFT)
 

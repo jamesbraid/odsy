@@ -102,9 +102,13 @@ zero = { bits = [31, 0], grade = "established" }
 width = 32
 doc = """
 Page entry: 8 bytes, two words, one per run of host memory in order.
-established as the arithmetic the page-list builder performs; the unit
-of the count is inferred from the loop that fills it (bytes). The
-address fields hold the run's host physical address; values omitted.
+established as the arithmetic the page-list builder performs. The count
+is bytes of row data only: the builder adds the row bytes it takes from
+a run and drops the header's gap after each row without counting it, so
+a run's address span is longer than its count when the gap is nonzero,
+and a gap that runs past the end of a run moves the next entry's address
+on. The address fields hold the run's host physical address; values
+omitted.
   word 0  the physical address shifted right by 16 (bits 47:16)
   word 1  the physical address bits 15:0 in 31:16, the count in 15:0"""
 grade = "established"
@@ -114,11 +118,11 @@ addr = { bits = [31, 0], grade = "established" }
 
 [words.PAGE_W1]
 width = 32
-grade = "inferred"
+grade = "established"
 
 [words.PAGE_W1.fields]
 addr_lo = { bits = [31, 16], grade = "established" }
-count = { bits = [15, 0], grade = "inferred" }
+count = { bits = [15, 0], grade = "established" }
 
 [[words.PAGE_W1.tests]]
 value = 0x200

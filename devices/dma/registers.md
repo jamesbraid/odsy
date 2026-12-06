@@ -1,7 +1,7 @@
 <!-- generated from devices/dma/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 b3aab3e19d204aee2d490751da96428ffd0a33ad1f0f3e449e42b05f2040c926 -->
+<!-- input sha256 8fa927e39ca3dc39f29acc216ac44a72e3de2cfdceb208cf64d9200aa6e746c9 -->
 
 # VPro (Odyssey) "Buzz" graphics ASIC: host DMA engine
 
@@ -22,7 +22,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `KICK_B_HI` | 32 | established | odsy binary analysis of the shipped kernel DMA routines |
 | `KICK_B_LO` | 32 | established | odsy binary analysis of the shipped kernel DMA routines |
 | `PAGE_W0` | 32 | established | odsy binary analysis of the shipped kernel DMA routines |
-| `PAGE_W1` | 32 | inferred | odsy binary analysis of the shipped kernel DMA routines |
+| `PAGE_W1` | 32 | established | odsy binary analysis of the shipped kernel DMA routines |
 | `TAG_W0` | 32 | inferred | odsy binary analysis of the shipped kernel DMA routines |
 | `TAG_W1` | 32 | established | odsy binary analysis of the shipped kernel DMA routines |
 
@@ -74,9 +74,13 @@ by the builder to the last descriptor of a board-to-host request.
 ### Word `PAGE_W0`
 
 Page entry: 8 bytes, two words, one per run of host memory in order.
-established as the arithmetic the page-list builder performs; the unit
-of the count is inferred from the loop that fills it (bytes). The
-address fields hold the run's host physical address; values omitted.
+established as the arithmetic the page-list builder performs. The count
+is bytes of row data only: the builder adds the row bytes it takes from
+a run and drops the header's gap after each row without counting it, so
+a run's address span is longer than its count when the gap is nonzero,
+and a gap that runs past the end of a run moves the next entry's address
+on. The address fields hold the run's host physical address; values
+omitted.
   word 0  the physical address shifted right by 16 (bits 47:16)
   word 1  the physical address bits 15:0 in 31:16, the count in 15:0
 
@@ -89,7 +93,7 @@ address fields hold the run's host physical address; values omitted.
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 31:16 | `addr_lo` | established |  | odsy binary analysis of the shipped kernel DMA routines |  |
-| 15:0 | `count` | inferred |  | odsy binary analysis of the shipped kernel DMA routines |  |
+| 15:0 | `count` | established |  | odsy binary analysis of the shipped kernel DMA routines |  |
 
 ### Word `TAG_W0`
 
