@@ -18,7 +18,6 @@
 | [compositor-probe.md](kernel/compositor-probe.md) | The compositor probe and the gfxinfo compositor lines | How the driver decides a compositor is fitted, and what `gfxinfo` prints from the result. |
 | [diag-messages.md](kernel/diag-messages.md) | Diagnostic and kernel-driver messages | The table diag-messages.tsv lists every call that prints, in four shipped targets of IRIX 6.5.30m and its diagnostic... |
 | [driver-functions.md](kernel/driver-functions.md) | Kernel driver functions, one entry each | Release IRIX 6.5.30m, `odyssey.a` members of the IP30 kernel build. |
-| [partial-command-recovery.md](kernel/partial-command-recovery.md) | A command cut short: what IRIX does at a context switch | Release IRIX 6.5.30m, IP30 `odsy_ctxsw.o`: the save request, the partial-command words of the saved record and their replay, the teardown paths. |
 | [ioctls.md](kernel/ioctls.md) | Ioctl entries, one per request | Release IRIX 6.5.30m, IP30 kernel objects (`odyssey.a` members, `gfx.o`, `rrm.o`). |
 | [kernel-config.md](kernel/kernel-config.md) | Kernel configuration files for the VPro driver | Three small text files under `var/sysgen/` tell the kernel configuration tool how to build the driver in or out. |
 | [kernel-flow-control.md](kernel/kernel-flow-control.md) | Kernel flow-control routines, one entry each | Release IRIX 6.5.30m, the flow-control credit manager `gfx_flow.o` inside the support archive `gfxs.a` of the IP30... |
@@ -30,6 +29,7 @@
 | [kernel-shared.md](kernel/kernel-shared.md) | Shared kernel objects around the VPro driver | The driver archive `odyssey.a` is linked with generic graphics objects of the IP30 and IP35 kernels. |
 | [kernel-textport.md](kernel/kernel-textport.md) | Textport streams driver routines, one entry each | Release IRIX 6.5.30m, the console terminal driver `tport.o` inside `tport.a` of the IP35 kernel build... |
 | [kernel.md](kernel/kernel.md) | Kernel driver notes | Companion to `software/kernel/ip30/include/odsy_kern.h`. |
+| [partial-command-recovery.md](kernel/partial-command-recovery.md) | A command cut short: what IRIX does at a context switch | Release IRIX 6.5.30m, IP30 `odyssey.a(odsy_ctxsw.o)` (disassembly in `ip30/disasm/odsy_ctxsw/`, offsets are `.text`... |
 
 ## opengl
 
@@ -49,11 +49,11 @@
 
 | Page | Title | Summary |
 |---|---|---|
-| [driver-supplied-data.md](ucode/driver-supplied-data.md) | What a VPro driver must supply that it cannot compute | Release IRIX 6.5.30m: every microcode image and timing table the software loads, with holder, size, load sequence and the page that records it. |
 | [array-or-image.md](ucode/array-or-image.md) | Which microcode a driver must load: the kernel's array or buzz_xform.bin | Release IRIX 6.5.30m, `usr/gfx/ucode/ODSY/buzz_xform.bin` (the image, 2794 records), the `buzz_ucode` array of IP30... |
 | [buzz_isa.md](ucode/buzz_isa.md) | BUZZ microcode: word format, loading and dispatch | Labels: established (read from a binary, with where), inferred (a reasoned reading, with the reasoning), unknown. |
 | [buzz_routines.md](ucode/buzz_routines.md) | BUZZ microcode: routine map | Release IRIX 6.5.30m. |
 | [buzz_ucode.md](ucode/buzz_ucode.md) | buzz_ucode: the microcode array in the kernel driver | Facts are labelled established (read from a binary, with where), inferred (a reasoned reading) or unknown. |
+| [driver-supplied-data.md](ucode/driver-supplied-data.md) | What a VPro driver must supply that it cannot compute | An index for an OpenGL and display driver author: every image or table the 6.5.30m software loads onto a V6 to V12... |
 
 ## userland
 
