@@ -285,6 +285,8 @@ Each offset has its own entry, with the function that reaches it and its derivat
 
 The full set of blocks the board holds as context state is what the kernel replays after a lost context (`odsyRestoreRaster`, `odsy_ctxsw.o`, decompiled with m2c from `software/kernel/ip30/disasm/odsy_ctxsw/`). **established**: each row is a class-1 word the routine sends, its operand count, and the offset in the hardware-shadow record (the structure at offset 0xb0 of the routine's second argument) it reads the operands from, in send order. Settle groups (0x043, 0x046, 0x019) between them are left out.
 
+**Two shadows, one name.** This page and `words.md` write "hardware shadow" and "hardware-shadow offset N" for the 11128-byte structure at context +176 (0xb0). It is the client's own memory, not a board record: `odsyPinAndMapGctxSwShadowRgn` (`odsy_map.o`) pins 11128 bytes at a user address with `useracc`, stores the kernel alias at +176 and the user address at +184, and `gf_OdsyCreateDDRN` zeroes +176 until then (**established**, IP30 disassembly). The kernel replays from it (and writes a few words of it, such as the program-source word at +11060), and the library keeps its working state there (`driver-functions.md` calls it the software shadow). The record the board writes is the separate 16 KB one at context +192 (`kmem_zalloc` in `gf_OdsyCreateDDRN`, template built by `odsyResetHwShadow`, [fresh-context.md](fresh-context.md)): the save area named by +0x4004 and +0x400c. Where a page says only "the hardware shadow", read +176 when it names a replay offset and +192 when it names the save request or the completion word.
+
 | Block | Words | Shadow offset | Known from | Grade |
 |---|---|---|---|---|
 | 0x017 | 4 | 0x1b24 | | established |
