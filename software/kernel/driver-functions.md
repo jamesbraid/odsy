@@ -1237,12 +1237,21 @@ Release IRIX 6.5.30m, `odyssey.a` members of the IP30 kernel build. Each entry s
   Build: `usr/cpu/sysgen/IP35boot/odyssey.a(odsy_flow.o)`.
   Waits until the board has returned its flow-control credits. If the teardown counter at +816 is non-zero
   it returns at once. It compares `gfx_flow_credit_count_get` with `gfx_flow_credit_bias_get` and polls
-  with `us_delay` of 1 up to 25000 times while the count is below the bias, then checks the count against
+  with `us_delay` of 1 up to 25000 times while the count is below the bias, leaving early on any pass when
+  the hold word at +104 is non-zero (the word `gf_OdsyInitialize` and `gf_OdsyDownload` poll to zero), then checks the count against
   `gfx_flow_credit_total_get`. A shortfall logs "gfx credits below bias" or an over-maximum message at
   severity 6, after which it detaches with `gfx_flow_detach_me` behind a 0x107c store of 1, calls
   `odsy_teardown`, waits in 5 microsecond steps for the command FIFO count in bits 15:7 of register 0x106c
   to reach 0, stores 0, 1 and 0 to register 0x1084, and calls `gfx_flow_reset`, `gfx_flow_attach_me`, the
   0x1074 and 0x107c stores and `gfx_flow_attach_me_finish`.
+  **established** for the call sites (direct `jal` in the committed IP35 disassembly, re-counted): 31 in nine
+  objects, `odsy_init.o` 6, `odsy_ctxsw.o` 6, `odsy_drawable.o` 4, `odsy_clip.o` 4, `odsy_sched.o` 3,
+  `odsy_ucode.o` 3, `odsy_map.o` 2, `odsy_retrace.o` 2 and `odsy_ddrn.o` 1; the IP30 `odyssey.a` has none.
+  In 29 of them a `gfx_flow_credit_count_get` and a `gfx_flow_credit_bias_get` call come within the
+  preceding 60 lines (the count-below-bias guard is read as a branch only for `odsy_ctxsw.o`, `buzz/README.md`
+  section 7; for the rest the pairing is **inferred**); the first in `odsy_map.o` and the second in
+  `odsy_sched.o` follow an attach with no such calls. The wait is a bounded busy poll of the credit counter (up
+  to 25 ms), where `odsyDMAWait` sleeps on a sync variable.
 - `odsy_init_ddrncount_timeout` (`odsy_init.o`, offset 0x147c, 56 bytes): **established.**
   Build: `usr/cpu/sysgen/IP35boot/odyssey.a(odsy_init.o)`.
   Timeout handler for the DDRN count wait during initialisation. It logs "odsy-kern: ddrncount timeout" at
