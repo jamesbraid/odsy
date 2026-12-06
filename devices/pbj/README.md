@@ -22,6 +22,25 @@ Companion to `PBJ.h`. Labels: **established** (read from a binary, with where), 
 
 The register names in `odsyLoadTimingTable`'s messages for the 0x26 part are DPA Control, DPA Offset, FdBkDiv0, FdBkDiv1, Input Control, Loop Control, OscDiv and Output Enable, and the genlock code fixes two of them by number (0 Input Control, 7 OscDiv). The other six are settled by the routine's eight register writes, each followed by its own error branch (**established**, read with the repo's disassembly of `odsy_brdmgr.o`: the eight `odsy_i2cPLLRegWrite` calls and the eight distinct `cmn_err` branches that follow them, whose message strings sit in the order DPA Control, DPA Offset, FdBkDiv0, FdBkDiv1, Input Control, Loop Control, OscDiv, Output Enable; the message strings follow one another in the order of the writes, and the eight failure branches pick them in that order). The k-th write fails into the k-th message. For the part at 0x26 (board clock variant zero or negative) the register numbers of the writes are 5, 4, 2, 3, 0, 1, 7, 6, so DPA Control is 5, DPA Offset 4, FdBkDiv0 2, FdBkDiv1 3, Input Control 0, Loop Control 1, OscDiv 7 and Output Enable 6, which agrees with the two numbers the genlock code fixes. The same eight writes with the same messages also serve the part at 0x58 (variant positive), written as registers 0 to 7 in order, so on that part the message names do not label the register numbers.
 
+## The back-end address ranges, as index ranges
+
+Display addresses the IP30 and IP35 kernels write by constant, from the `.lit8` list under "Method for the address list" and [`PBJ.h`](PBJ.h) section 3 (**established**); counts are addresses in the range:
+
+| Range | Count | What it is |
+|---|---|---|
+| 0x2000 to 0x23ff | 1024 | line table (the loader clears 1024 words, then sends the caller's entries) |
+| 0x2400 to 0x247f | 128 | frame table (128 words cleared, then the caller's entries) |
+| 0x2481 to 0x2483 | 3 | timing generator and output control |
+| 0x2580, 0x2581 | 2 | cursor position and control |
+| 0x2600, 0x2680, 0x26c0 | 3 | data-path, auxiliary and DAC control |
+| 0x2700 | 1 | clock and host-interface control (0x2701 is read, not written) |
+| 0x27c0 to 0x27cc | 13 | genlock detector, pattern, phase and clock words |
+| 0x2800 to 0x2807, 0x2809 | 9 | scan-out bases, widths, pitch and depth (0x2808 is never written) |
+| 0x2929 to 0x292c | 4 | colour-map unit control (0x2929) and override (0x292a to 0x292c) |
+| 0x2b00 | 1 | display control bus clock field |
+
+The colour map (addresses 0 up), the cursor image and colour blocks (0x2500, 0x2590, 0x25c0), the I2C register pairs (0x2740, 0x2741, 0x2780, 0x2781) and the 37-entry mode table at 0x2900 are written through headers built in registers, so they are not in the constant list. The ranges above add to 1188. A tally of 1184 distinct back-end addresses in a model run is not derivable from them: what a run touches depends on the mode and how many table entries it sends, and the tally depends on which of the optional rows (cursor, 0x2808) the counter included. Treat the ranges as the address set and any run count as a property of that run.
+
 ## Open questions
 
 - What PB&J stands for: **established (published)**, "pixel blaster and jammer", and the diagnostic reference calls it one ASIC, the display back-end chip of the board (`references/documents/manuals/108-0314-003-vpro-odyssey-diagnostic-reference.pdf`, introduction p. 1 and glossary p. Glossary-2; `documents/published-sources.md` source 8). The same document names the BUZZ-to-PB&J control path the display control bus, an 8-bit bidirectional bus (glossary p. Glossary-1; the bus test writes walking patterns to a PB&J register, p. 18), which is **inferred** to be the path the DCB clock-speed field of display address 0x2b00 times. How pixels reach PB&J stays **unknown** (below).
