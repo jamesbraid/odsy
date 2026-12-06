@@ -36,7 +36,7 @@ Display addresses the IP30 and IP35 kernels write by constant, from the `.lit8` 
 | 0x2700 | 1 | clock and host-interface control (0x2701 is read, not written) |
 | 0x27c0 to 0x27cc | 13 | genlock detector, pattern, phase and clock words |
 | 0x2800 to 0x2807, 0x2809 | 9 | scan-out bases, widths, pitch and depth (0x2808 is never written) |
-| 0x2929 to 0x292c | 4 | colour-map unit control (0x2929) and override (0x292a to 0x292c) |
+| 0x2929 to 0x292c | 4 | colour-map unit control (0x2929) and override (0x292a to 0x292c); **inferred**, from [display/registers.md](../display/registers.md) rows 81-84 |
 | 0x2b00 | 1 | display control bus clock field |
 
 The colour map (addresses 0 up), the cursor image and colour blocks (0x2500, 0x2590, 0x25c0), the I2C register pairs (0x2740, 0x2741, 0x2780, 0x2781) and the 37-entry mode table at 0x2900 are written through headers built in registers, so they are not in the constant list. The ranges above add to 1188. A tally of 1184 distinct back-end addresses in a model run is not derivable from them: what a run touches depends on the mode and how many table entries it sends, and the tally depends on which of the optional rows (cursor, 0x2808) the counter included. Treat the ranges as the address set and any run count as a property of that run.
