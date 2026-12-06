@@ -114,6 +114,19 @@ after the settle group (`0x00010443`, 250, `0x00010046` twice) when a context fl
   Operands 0 and 1 carry the 16-bit pattern in bits 15:0, and operand 2 carries the repeat
   factor minus one in bits 7:0, the factor clamped to 1 to 256
   (`__glOdyim_LineStipple`, the attribute module, source lines 2268 to 2276).
+  The X module's stippled span routine `odsyStippledFS` (`odyssey.so` 6.5.30m, 0x1685d30; the sequence at
+  0x16869b4 to 0x1686b30 read in full) sends the block per span with a different packing, **established** as
+  stores: operand 0 is the high 16 bits of operand 1, operand 1 is the stipple row for the span's y (looked up
+  modulo the stipple height) rotated left by `(x + width - stipple origin x + 1)` modulo the stipple width, and
+  operand 2 is `((f << 9) | 0x100 | ((stipple width - 17) & 0xff)) & 0x3ff`, built at 0x1686580 to 0x16865a4
+  with `f` a loop-invariant register whose source was not traced (1 with a 32-wide stipple gives 0x30f). The span's two vertices are sent as `0x14400` 1, then `0x8080c800` with the pair (x + width, y)
+  followed by `0x8080c800` with (x, y) (the first is the register the phase is computed from, **inferred** for
+  the second), then `0x14001`: an X span covers x to x + width - 1, so **inferred** that the board does not light the pixel at
+  the first vertex of this right-to-left line (`odsySolidSpans` sends the same span left to right with
+  x + width second, which agrees). **inferred** that bit k of operand 1 is the stipple bit of the k-th lit pixel counting
+  from the first vertex (k = 1 the pixel next to it); the two bit orders give complementary checkerboards for
+  a 50 percent pattern, so a pattern with period 2 cannot tell them apart. Operand 2 bits 9:8 are not part of the
+  GL form's factor field, and what they select is **unknown**.
 - **0x058**, word `0x00010458`: the polygon offset. Bits 24:0 hold a
   signed depth offset in units of the depth buffer, clamped to plus or minus 2^24,
   and bits 31:25 are kept. `__glOdyim_PolygonOffsetEXT` (the attribute module, line 3445)
