@@ -133,9 +133,21 @@ after the settle group (`0x00010443`, 250, `0x00010046` twice) when a context fl
   stipple, sent right after block 0x04e by `__glOdysseyConvertStipple` (the attribute module).
 - **0x03f**, word `0x0001043f`: the stipple mode word, sent before
   the two pattern blocks from context +31736 (`__glOdysseyConvertStipple`, the attribute module).
-  What its fields mean is **unknown** from the binaries read here; the kernel
-  textport sends 6, and the GL path writes the word from context +31736. A read of the stipple
-  routines' other callers would settle the fields.
+  The kernel textport sends 6, and the GL path writes the word from context +31736.
+  **established** for the X module (`odsyDrawMonoPixels`, `odyssey.so` 6.5.30m, 0x1568f08 to 0x1568fbc,
+  read in full): the routine picks the word from the width of the bitmap it is drawing and packs the 128-byte
+  pattern buffer to match, so the operand names the tile geometry. Width 1 to 16 gives 6 (2 bytes a row,
+  64 rows a tile), 17 to 32 gives 4 (4 bytes a row, 32 rows), 33 and up gives 5 (8 bytes a row, 16 rows;
+  wider strings are cut into 64-column tiles). Bit 4 is a separate flag in the same operand: with it clear
+  the values are the ones above, with it set 0x16, 0x14 and 0x15. `odsyPolyGlyphBltTE8` stores 5 (0x159a1e4)
+  and `odsyImageGlyphBltTE8` stores 0x15 (0x16461b4), so **inferred** that bit 4 asks for the background to be
+  painted where a pattern bit is 0; which register supplies that colour is **unknown**. **inferred** that
+  the board reads the 32 words of blocks 0x04e and 0x04f with the shape the operand names: most significant
+  bit leftmost, row 0 first, and the pattern's origin at the first vertex of the quad that follows
+  and not on a screen grid. The routine sets bits 3 and 4 of its block 0x004 word (the line and polygon
+  stipple enables above) in the same code (0x1568770 to 0x156877c), so a pattern quad runs with the
+  polygon stipple enabled. The staging buffer is kept between loads and a short tile rewrites only the rows it needs,
+  so the words for rows below the quad's height are left over from an earlier tile and unused.
 - **0x04b**, word `0x0001204b`, **inferred**: the screen mask, four rectangles as
   eight operands, a minimum and a maximum word each, with x in bits 23:12 and y in bits 11:0.
   The kernel textport sends 0x4ff3ff as the first maximum, 1279 by 1023 for its 1280 by 1024
