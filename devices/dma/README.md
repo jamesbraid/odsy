@@ -26,6 +26,14 @@ IRIX 6.5.30m, `odsy_dma.o` of the IP30 and IP35 `odyssey.a`, read in full for th
   - The register-side completion is bit 11 of +0x1014, which the diagnostic path polls after clearing it. **established** driver side.
 - **What the board does with the entry, the tag and the interrupt bit, and what the 0x8000 flag selects, is not in any software read:** **unknown**. The routes tried are in `questions/README.md` ("DMA engine details").
 
+## What reaches the engine
+
+IRIX 6.5.30m, `odyssey.a` of IP30 and IP35 (direct calls in the committed disassembly, the same set in both), the N32 `libGLcore.so` and the 64-bit `libGLcore.so` read with `objdump` for this section. Labels as above.
+
+- **established.** Four routes start a transfer. `gfP_OdsyMMxfr` (ioctl `0x6f640006`) is the only caller of `odsyDMAOps`, which calls `odsyDMAOp` from four sites. `odsy_mm_obj_xfr_bs`, the backing-store copy of a memory object, calls `odsyDMAOp` from two more. `gfP_OdsyDIAGdma`, the diagnostic ioctl, is the only caller of `odsy_NewDmaRegion` and `odsy_DmaRegion_DoTransfer`. `odsyDMAFinish` (context teardown and board exit) only waits for outstanding operations. A call through a pointer table was not searched for.
+- **established.** The senders of the `0x6f640006` request in the user libraries are the image and table movers. In the N32 `libGLcore.so`, `__glOdysseyAssignToPMObj` (0x0d9c6d20) is called from `__glOdysseyImageMovePixelsDMAtoGfx` (two sites) and from `__glOdysseyStoreLUT` (0x0d9c3c50, one site), and `__glOdysseyReadFromPMObj` from `__glOdysseyImageMovePixelsDMAtoHost` (one site); the X module's senders are `odsyDrawImageDMA`, `odsyReadImage` and `odsyReadDeepImage` ([opengl.md](../../software/opengl/opengl.md), [odyssey-so-reads.md](../../software/xsgi/odyssey-so-reads.md)). So the engine carries pixel rectangles, texture levels and table uploads, plus the kernel's own object copies.
+- **inferred.** Geometry does not go through the engine. `__glOdyim_DrawArraysEXT` (64-bit build, 0x32768b0) calls the begin entry (offset 56) of the dispatch table at context +0x1ad8, then calls the per-vertex entry (offset 1584) once per index in the loop at 0x3276970 to 0x327697c, then the end entry (offset 88): the array is expanded on the host and each vertex is sent through the immediate path that stores to the command window ([board/fifo-ports-and-credits.md](../board/fifo-ports-and-credits.md)). A second branch (0x3276a50) hands the mode, first index and count to an entry of a table at context +19960 chosen by the word at +6080; what that entry does was not read. Display-list replay and `glDrawElements` were not traced to their stores. Reason for the grade: every kernel route and every library sender above is an image or table transfer, and no geometry routine was found to call any of them.
+
 ## Used by
 
 - [Kernel driver functions, one entry each](../../software/kernel/driver-functions.md)
