@@ -462,6 +462,8 @@ record whose mask is zero.
 - +32: up to three routine entries ending with 1221.
 - +52: a second list ending with 1221, copied after record 515 (source lines 1208 to 1213).
 
+**established** (64-bit `libGLcore.so` of 6.5.30m, `usr/gfx/arch/IP30ODSY64/`, 0x325dc94 to 0x325dcdc and 0x325e178 to 0x325e1bc, read in full; the N32 library has the same code split across two functions). The walk steps 72 bytes a record and accepts a record whose mask covers every set bit of the key (`key & ~mask` zero). When it reaches the zero mask without a match and a flag the key-building code leaves in a register (its source was not traced) is nonzero, it walks the table a second time with the key changed to `(key | bit 17) & ~bit 6`: the record must now cover texture generation or hardware clip planes (bit 17, so one of the records the paragraph below lists for them), and the perspective-texture bit no longer has to be covered. A record found by either walk is used the same way, and only a miss on both assembles a list from routines.
+
 **established.** On a match the routines `AddProgram` has already chosen for lighting are
 dropped: the list position goes back to where this program started (source line 1073). When
 texture generation is on, hardware clip planes are on, or +8 holds 1221 (source line 1069),
