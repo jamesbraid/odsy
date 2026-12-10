@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 f3eecab175431ff094bfec71e650a390d1d1942fa0343161470aa7499a1cb59d */
+/* input sha256 0919734d0a1bd9fb88f98c5d529fe217ceebc57efd60a713a497f3996b9afebc */
 /* VPro (Odyssey) graphics board: widget identity, board */
 #ifndef ODSY_GEN_H
 #define ODSY_GEN_H
@@ -25,6 +25,47 @@
 #define ODSY_HOST_FLOW_MODE_ATTACH_CPU0_SHIFT        8 /* established */
 #define ODSY_HOST_FLOW_MODE_ATTACH_CPU0_MASK         0x1u
 #define ODSY_HOST_FLOW_MODE_ATTACH_CPU0_INPLACE (ODSY_HOST_FLOW_MODE_ATTACH_CPU0_MASK << ODSY_HOST_FLOW_MODE_ATTACH_CPU0_SHIFT)
+
+/*
+ * Interrupt control, high word (0x1044), as the kernel's interrupt set-up
+ * stores it. Bits 28:19 are an INTR_GROUP; which of bits 18:16 belongs to which
+ * routed source is inferred, not shown by any shipped store.
+ */
+/* word INTR_CTL_HI: 32 bits; odsy binary analysis of the shipped kernel board
+ * routines */
+#define ODSY_INTR_CTL_HI_WIDTH                       32 /* inferred */
+#define ODSY_INTR_CTL_HI_BIT29_SHIFT                 29 /* established */
+#define ODSY_INTR_CTL_HI_BIT29_MASK                  0x1u
+#define ODSY_INTR_CTL_HI_BIT29_INPLACE (ODSY_INTR_CTL_HI_BIT29_MASK << ODSY_INTR_CTL_HI_BIT29_SHIFT)
+#define ODSY_INTR_CTL_HI_GROUP_SHIFT                 19 /* inferred */
+#define ODSY_INTR_CTL_HI_GROUP_MASK                  0x3ffu
+#define ODSY_INTR_CTL_HI_GROUP_INPLACE (ODSY_INTR_CTL_HI_GROUP_MASK << ODSY_INTR_CTL_HI_GROUP_SHIFT)
+#define ODSY_INTR_CTL_HI_ENABLES_SHIFT               16 /* inferred */
+#define ODSY_INTR_CTL_HI_ENABLES_MASK                0x7u
+#define ODSY_INTR_CTL_HI_ENABLES_INPLACE (ODSY_INTR_CTL_HI_ENABLES_MASK << ODSY_INTR_CTL_HI_ENABLES_SHIFT)
+#define ODSY_INTR_CTL_HI_ADDR_HI_SHIFT               0 /* established */
+#define ODSY_INTR_CTL_HI_ADDR_HI_MASK                0xffffu
+#define ODSY_INTR_CTL_HI_ADDR_HI_INPLACE (ODSY_INTR_CTL_HI_ADDR_HI_MASK << ODSY_INTR_CTL_HI_ADDR_HI_SHIFT)
+
+/*
+ * One interrupt header group (ten bits, held in a 16-bit view), as the kernel
+ * builds it for each routed source: the same ten bits sit in three places in
+ * the shipped stores (bits 9:0, 19:10 and 29:20 of 0x105c, and bits 28:19 of
+ * 0x1044). Layout: odsy binary analysis of the kernel's interrupt set-up; roles
+ * as target, transaction number and barrier: inferred.
+ */
+/* word INTR_GROUP: 16 bits; odsy binary analysis of the shipped kernel board
+ * routines */
+#define ODSY_INTR_GROUP_WIDTH                        16 /* inferred */
+#define ODSY_INTR_GROUP_TARGET_SHIFT                 6 /* established */
+#define ODSY_INTR_GROUP_TARGET_MASK                  0xfu
+#define ODSY_INTR_GROUP_TARGET_INPLACE (ODSY_INTR_GROUP_TARGET_MASK << ODSY_INTR_GROUP_TARGET_SHIFT)
+#define ODSY_INTR_GROUP_TXN_SHIFT                    1 /* inferred */
+#define ODSY_INTR_GROUP_TXN_MASK                     0x1fu
+#define ODSY_INTR_GROUP_TXN_INPLACE (ODSY_INTR_GROUP_TXN_MASK << ODSY_INTR_GROUP_TXN_SHIFT)
+#define ODSY_INTR_GROUP_BARRIER_SHIFT                0 /* inferred */
+#define ODSY_INTR_GROUP_BARRIER_MASK                 0x1u
+#define ODSY_INTR_GROUP_BARRIER_INPLACE (ODSY_INTR_GROUP_BARRIER_MASK << ODSY_INTR_GROUP_BARRIER_SHIFT)
 
 /* word MASTER_ID: 32 bits; odsy binary analysis of the shipped kernel board
  * routines */

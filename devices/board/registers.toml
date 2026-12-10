@@ -21,6 +21,37 @@ value = 0x1200
 kind = "example"
 expect = { attach_cpu0 = 0, attach_cpu1 = 1, owner_cpu0 = 0, owner_cpu1 = 1 }
 
+[words.INTR_GROUP]
+width = 16
+grade = "inferred"
+doc = "One interrupt header group (ten bits, held in a 16-bit view), as the kernel builds it for each routed source: the same ten bits sit in three places in the shipped stores (bits 9:0, 19:10 and 29:20 of 0x105c, and bits 28:19 of 0x1044). Layout: odsy binary analysis of the kernel's interrupt set-up; roles as target, transaction number and barrier: inferred."
+
+[words.INTR_GROUP.fields]
+barrier = { bits = [0, 0], grade = "inferred" }
+txn = { bits = [5, 1], grade = "inferred" }
+target = { bits = [9, 6], grade = "established" }
+
+[[words.INTR_GROUP.tests]]
+value = 0x179
+kind = "example"
+expect = { barrier = 1, txn = 28, target = 5 }
+
+[words.INTR_CTL_HI]
+width = 32
+grade = "inferred"
+doc = "Interrupt control, high word (0x1044), as the kernel's interrupt set-up stores it. Bits 28:19 are an INTR_GROUP; which of bits 18:16 belongs to which routed source is inferred, not shown by any shipped store."
+
+[words.INTR_CTL_HI.fields]
+bit29 = { bits = [29, 29], grade = "established" }
+group = { bits = [28, 19], grade = "inferred" }
+enables = { bits = [18, 16], grade = "inferred" }
+addr_hi = { bits = [15, 0], grade = "established" }
+
+[[words.INTR_CTL_HI.tests]]
+value = 0x2bcf0123
+kind = "example"
+expect = { bit29 = 1, group = 0x179, enables = 7, addr_hi = 0x123 }
+
 [words.MASTER_ID]
 width = 32
 grade = "established"

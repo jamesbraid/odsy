@@ -1,7 +1,7 @@
 // @generated from devices/board/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 f3eecab175431ff094bfec71e650a390d1d1942fa0343161470aa7499a1cb59d
+// input sha256 0919734d0a1bd9fb88f98c5d529fe217ceebc57efd60a713a497f3996b9afebc
 // VPro (Odyssey) graphics board: widget identity, board
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -42,6 +42,84 @@ pub mod host_flow_mode {
     }
     pub mod attach_cpu0 { // bits 8:8, established
         pub const SHIFT: u32 = 8;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// Interrupt control, high word (0x1044), as the kernel's interrupt set-up stores it. Bits 28:19 are an INTR_GROUP; which of bits 18:16 belongs to which  (inferred)
+pub mod intr_ctl_hi {
+    pub const WIDTH: u32 = 32;
+    pub mod bit29 { // bits 29:29, established
+        pub const SHIFT: u32 = 29;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod group { // bits 28:19, inferred
+        pub const SHIFT: u32 = 19;
+        pub const MASK: u32 = 0x3ff;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod enables { // bits 18:16, inferred
+        pub const SHIFT: u32 = 16;
+        pub const MASK: u32 = 0x7;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod addr_hi { // bits 15:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u32 = 0xffff;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// One interrupt header group (ten bits, held in a 16-bit view), as the kernel builds it for each routed source: the same ten bits sit in three places in (inferred)
+pub mod intr_group {
+    pub const WIDTH: u32 = 16;
+    pub mod target { // bits 9:6, established
+        pub const SHIFT: u32 = 6;
+        pub const MASK: u32 = 0xf;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod txn { // bits 5:1, inferred
+        pub const SHIFT: u32 = 1;
+        pub const MASK: u32 = 0x1f;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod barrier { // bits 0:0, inferred
+        pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
             (v >> SHIFT) & MASK

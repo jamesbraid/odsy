@@ -2,7 +2,7 @@
 <!-- generated from devices/board/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 f3eecab175431ff094bfec71e650a390d1d1942fa0343161470aa7499a1cb59d -->
+<!-- input sha256 0919734d0a1bd9fb88f98c5d529fe217ceebc57efd60a713a497f3996b9afebc -->
 <genxml unit="board" prefix="ODSY" title="VPro (Odyssey) graphics board: widget identity, board" from="odsy binary analysis of the shipped kernel board routines">
   <doc>Board identity on the crossbar, the register positions of the board window, and the identity, strap and memory-configuration words.</doc>
   <enum name="sdram_cfg_size">
@@ -42,6 +42,30 @@
       <expect field="attach_cpu1" value="1"/>
       <expect field="owner_cpu0" value="0"/>
       <expect field="owner_cpu1" value="1"/>
+    </test>
+  </struct>
+  <struct name="INTR_CTL_HI" size="4" grade="inferred" from="odsy binary analysis of the shipped kernel board routines">
+    <doc>Interrupt control, high word (0x1044), as the kernel's interrupt set-up stores it. Bits 28:19 are an INTR_GROUP; which of bits 18:16 belongs to which routed source is inferred, not shown by any shipped store.</doc>
+    <field name="bit29" start="29" size="1" type="uint" grade="established"/>
+    <field name="group" start="19" size="10" type="uint" grade="inferred"/>
+    <field name="enables" start="16" size="3" type="uint" grade="inferred"/>
+    <field name="addr_hi" start="0" size="16" type="uint" grade="established"/>
+    <test value="0x2bcf0123" kind="example">
+      <expect field="bit29" value="1"/>
+      <expect field="group" value="377"/>
+      <expect field="enables" value="7"/>
+      <expect field="addr_hi" value="291"/>
+    </test>
+  </struct>
+  <struct name="INTR_GROUP" size="2" grade="inferred" from="odsy binary analysis of the shipped kernel board routines">
+    <doc>One interrupt header group (ten bits, held in a 16-bit view), as the kernel builds it for each routed source: the same ten bits sit in three places in the shipped stores (bits 9:0, 19:10 and 29:20 of 0x105c, and bits 28:19 of 0x1044). Layout: odsy binary analysis of the kernel's interrupt set-up; roles as target, transaction number and barrier: inferred.</doc>
+    <field name="target" start="6" size="4" type="uint" grade="established"/>
+    <field name="txn" start="1" size="5" type="uint" grade="inferred"/>
+    <field name="barrier" start="0" size="1" type="uint" grade="inferred"/>
+    <test value="0x179" kind="example">
+      <expect field="barrier" value="1"/>
+      <expect field="txn" value="28"/>
+      <expect field="target" value="5"/>
     </test>
   </struct>
   <struct name="MASTER_ID" size="4" grade="established" from="odsy binary analysis of the shipped kernel board routines">

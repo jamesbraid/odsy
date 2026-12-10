@@ -1,7 +1,7 @@
 <!-- generated from devices/board/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 f3eecab175431ff094bfec71e650a390d1d1942fa0343161470aa7499a1cb59d -->
+<!-- input sha256 0919734d0a1bd9fb88f98c5d529fe217ceebc57efd60a713a497f3996b9afebc -->
 
 # VPro (Odyssey) graphics board: widget identity, board
 
@@ -17,6 +17,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | Word | Width | Grade | Source |
 |---|---|---|---|
 | `HOST_FLOW_MODE` | 32 | established | odsy binary analysis of the shipped kernel board routines |
+| `INTR_CTL_HI` | 32 | inferred | odsy binary analysis of the shipped kernel board routines |
+| `INTR_GROUP` | 16 | inferred | odsy binary analysis of the shipped kernel board routines |
 | `MASTER_ID` | 32 | established | odsy binary analysis of the shipped kernel board routines |
 | `SDRAM_CFG` | 32 | inferred | odsy binary analysis of the shipped kernel board routines |
 | `STATS_CTL` | 32 | established | odsy binary analysis of the shipped kernel board routines |
@@ -32,6 +34,27 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | 11:10 | `owner_cpu0` | established |  | odsy binary analysis of the shipped kernel board routines |  |
 | 9 | `attach_cpu1` | established |  | odsy binary analysis of the shipped kernel board routines |  |
 | 8 | `attach_cpu0` | established |  | odsy binary analysis of the shipped kernel board routines |  |
+
+### Word `INTR_CTL_HI`
+
+Interrupt control, high word (0x1044), as the kernel's interrupt set-up stores it. Bits 28:19 are an INTR_GROUP; which of bits 18:16 belongs to which routed source is inferred, not shown by any shipped store.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 29 | `bit29` | established |  | odsy binary analysis of the shipped kernel board routines |  |
+| 28:19 | `group` | inferred |  | odsy binary analysis of the shipped kernel board routines |  |
+| 18:16 | `enables` | inferred |  | odsy binary analysis of the shipped kernel board routines |  |
+| 15:0 | `addr_hi` | established |  | odsy binary analysis of the shipped kernel board routines |  |
+
+### Word `INTR_GROUP`
+
+One interrupt header group (ten bits, held in a 16-bit view), as the kernel builds it for each routed source: the same ten bits sit in three places in the shipped stores (bits 9:0, 19:10 and 29:20 of 0x105c, and bits 28:19 of 0x1044). Layout: odsy binary analysis of the kernel's interrupt set-up; roles as target, transaction number and barrier: inferred.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 9:6 | `target` | established |  | odsy binary analysis of the shipped kernel board routines |  |
+| 5:1 | `txn` | inferred |  | odsy binary analysis of the shipped kernel board routines |  |
+| 0 | `barrier` | inferred |  | odsy binary analysis of the shipped kernel board routines |  |
 
 ### Word `MASTER_ID`
 
@@ -172,6 +195,8 @@ A vector is a value recorded from a source. An example only shows the layout.
 | Target | Value | Kind | Decoded |
 |---|---|---|---|
 | `HOST_FLOW_MODE` | 0x1200 | example | attach_cpu0=0, attach_cpu1=1, owner_cpu0=0, owner_cpu1=1 |
+| `INTR_CTL_HI` | 0x2bcf0123 | example | bit29=1, group=377, enables=7, addr_hi=291 |
+| `INTR_GROUP` | 0x179 | example | barrier=1, txn=28, target=5 |
 | `MASTER_ID` | 0x1340012 | example | code=18, bit18=1, master=3, bit24=1 |
 | `STATS_CTL` | 0x88000000 | vector | fixed_mid=1, fixed_top=1 |
 | `STRAP` | 0xa1000000 | example | sdram_size=2, banks=1, cas=0, board_rev=1 |
