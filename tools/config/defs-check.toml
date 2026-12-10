@@ -37,6 +37,14 @@ regex = '\bsys\.config\b|\b[a-z]+\.[a-z]+_config\b'
 label = "binary name"
 regex = '\blibGL\w*|\bodyssey\.(?:a|so)\b|\bbuzz_xform\b|\bbuzz_ucode\b'
 
+[[banned.extra]]
+label = "IRIX source path"
+regex = '\birix/(?:kern|cmd|lib|stand|eoe)/[\w./+-]*|\birix-6\.5\.\d+/[\w./+-]*|(?<![\w/.-])(?:stand|eoe)/[\w./+-]+'
+
+[docs_scan]
+paths = ["AGENTS.md", "README.md", "COVERAGE.md", "devices/**/*.md", "software/**/*.md", "questions/**/*.md", "tools/*.py"]
+rules = ["IRIX source path"]
+
 [units.buzz]
 group = "buzz"
 plugin_form = "legacy"
