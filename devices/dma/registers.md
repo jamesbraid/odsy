@@ -22,7 +22,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `KICK_B_HI` | 32 | established | odsy binary analysis of the shipped kernel DMA routines |
 | `KICK_B_LO` | 32 | established | odsy binary analysis of the shipped kernel DMA routines |
 | `PAGE_W0` | 32 | established | odsy binary analysis of the shipped kernel DMA routines |
-| `PAGE_W1` | 32 | established | IP30 odyssey.a, odsy_dma.o generatePageTable, the store at 0x6d8 |
+| `PAGE_W1` | 32 | established | odsy binary analysis of the shipped kernel DMA routines |
 | `TAG_W0` | 32 | inferred | odsy binary analysis of the shipped kernel DMA routines |
 | `TAG_W1` | 32 | established | odsy binary analysis of the shipped kernel DMA routines |
 
@@ -92,8 +92,8 @@ omitted.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:16 | `addr_lo` | established |  | IP30 odyssey.a, odsy_dma.o generatePageTable, the store at 0x6d8 |  |
-| 15:0 | `count` | established |  | IP30 odyssey.a, odsy_dma.o generatePageTable, the store at 0x6d8 |  |
+| 31:16 | `addr_lo` | established |  | odsy binary analysis of the shipped kernel DMA routines |  |
+| 15:0 | `count` | established |  | odsy binary analysis of the shipped kernel DMA routines |  |
 
 ### Word `TAG_W0`
 
