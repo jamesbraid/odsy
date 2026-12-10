@@ -62,7 +62,7 @@ Clock part identity (pass 12):
 5. Wait 100 ms (`odsy_usdelay(100000)`). Level 13; a timeout here returns 16 (see below).
 6. write 0x2700 again with bit 18 set (the clock is now running), then write 0x2481 = 1.
 7. Clear the two table areas: 128 zero words at 0x2400 and 1024 zero words at 0x2000, then send the caller's frame table (header at 0x2400) and line table (header at 0x2000), four 16-bit entries to a doubleword, waiting for level 0 every 64 entries ([frame and line tables](#frame-and-line-tables)).
-8. Level 15, then level 3. write 0x2802 = +176 and 0x2803 = +180 (twice the width in 0x2802 when +200 bit 4 is set on a two-channel board, with the record's second-channel flag at +302 set), 0x2804 = +200 & 3, 0x2805 = the record's second-channel flag (+302), 0x2806 = +200 & 0x20, 0x2929 = +200 & 0x20.
+8. Level 15, then level 3. write 0x2802 = +176 and 0x2803 = +180 (twice the width in 0x2802 when +200 bit 4 is set and the record's halfword at +298 equals 3; that branch also sets the second-channel flag at +302 to 1, and the other branch clears it), 0x2804 = +200 & 3, 0x2805 = the record's second-channel flag (+302), 0x2806 = +200 & 0x20, 0x2929 = +200 & 0x20.
 9. Update the cursor-control mirror (clear bits 3 and 1, bit 4 = the second-channel flag) and write it to 0x2581. Level 1. write 0x26c0 = +160, 0x2600 = +164 (bit 7 also set, and stored back to +164, when bit 6 is set), 0x2680 = +168.
 10. write 0x27c0 to 0x27cb = +40 to +84, twelve words in order. Store +224 in the board record.
 11. If +220 is not -2 (plain timing): refresh the record's copy of 0x2481 from +28 (bit 6 of the old copy decides whether bit 6 is kept), level 13, write 0x2481 from that copy, 0x2482 = +32, 0x2483 = +36 with bit 5 taken from the record's copy of 0x2483.
