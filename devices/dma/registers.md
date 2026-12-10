@@ -1,7 +1,7 @@
 <!-- generated from devices/dma/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 8fa927e39ca3dc39f29acc216ac44a72e3de2cfdceb208cf64d9200aa6e746c9 -->
+<!-- input sha256 09a1b9b1be6346521a579eefb47477bbee8f96bb06c2b9ed58c9982cccea8e3e -->
 
 # VPro (Odyssey) "Buzz" graphics ASIC: host DMA engine
 
@@ -92,8 +92,8 @@ omitted.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:16 | `addr_lo` | established |  | odsy binary analysis of the shipped kernel DMA routines |  |
-| 15:0 | `count` | established |  | odsy binary analysis of the shipped kernel DMA routines |  |
+| 31:16 | `addr_lo` | established |  | odsy binary analysis of the shipped kernel DMA routines | odsy binary analysis: generatePageTable, store at 0x6d8 |
+| 15:0 | `count` | established |  | odsy binary analysis of the shipped kernel DMA routines | odsy binary analysis: generatePageTable, store at 0x6d8 |
 
 ### Word `TAG_W0`
 

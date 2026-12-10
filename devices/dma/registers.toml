@@ -121,8 +121,8 @@ width = 32
 grade = "established"
 
 [words.PAGE_W1.fields]
-addr_lo = { bits = [31, 16], grade = "established" }
-count = { bits = [15, 0], grade = "established" }
+addr_lo = { bits = [31, 16], grade = "established", doc = "odsy binary analysis: generatePageTable, store at 0x6d8" }
+count = { bits = [15, 0], grade = "established", doc = "odsy binary analysis: generatePageTable, store at 0x6d8" }
 
 [[words.PAGE_W1.tests]]
 value = 0x200
