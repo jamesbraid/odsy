@@ -10,6 +10,12 @@ stores to the command window (a doubleword store is shown as its two words), one
 (source pixel index) so the burst boundaries read at a glance. TAG is the burst tag (default 0x11, the 8-bit-per-channel
 colour tag). The header word 7 handed in is 0x1004c: format 0xc, type 2, four bytes a pixel. This is what
 the shipped code sends, not what the board does with it.
+
+Known flaw: when a row's remainder is 15 pixels (for example WIDTH 15 or 31) the code sends an
+8-pixel piece first, and this tool prints only three of its eight words: the emulated core skips the
+second pass of the unrolled loop at 0x0d9b9c30. The code counts eight (`li` 8 at 0x0d9b9d70 here;
+`li t0,8` at 0x167ef60 and the copy loop 0x167ee08 to 0x167ee38 in the X module's `odyssey.so`). Every
+other word of the stream is as the code sends it.
 """
 import os
 import struct
