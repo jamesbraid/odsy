@@ -462,6 +462,7 @@
 "PBJ_PLL_INPUT_CONTROL":["part # established name"],
 "PBJ_PLL_OSC_DIV":["part # established name"],
 "PBJ_VTG_CTRL0":["genlock bit # see #"],
+"PIO_WINDOW_BYTES":["the kernel maps the board s registers only up to that offset"],
 "PIXMAP":["colour index span store fetch and pick", "rgb span store fetch and pick"],
 "PackAlpha":["doublewords are loaded at entry id # and # id at # #"],
 "PackAlphaResidue":["two doublewords are read from entry id at # and # id at # #"],
