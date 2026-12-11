@@ -304,15 +304,28 @@ Release IRIX 6.5.30m. Kernel objects `rrm.o`, `odsy_retrace.o`, `odsy_dvi.o` (IP
 | 236 to 248 | `GEN_AMI_REG1`, `GEN_AMI_REG2`, `GEN_AMI_REG5`, `GEN_AMI_REG6` | established |
 | 252 | 1 when the board's halfword 58 is 3, else 0 | established |
 | 256, 284, 312 | 0 | established |
-| 260 | 255 or 187, by whether the computed pixel clock exceeds a constant | established |
+| 260 | 187 when the pixel clock is above 165 MHz, else 255 ([below](#words-260-292-and-304-the-pixel-clock-and-the-divider-search)) | established |
 | 264 | 240 when `TTL_Sync` is 3, else 0 | established |
 | 268 to 280 | `DCDHorizontalFrontPorch`, `DCDHorizontalSync`, `DCDHorizontalBackPorch` and `ActivePixelsPerLine`, each halved | established |
 | 288, 308 | 64, 142 | established |
-| 292 | divider selection found by a search over a 4 x 4 table of ratios: index bits 1:0, 3:2 and 5:4 | established |
+| 292 | divider-search result `c << 4 \| b << 2 \| a`, three indexes into 4-entry tables; 0 when the search fails ([below](#words-260-292-and-304-the-pixel-clock-and-the-divider-search)) | established |
 | 296, 300 | `DCDTotalPixelsPerLine` bits 7:0 and bits 13:8 | established |
-| 304 | 3, 18 or 19 by the pixel clock (`DCDTotalPixelsPerLine` times `TotalLinesPerFrame` times `FramesPerSecond`, over a constant) | established |
+| 304 | 3, 18 or 19 by the product of the three divider ratios and the pixel clock ([below](#words-260-292-and-304-the-pixel-clock-and-the-divider-search)) | established |
 
 Words 92, 188, 204, 228, 232 and 316 get no store after the routine clears the structure, so they reach the kernel as 0; word 196 is 0 too unless `AchievedFrequency` is an eight-byte value, which this reading does not settle. With the loader's table above this names every display-FIFO destination: 0x2481-0x2483 take the VTG control, initial state and channel enable; 0x27c0-0x27cc the genlock words and control; 0x26c0, 0x2600 and 0x2680 the DAC, data-path and SM controls; 0x2802 and 0x2803 the active width and frame-buffer height; 0x2b00 the DCB clock-speed code; 0x2700 bits 14:12 and 17:15 the DDC and I2C clock-speed codes. Words 264 to 304 are the timing of the digital (DCD) output, which reaches its FPGA over I2C. The names are the format compiler's; what each field does in the chip is still the hardware question below.
+
+### Words 260, 292 and 304: the pixel clock and the divider search
+
+Release IRIX 6.5.30m, `odyssey.so` (N32), `odsyLoadTimingTable` at 0x170a7f0, instructions 0x170aab8 to 0x170acd8, read in full. The structure is the local array at `sp + 40`, so word *n* is the store at `sp + 40 + n` (immediates 0x12c, 0x14c and 0x158 for words 260, 292 and 304). The constants are doubles in the module's read-only data and the tables are 32-bit integers in `.data`, both read from the file bytes. This is what the module computes; nothing was run, and no binary shows what the board does with the words. **Established** for every step below.
+
+1. **Pixel clock.** `P` = `TotalLinesPerFrame` x total pixels x `FramesPerSecond` / 1,000,000, in MHz. The total pixels are the file's `DCDTotalPixelsPerLine`. The sum of `DCDHorizontalFrontPorch`, `DCDHorizontalSync`, `DCDHorizontalBackPorch` and `ActivePixelsPerLine` is stored in the same slot first (0x170aa5c) and the read then replaces it; a file without the field makes the routine log "unable to find" the name and fail (0x170b32c). The same holds for `TotalLinesPerFrame` and `FramesPerSecond`, a double. Lines and pixels are integers multiplied before the conversion. The divisor is the double at 0x172d220.
+2. **Word 260.** 187 when 165.0 (double at 0x172d228) is below `P`, else 255.
+3. **Divider search.** Three tables of four integers in `.data`: `A` at 0x1731258 = 1, 2, 4, 8; `B` at 0x1731268 = 1, 3, 5, 4; `C` at 0x1731278 = 1, 3, 5, 4. The loops run `c` over `C` outermost, `b` over `B`, `a` over `A` innermost, each from index 0 to 3. The first `(c, b, a)` for which `V` = `C[c]` x `B[b]` x `A[a]` x `P` has 69.0 (0x172d230) < `V` < 230.0 (0x172d238), both strict, wins, and word 292 = `c << 4 | b << 2 | a` (the indexes, not the ratios). Worked by hand from the code: 108 MHz gives 0 (V = 108) and 202.5 MHz gives 0; 25.175 MHz gives 2 (`A[2]` = 4, V = 100.7).
+4. **No match.** The routine logs "Timing invalid for DCD board" (string at 0x172d240) and carries on: word 292 stays 0 (the structure was cleared first) and word 304 uses the last combination tried, `C[3]` x `B[3]` x `A[3]` = 128 times `P`.
+5. **Word 304**, with `V` as the search left it: 3 when `V` is at least 140.0 (0x172d260); 18 when `V` is below 80.0 (0x172d268); 19 from 80.0 up to but not including 140.0. The earlier wording of this row named the pixel clock; the compare is on `V`.
+6. Words 296 and 300 are the low byte and bits 13:8 of the total pixels of step 1.
+
+Who reads the words: in both the IP30 and IP35 builds the kernel's timing loader reads structure words 248 and 264 to 280 and none of 260, 292 or 304 (`odsyLoadTimingTable` of each `odsy_brdmgr.o`, every load through the structure register `s0` scanned; the `lw ...,292(s3)` loads in the same routine are the board record's variant word). The module does not read the three words back. So no shipped software consumes them. That they are parameters of the digital-output (DCD) board is **inferred** from the log text and from words 264 to 280 being kept for that board. What the three tables, the 69 and 230 limits and the three results mean in hardware is **unknown**: no shipped binary or published document read here names it. Routes tried: the builder routine, both kernel loaders and the committed readings of the kernel and module on this page and in [driver-functions.md](../../software/kernel/driver-functions.md). A reader who needs a value takes the rule above and documents the choice.
 
 ### What the display rows still lack
 
