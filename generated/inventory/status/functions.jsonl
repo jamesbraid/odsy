@@ -53053,7 +53053,7 @@
 {"doc":"software/kernel/driver-functions.md#kernel-driver-functions-one-entry-each","grade":"named-only","row":53052,"section":"Kernel driver functions, one entry each","state":"To do"}
 {"doc":"software/kernel/driver-functions.md#kernel-driver-functions-one-entry-each","grade":"named-only","row":53053,"section":"Kernel driver functions, one entry each","state":"To do"}
 {"doc":"software/kernel/driver-functions.md#kernel-driver-functions-one-entry-each","grade":"named-only","row":53054,"section":"Kernel driver functions, one entry each","state":"To do"}
-{"doc":"software/kernel/driver-functions.md#kernel-driver-functions-one-entry-each","grade":"named-only","row":53055,"section":"Kernel driver functions, one entry each","state":"To do"}
+{"doc":"devices/display/README.md#which-structure-offsets-the-kernel-reads","grade":"named-only","row":53055,"section":"Which structure offsets the kernel reads","state":"To do"}
 {"doc":"software/kernel/diag-messages.md#hardware-facing-messages","grade":"named-only","row":53056,"section":"Hardware-facing messages","state":"To do"}
 {"doc":"software/firmware/compositor-files.md#compositor-install-files","grade":"named-only","row":53057,"section":"Compositor install files","state":"To do"}
 {"doc":"software/userland/vpro-tool-functions.md#dual-channel-confidence-test-usrsbinconfidencedualchannel","grade":"understood","row":53058,"section":"Dual-channel confidence test, `usr/sbin/Confidence/dualchannel`","state":"Done"}
@@ -53565,7 +53565,7 @@
 {"doc":"software/kernel/driver-functions.md#kernel-driver-functions-one-entry-each","grade":"named-only","row":53564,"section":"Kernel driver functions, one entry each","state":"To do"}
 {"doc":"software/kernel/driver-functions.md#kernel-driver-functions-one-entry-each","grade":"named-only","row":53565,"section":"Kernel driver functions, one entry each","state":"To do"}
 {"doc":"software/kernel/driver-functions.md#kernel-driver-functions-one-entry-each","grade":"named-only","row":53566,"section":"Kernel driver functions, one entry each","state":"To do"}
-{"doc":"software/kernel/driver-functions.md#kernel-driver-functions-one-entry-each","grade":"named-only","row":53567,"section":"Kernel driver functions, one entry each","state":"To do"}
+{"doc":"devices/display/README.md#which-structure-offsets-the-kernel-reads","grade":"named-only","row":53567,"section":"Which structure offsets the kernel reads","state":"To do"}
 {"doc":"software/kernel/diag-messages.md#hardware-facing-messages","grade":"named-only","row":53568,"section":"Hardware-facing messages","state":"To do"}
 {"doc":"software/kernel/kernel-gfx-routines.md#generic-graphics-layer-routines-one-entry-each-group-table-and-locks","grade":"understood","row":53569,"section":"Generic graphics layer routines, one entry each (group table and locks)","state":"Done"}
 {"doc":"software/kernel/driver-functions.md#kernel-driver-functions-one-entry-each","grade":"understood","row":53570,"section":"Kernel driver functions, one entry each","state":"Done"}
