@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 300e63a9d600be39d01443f6380fe109eb049a4e6946e477d440f57fbedc2ca8 */
+/* input sha256 90da6209592429874632902a432551c27ebb9ac68a7d014e5aa9f281bcfec54a */
 /* VPro (Odyssey) PB&J display back end (publish-safe subset) */
 #ifndef PBJ_GEN_H
 #define PBJ_GEN_H
@@ -17,7 +17,9 @@
  * twice: with bit 18 clear before the clock is programmed and with bit 18
  * set after a 100 ms wait. Start-up first writes 0x0006d3e0 (both selects
  * 5, bit 18 set, low bits 0x3e0); that is a driver-written start value,
- * not a reset value.
+ * not a reset value. The format compiler names the two fields the DDC
+ * speed (bits 14:12) and the I2C speed (bits 17:15); the code-to-divider
+ * table is in [i2c-controller.md](i2c-controller.md).
  */
 /* hif_ctl: rw32, space pbj_regs, reset unknown; odsy binary analysis of the
  * shipped display driver */
@@ -53,66 +55,168 @@
 #define PBJ_ID_VERSION_INPLACE (PBJ_ID_VERSION_MASK << PBJ_ID_VERSION_SHIFT)
 
 /*
- * I2C controller control register, option port (first of the port's two
- * registers). The register-read routine reads it, clears bits 12, 8 and 10
- * of its shadow and writes it back as an immediate update. The driver
- * reads this register at the first word of the read-back slot, not the
- * second. Bit meanings are unknown.
+ * Two-wire master control, option port (port 1; the first of the port's two
+ * registers, the second is the status word). The driver keeps a shadow
+ * word, changes bits in it and writes the whole word to the display FIFO
+ * as a type-3 header for this register plus the shadow; it reads the register
+ * back through the read window (first word of the slot, not the second) only
+ * to refresh the shadow before a transfer. A transfer is a write of
+ * this word with bit 9 set, plus the data byte in bits 7:0, bit 12 for
+ * a byte sent as master, bit 8 for a start condition, bit 11 for a stop
+ * condition. The clock rate is not here: the timing load puts a three-bit
+ * divider code in each of two clock-select fields of `hif_ctl`; which
+ * field clocks which port is not shown by the driver. Sequence:
+ * [i2c-controller.md](i2c-controller.md).
  */
 /* i2c_opt_ctl: rw32, space pbj_regs, reset unknown; odsy binary analysis of the
  * shipped display driver */
 #define PBJ_I2C_OPT_CTL_OFFSET                       0x2740u /* established */
-#define PBJ_I2C_OPT_CTL_BIT12_SHIFT                  12 /* unknown */
-#define PBJ_I2C_OPT_CTL_BIT12_MASK                   0x1u
-#define PBJ_I2C_OPT_CTL_BIT12_INPLACE (PBJ_I2C_OPT_CTL_BIT12_MASK << PBJ_I2C_OPT_CTL_BIT12_SHIFT)
-#define PBJ_I2C_OPT_CTL_BIT10_SHIFT                  10 /* unknown */
-#define PBJ_I2C_OPT_CTL_BIT10_MASK                   0x1u
-#define PBJ_I2C_OPT_CTL_BIT10_INPLACE (PBJ_I2C_OPT_CTL_BIT10_MASK << PBJ_I2C_OPT_CTL_BIT10_SHIFT)
-#define PBJ_I2C_OPT_CTL_BIT8_SHIFT                   8 /* unknown */
-#define PBJ_I2C_OPT_CTL_BIT8_MASK                    0x1u
-#define PBJ_I2C_OPT_CTL_BIT8_INPLACE (PBJ_I2C_OPT_CTL_BIT8_MASK << PBJ_I2C_OPT_CTL_BIT8_SHIFT)
+#define PBJ_I2C_OPT_CTL_SLAVE_ADDR_SHIFT             18 /* inferred */
+#define PBJ_I2C_OPT_CTL_SLAVE_ADDR_MASK              0x7fu
+#define PBJ_I2C_OPT_CTL_SLAVE_ADDR_INPLACE (PBJ_I2C_OPT_CTL_SLAVE_ADDR_MASK << PBJ_I2C_OPT_CTL_SLAVE_ADDR_SHIFT)
+#define PBJ_I2C_OPT_CTL_SLAVE_EN_SHIFT               17 /* inferred */
+#define PBJ_I2C_OPT_CTL_SLAVE_EN_MASK                0x1u
+#define PBJ_I2C_OPT_CTL_SLAVE_EN_INPLACE (PBJ_I2C_OPT_CTL_SLAVE_EN_MASK << PBJ_I2C_OPT_CTL_SLAVE_EN_SHIFT)
+#define PBJ_I2C_OPT_CTL_FORCE_IDLE_SHIFT             14 /* inferred */
+#define PBJ_I2C_OPT_CTL_FORCE_IDLE_MASK              0x1u
+#define PBJ_I2C_OPT_CTL_FORCE_IDLE_INPLACE (PBJ_I2C_OPT_CTL_FORCE_IDLE_MASK << PBJ_I2C_OPT_CTL_FORCE_IDLE_SHIFT)
+#define PBJ_I2C_OPT_CTL_FORCE_STOP_SHIFT             13 /* inferred */
+#define PBJ_I2C_OPT_CTL_FORCE_STOP_MASK              0x1u
+#define PBJ_I2C_OPT_CTL_FORCE_STOP_INPLACE (PBJ_I2C_OPT_CTL_FORCE_STOP_MASK << PBJ_I2C_OPT_CTL_FORCE_STOP_SHIFT)
+#define PBJ_I2C_OPT_CTL_SEND_SHIFT                   12 /* established */
+#define PBJ_I2C_OPT_CTL_SEND_MASK                    0x1u
+#define PBJ_I2C_OPT_CTL_SEND_INPLACE (PBJ_I2C_OPT_CTL_SEND_MASK << PBJ_I2C_OPT_CTL_SEND_SHIFT)
+#define PBJ_I2C_OPT_CTL_STOP_SHIFT                   11 /* established */
+#define PBJ_I2C_OPT_CTL_STOP_MASK                    0x1u
+#define PBJ_I2C_OPT_CTL_STOP_INPLACE (PBJ_I2C_OPT_CTL_STOP_MASK << PBJ_I2C_OPT_CTL_STOP_SHIFT)
+#define PBJ_I2C_OPT_CTL_NACK_SHIFT                   10 /* inferred */
+#define PBJ_I2C_OPT_CTL_NACK_MASK                    0x1u
+#define PBJ_I2C_OPT_CTL_NACK_INPLACE (PBJ_I2C_OPT_CTL_NACK_MASK << PBJ_I2C_OPT_CTL_NACK_SHIFT)
+#define PBJ_I2C_OPT_CTL_XFER_SHIFT                   9 /* established */
+#define PBJ_I2C_OPT_CTL_XFER_MASK                    0x1u
+#define PBJ_I2C_OPT_CTL_XFER_INPLACE (PBJ_I2C_OPT_CTL_XFER_MASK << PBJ_I2C_OPT_CTL_XFER_SHIFT)
+#define PBJ_I2C_OPT_CTL_START_SHIFT                  8 /* established */
+#define PBJ_I2C_OPT_CTL_START_MASK                   0x1u
+#define PBJ_I2C_OPT_CTL_START_INPLACE (PBJ_I2C_OPT_CTL_START_MASK << PBJ_I2C_OPT_CTL_START_SHIFT)
+#define PBJ_I2C_OPT_CTL_DATA_SHIFT                   0 /* established */
+#define PBJ_I2C_OPT_CTL_DATA_MASK                    0xffu
+#define PBJ_I2C_OPT_CTL_DATA_INPLACE (PBJ_I2C_OPT_CTL_DATA_MASK << PBJ_I2C_OPT_CTL_DATA_SHIFT)
 
 /*
- * I2C controller status/data register, option port. The register-read
- * routine polls it for bit 9, up to 133 times. Bit meanings are unknown.
+ * Two-wire master status, option port. Read only through the window; the
+ * driver copies it into a shadow word and tests bits of the shadow. Bit 9
+ * (transfer done) is polled after every byte, bit 8 holds the acknowledge
+ * bit of the last byte sent (set: not acknowledged), bit 22 is the bus
+ * busy flag and bits 13:10 are a state field that reads 0 or 10 when the
+ * controller is idle. Low byte: the byte last received. Sequence:
+ * [i2c-controller.md](i2c-controller.md).
  */
 /* i2c_opt_data: r32, space pbj_regs, reset unknown; odsy binary analysis of the
  * shipped display driver */
 #define PBJ_I2C_OPT_DATA_OFFSET                      0x2741u /* established */
-#define PBJ_I2C_OPT_DATA_BIT9_SHIFT                  9 /* unknown */
-#define PBJ_I2C_OPT_DATA_BIT9_MASK                   0x1u
-#define PBJ_I2C_OPT_DATA_BIT9_INPLACE (PBJ_I2C_OPT_DATA_BIT9_MASK << PBJ_I2C_OPT_DATA_BIT9_SHIFT)
+#define PBJ_I2C_OPT_DATA_BUSY_SHIFT                  22 /* established */
+#define PBJ_I2C_OPT_DATA_BUSY_MASK                   0x1u
+#define PBJ_I2C_OPT_DATA_BUSY_INPLACE (PBJ_I2C_OPT_DATA_BUSY_MASK << PBJ_I2C_OPT_DATA_BUSY_SHIFT)
+#define PBJ_I2C_OPT_DATA_ERR_21_SHIFT                21 /* inferred */
+#define PBJ_I2C_OPT_DATA_ERR_21_MASK                 0x1u
+#define PBJ_I2C_OPT_DATA_ERR_21_INPLACE (PBJ_I2C_OPT_DATA_ERR_21_MASK << PBJ_I2C_OPT_DATA_ERR_21_SHIFT)
+#define PBJ_I2C_OPT_DATA_ERR_20_SHIFT                20 /* inferred */
+#define PBJ_I2C_OPT_DATA_ERR_20_MASK                 0x1u
+#define PBJ_I2C_OPT_DATA_ERR_20_INPLACE (PBJ_I2C_OPT_DATA_ERR_20_MASK << PBJ_I2C_OPT_DATA_ERR_20_SHIFT)
+#define PBJ_I2C_OPT_DATA_STATE_SHIFT                 10 /* inferred */
+#define PBJ_I2C_OPT_DATA_STATE_MASK                  0xfu
+#define PBJ_I2C_OPT_DATA_STATE_INPLACE (PBJ_I2C_OPT_DATA_STATE_MASK << PBJ_I2C_OPT_DATA_STATE_SHIFT)
+#define PBJ_I2C_OPT_DATA_DONE_SHIFT                  9 /* established */
+#define PBJ_I2C_OPT_DATA_DONE_MASK                   0x1u
+#define PBJ_I2C_OPT_DATA_DONE_INPLACE (PBJ_I2C_OPT_DATA_DONE_MASK << PBJ_I2C_OPT_DATA_DONE_SHIFT)
+#define PBJ_I2C_OPT_DATA_NACK_SHIFT                  8 /* established */
+#define PBJ_I2C_OPT_DATA_NACK_MASK                   0x1u
+#define PBJ_I2C_OPT_DATA_NACK_INPLACE (PBJ_I2C_OPT_DATA_NACK_MASK << PBJ_I2C_OPT_DATA_NACK_SHIFT)
+#define PBJ_I2C_OPT_DATA_RX_DATA_SHIFT               0 /* established */
+#define PBJ_I2C_OPT_DATA_RX_DATA_MASK                0xffu
+#define PBJ_I2C_OPT_DATA_RX_DATA_INPLACE (PBJ_I2C_OPT_DATA_RX_DATA_MASK << PBJ_I2C_OPT_DATA_RX_DATA_SHIFT)
 
 /*
- * I2C controller control register, main port (first of the port's two
- * registers). The register-read routine reads it, clears bits 12, 8 and 10
- * of its shadow and writes it back as an immediate update. The driver
- * reads this register at the first word of the read-back slot, not the
- * second. Bit meanings are unknown.
+ * Two-wire master control, mainion port (port 1; the first of the port's two
+ * registers, the second is the status word). The driver keeps a shadow
+ * word, changes bits in it and writes the whole word to the display FIFO
+ * as a type-3 header for this register plus the shadow; it reads the register
+ * back through the read window (first word of the slot, not the second) only
+ * to refresh the shadow before a transfer. A transfer is a write of
+ * this word with bit 9 set, plus the data byte in bits 7:0, bit 12 for
+ * a byte sent as master, bit 8 for a start condition, bit 11 for a stop
+ * condition. The clock rate is not here: the timing load puts a three-bit
+ * divider code in each of two clock-select fields of `hif_ctl`; which
+ * field clocks which port is not shown by the driver. Sequence:
+ * [i2c-controller.md](i2c-controller.md).
  */
 /* i2c_main_ctl: rw32, space pbj_regs, reset unknown; odsy binary analysis of
  * the shipped display driver */
 #define PBJ_I2C_MAIN_CTL_OFFSET                      0x2780u /* established */
-#define PBJ_I2C_MAIN_CTL_BIT12_SHIFT                 12 /* unknown */
-#define PBJ_I2C_MAIN_CTL_BIT12_MASK                  0x1u
-#define PBJ_I2C_MAIN_CTL_BIT12_INPLACE (PBJ_I2C_MAIN_CTL_BIT12_MASK << PBJ_I2C_MAIN_CTL_BIT12_SHIFT)
-#define PBJ_I2C_MAIN_CTL_BIT10_SHIFT                 10 /* unknown */
-#define PBJ_I2C_MAIN_CTL_BIT10_MASK                  0x1u
-#define PBJ_I2C_MAIN_CTL_BIT10_INPLACE (PBJ_I2C_MAIN_CTL_BIT10_MASK << PBJ_I2C_MAIN_CTL_BIT10_SHIFT)
-#define PBJ_I2C_MAIN_CTL_BIT8_SHIFT                  8 /* unknown */
-#define PBJ_I2C_MAIN_CTL_BIT8_MASK                   0x1u
-#define PBJ_I2C_MAIN_CTL_BIT8_INPLACE (PBJ_I2C_MAIN_CTL_BIT8_MASK << PBJ_I2C_MAIN_CTL_BIT8_SHIFT)
+#define PBJ_I2C_MAIN_CTL_SLAVE_ADDR_SHIFT            18 /* inferred */
+#define PBJ_I2C_MAIN_CTL_SLAVE_ADDR_MASK             0x7fu
+#define PBJ_I2C_MAIN_CTL_SLAVE_ADDR_INPLACE (PBJ_I2C_MAIN_CTL_SLAVE_ADDR_MASK << PBJ_I2C_MAIN_CTL_SLAVE_ADDR_SHIFT)
+#define PBJ_I2C_MAIN_CTL_SLAVE_EN_SHIFT              17 /* inferred */
+#define PBJ_I2C_MAIN_CTL_SLAVE_EN_MASK               0x1u
+#define PBJ_I2C_MAIN_CTL_SLAVE_EN_INPLACE (PBJ_I2C_MAIN_CTL_SLAVE_EN_MASK << PBJ_I2C_MAIN_CTL_SLAVE_EN_SHIFT)
+#define PBJ_I2C_MAIN_CTL_FORCE_IDLE_SHIFT            14 /* inferred */
+#define PBJ_I2C_MAIN_CTL_FORCE_IDLE_MASK             0x1u
+#define PBJ_I2C_MAIN_CTL_FORCE_IDLE_INPLACE (PBJ_I2C_MAIN_CTL_FORCE_IDLE_MASK << PBJ_I2C_MAIN_CTL_FORCE_IDLE_SHIFT)
+#define PBJ_I2C_MAIN_CTL_FORCE_STOP_SHIFT            13 /* inferred */
+#define PBJ_I2C_MAIN_CTL_FORCE_STOP_MASK             0x1u
+#define PBJ_I2C_MAIN_CTL_FORCE_STOP_INPLACE (PBJ_I2C_MAIN_CTL_FORCE_STOP_MASK << PBJ_I2C_MAIN_CTL_FORCE_STOP_SHIFT)
+#define PBJ_I2C_MAIN_CTL_SEND_SHIFT                  12 /* established */
+#define PBJ_I2C_MAIN_CTL_SEND_MASK                   0x1u
+#define PBJ_I2C_MAIN_CTL_SEND_INPLACE (PBJ_I2C_MAIN_CTL_SEND_MASK << PBJ_I2C_MAIN_CTL_SEND_SHIFT)
+#define PBJ_I2C_MAIN_CTL_STOP_SHIFT                  11 /* established */
+#define PBJ_I2C_MAIN_CTL_STOP_MASK                   0x1u
+#define PBJ_I2C_MAIN_CTL_STOP_INPLACE (PBJ_I2C_MAIN_CTL_STOP_MASK << PBJ_I2C_MAIN_CTL_STOP_SHIFT)
+#define PBJ_I2C_MAIN_CTL_NACK_SHIFT                  10 /* inferred */
+#define PBJ_I2C_MAIN_CTL_NACK_MASK                   0x1u
+#define PBJ_I2C_MAIN_CTL_NACK_INPLACE (PBJ_I2C_MAIN_CTL_NACK_MASK << PBJ_I2C_MAIN_CTL_NACK_SHIFT)
+#define PBJ_I2C_MAIN_CTL_XFER_SHIFT                  9 /* established */
+#define PBJ_I2C_MAIN_CTL_XFER_MASK                   0x1u
+#define PBJ_I2C_MAIN_CTL_XFER_INPLACE (PBJ_I2C_MAIN_CTL_XFER_MASK << PBJ_I2C_MAIN_CTL_XFER_SHIFT)
+#define PBJ_I2C_MAIN_CTL_START_SHIFT                 8 /* established */
+#define PBJ_I2C_MAIN_CTL_START_MASK                  0x1u
+#define PBJ_I2C_MAIN_CTL_START_INPLACE (PBJ_I2C_MAIN_CTL_START_MASK << PBJ_I2C_MAIN_CTL_START_SHIFT)
+#define PBJ_I2C_MAIN_CTL_DATA_SHIFT                  0 /* established */
+#define PBJ_I2C_MAIN_CTL_DATA_MASK                   0xffu
+#define PBJ_I2C_MAIN_CTL_DATA_INPLACE (PBJ_I2C_MAIN_CTL_DATA_MASK << PBJ_I2C_MAIN_CTL_DATA_SHIFT)
 
 /*
- * I2C controller status/data register, main port. The register-read
- * routine polls it for bit 9, up to 133 times. Bit meanings are unknown.
+ * Two-wire master status, mainion port. Read only through the window; the
+ * driver copies it into a shadow word and tests bits of the shadow. Bit 9
+ * (transfer done) is polled after every byte, bit 8 holds the acknowledge
+ * bit of the last byte sent (set: not acknowledged), bit 22 is the bus
+ * busy flag and bits 13:10 are a state field that reads 0 or 10 when the
+ * controller is idle. Low byte: the byte last received. Sequence:
+ * [i2c-controller.md](i2c-controller.md).
  */
 /* i2c_main_data: r32, space pbj_regs, reset unknown; odsy binary analysis of
  * the shipped display driver */
 #define PBJ_I2C_MAIN_DATA_OFFSET                     0x2781u /* established */
-#define PBJ_I2C_MAIN_DATA_BIT9_SHIFT                 9 /* unknown */
-#define PBJ_I2C_MAIN_DATA_BIT9_MASK                  0x1u
-#define PBJ_I2C_MAIN_DATA_BIT9_INPLACE (PBJ_I2C_MAIN_DATA_BIT9_MASK << PBJ_I2C_MAIN_DATA_BIT9_SHIFT)
+#define PBJ_I2C_MAIN_DATA_BUSY_SHIFT                 22 /* established */
+#define PBJ_I2C_MAIN_DATA_BUSY_MASK                  0x1u
+#define PBJ_I2C_MAIN_DATA_BUSY_INPLACE (PBJ_I2C_MAIN_DATA_BUSY_MASK << PBJ_I2C_MAIN_DATA_BUSY_SHIFT)
+#define PBJ_I2C_MAIN_DATA_ERR_21_SHIFT               21 /* inferred */
+#define PBJ_I2C_MAIN_DATA_ERR_21_MASK                0x1u
+#define PBJ_I2C_MAIN_DATA_ERR_21_INPLACE (PBJ_I2C_MAIN_DATA_ERR_21_MASK << PBJ_I2C_MAIN_DATA_ERR_21_SHIFT)
+#define PBJ_I2C_MAIN_DATA_ERR_20_SHIFT               20 /* inferred */
+#define PBJ_I2C_MAIN_DATA_ERR_20_MASK                0x1u
+#define PBJ_I2C_MAIN_DATA_ERR_20_INPLACE (PBJ_I2C_MAIN_DATA_ERR_20_MASK << PBJ_I2C_MAIN_DATA_ERR_20_SHIFT)
+#define PBJ_I2C_MAIN_DATA_STATE_SHIFT                10 /* inferred */
+#define PBJ_I2C_MAIN_DATA_STATE_MASK                 0xfu
+#define PBJ_I2C_MAIN_DATA_STATE_INPLACE (PBJ_I2C_MAIN_DATA_STATE_MASK << PBJ_I2C_MAIN_DATA_STATE_SHIFT)
+#define PBJ_I2C_MAIN_DATA_DONE_SHIFT                 9 /* established */
+#define PBJ_I2C_MAIN_DATA_DONE_MASK                  0x1u
+#define PBJ_I2C_MAIN_DATA_DONE_INPLACE (PBJ_I2C_MAIN_DATA_DONE_MASK << PBJ_I2C_MAIN_DATA_DONE_SHIFT)
+#define PBJ_I2C_MAIN_DATA_NACK_SHIFT                 8 /* established */
+#define PBJ_I2C_MAIN_DATA_NACK_MASK                  0x1u
+#define PBJ_I2C_MAIN_DATA_NACK_INPLACE (PBJ_I2C_MAIN_DATA_NACK_MASK << PBJ_I2C_MAIN_DATA_NACK_SHIFT)
+#define PBJ_I2C_MAIN_DATA_RX_DATA_SHIFT              0 /* established */
+#define PBJ_I2C_MAIN_DATA_RX_DATA_MASK               0xffu
+#define PBJ_I2C_MAIN_DATA_RX_DATA_INPLACE (PBJ_I2C_MAIN_DATA_RX_DATA_MASK << PBJ_I2C_MAIN_DATA_RX_DATA_SHIFT)
 
 /*
  * Scanout base of the second buffer region, written by the frame-buffer

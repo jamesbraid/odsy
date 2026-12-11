@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "300e63a9d600be39d01443f6380fe109eb049a4e6946e477d440f57fbedc2ca8",
+ "input_sha256": "90da6209592429874632902a432551c27ebb9ac68a7d014e5aa9f281bcfec54a",
  "schema": "defs-flat/1",
  "source": "devices/pbj/registers.toml",
  "profile": "public",
@@ -105,28 +105,91 @@
   {
    "unit": "pbj",
    "kind": "field",
-   "name": "i2c_opt_ctl.bit12",
+   "name": "i2c_opt_ctl.slave_addr",
+   "hi": 24,
+   "lo": 18,
+   "grade": "inferred",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "pbj",
+   "kind": "field",
+   "name": "i2c_opt_ctl.slave_en",
+   "hi": 17,
+   "lo": 17,
+   "grade": "inferred",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "pbj",
+   "kind": "field",
+   "name": "i2c_opt_ctl.force_idle",
+   "hi": 14,
+   "lo": 14,
+   "grade": "inferred",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "pbj",
+   "kind": "field",
+   "name": "i2c_opt_ctl.force_stop",
+   "hi": 13,
+   "lo": 13,
+   "grade": "inferred",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "pbj",
+   "kind": "field",
+   "name": "i2c_opt_ctl.send",
    "hi": 12,
    "lo": 12,
-   "grade": "unknown",
+   "grade": "established",
    "from": "odsy binary analysis of the shipped display driver"
   },
   {
    "unit": "pbj",
    "kind": "field",
-   "name": "i2c_opt_ctl.bit10",
+   "name": "i2c_opt_ctl.stop",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "pbj",
+   "kind": "field",
+   "name": "i2c_opt_ctl.nack",
    "hi": 10,
    "lo": 10,
-   "grade": "unknown",
+   "grade": "inferred",
    "from": "odsy binary analysis of the shipped display driver"
   },
   {
    "unit": "pbj",
    "kind": "field",
-   "name": "i2c_opt_ctl.bit8",
+   "name": "i2c_opt_ctl.xfer",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "pbj",
+   "kind": "field",
+   "name": "i2c_opt_ctl.start",
    "hi": 8,
    "lo": 8,
-   "grade": "unknown",
+   "grade": "established",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "pbj",
+   "kind": "field",
+   "name": "i2c_opt_ctl.data",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
    "from": "odsy binary analysis of the shipped display driver"
   },
   {
@@ -146,10 +209,64 @@
   {
    "unit": "pbj",
    "kind": "field",
-   "name": "i2c_opt_data.bit9",
+   "name": "i2c_opt_data.busy",
+   "hi": 22,
+   "lo": 22,
+   "grade": "established",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "pbj",
+   "kind": "field",
+   "name": "i2c_opt_data.err_21",
+   "hi": 21,
+   "lo": 21,
+   "grade": "inferred",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "pbj",
+   "kind": "field",
+   "name": "i2c_opt_data.err_20",
+   "hi": 20,
+   "lo": 20,
+   "grade": "inferred",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "pbj",
+   "kind": "field",
+   "name": "i2c_opt_data.state",
+   "hi": 13,
+   "lo": 10,
+   "grade": "inferred",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "pbj",
+   "kind": "field",
+   "name": "i2c_opt_data.done",
    "hi": 9,
    "lo": 9,
-   "grade": "unknown",
+   "grade": "established",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "pbj",
+   "kind": "field",
+   "name": "i2c_opt_data.nack",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "pbj",
+   "kind": "field",
+   "name": "i2c_opt_data.rx_data",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
    "from": "odsy binary analysis of the shipped display driver"
   },
   {
@@ -169,28 +286,91 @@
   {
    "unit": "pbj",
    "kind": "field",
-   "name": "i2c_main_ctl.bit12",
+   "name": "i2c_main_ctl.slave_addr",
+   "hi": 24,
+   "lo": 18,
+   "grade": "inferred",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "pbj",
+   "kind": "field",
+   "name": "i2c_main_ctl.slave_en",
+   "hi": 17,
+   "lo": 17,
+   "grade": "inferred",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "pbj",
+   "kind": "field",
+   "name": "i2c_main_ctl.force_idle",
+   "hi": 14,
+   "lo": 14,
+   "grade": "inferred",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "pbj",
+   "kind": "field",
+   "name": "i2c_main_ctl.force_stop",
+   "hi": 13,
+   "lo": 13,
+   "grade": "inferred",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "pbj",
+   "kind": "field",
+   "name": "i2c_main_ctl.send",
    "hi": 12,
    "lo": 12,
-   "grade": "unknown",
+   "grade": "established",
    "from": "odsy binary analysis of the shipped display driver"
   },
   {
    "unit": "pbj",
    "kind": "field",
-   "name": "i2c_main_ctl.bit10",
+   "name": "i2c_main_ctl.stop",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "pbj",
+   "kind": "field",
+   "name": "i2c_main_ctl.nack",
    "hi": 10,
    "lo": 10,
-   "grade": "unknown",
+   "grade": "inferred",
    "from": "odsy binary analysis of the shipped display driver"
   },
   {
    "unit": "pbj",
    "kind": "field",
-   "name": "i2c_main_ctl.bit8",
+   "name": "i2c_main_ctl.xfer",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "pbj",
+   "kind": "field",
+   "name": "i2c_main_ctl.start",
    "hi": 8,
    "lo": 8,
-   "grade": "unknown",
+   "grade": "established",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "pbj",
+   "kind": "field",
+   "name": "i2c_main_ctl.data",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
    "from": "odsy binary analysis of the shipped display driver"
   },
   {
@@ -210,10 +390,64 @@
   {
    "unit": "pbj",
    "kind": "field",
-   "name": "i2c_main_data.bit9",
+   "name": "i2c_main_data.busy",
+   "hi": 22,
+   "lo": 22,
+   "grade": "established",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "pbj",
+   "kind": "field",
+   "name": "i2c_main_data.err_21",
+   "hi": 21,
+   "lo": 21,
+   "grade": "inferred",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "pbj",
+   "kind": "field",
+   "name": "i2c_main_data.err_20",
+   "hi": 20,
+   "lo": 20,
+   "grade": "inferred",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "pbj",
+   "kind": "field",
+   "name": "i2c_main_data.state",
+   "hi": 13,
+   "lo": 10,
+   "grade": "inferred",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "pbj",
+   "kind": "field",
+   "name": "i2c_main_data.done",
    "hi": 9,
    "lo": 9,
-   "grade": "unknown",
+   "grade": "established",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "pbj",
+   "kind": "field",
+   "name": "i2c_main_data.nack",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "pbj",
+   "kind": "field",
+   "name": "i2c_main_data.rx_data",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
    "from": "odsy binary analysis of the shipped display driver"
   },
   {

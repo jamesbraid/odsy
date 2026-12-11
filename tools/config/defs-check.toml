@@ -723,12 +723,12 @@ label = "I2C control bits"
 doc = "devices/pbj/PBJ.h"
 regex = 'clears bits (\d+), (\d+)[\s*]+and (\d+) in its shadow'
 binds = [
-  ["F", "PBJ.i2c_opt_ctl.bit12", 1],
-  ["F", "PBJ.i2c_opt_ctl.bit8", 2],
-  ["F", "PBJ.i2c_opt_ctl.bit10", 3],
-  ["F", "PBJ.i2c_main_ctl.bit12", 1],
-  ["F", "PBJ.i2c_main_ctl.bit8", 2],
-  ["F", "PBJ.i2c_main_ctl.bit10", 3],
+  ["F", "PBJ.i2c_opt_ctl.send", 1],
+  ["F", "PBJ.i2c_opt_ctl.start", 2],
+  ["F", "PBJ.i2c_opt_ctl.nack", 3],
+  ["F", "PBJ.i2c_main_ctl.send", 1],
+  ["F", "PBJ.i2c_main_ctl.start", 2],
+  ["F", "PBJ.i2c_main_ctl.nack", 3],
 ]
 
 [[claims]]
@@ -737,8 +737,8 @@ label = "I2C status bit"
 doc = "devices/pbj/PBJ.h"
 regex = 'polls the second register for bit (\d+)'
 binds = [
-  ["F", "PBJ.i2c_opt_data.bit9", 1],
-  ["F", "PBJ.i2c_main_data.bit9", 1],
+  ["F", "PBJ.i2c_opt_data.done", 1],
+  ["F", "PBJ.i2c_main_data.done", 1],
 ]
 
 [[claims]]

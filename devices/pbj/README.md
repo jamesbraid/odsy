@@ -47,7 +47,7 @@ The colour map (addresses 0 up), the cursor image and colour blocks (0x2500, 0x2
 - How PB&J reads pixels: no host-visible DMA; the scanout base and pitch registers (0x2800, 0x2801, 0x2807, 0x2809) name BUZZ memory locations in tile units. The link between the two chips: **unknown**.
 - Reset: the board-level reset (`odsyLowLevelReset`, `kernel/kernel.md`) is the only reset; no PB&J-specific reset register was found. `odsyInitDBE` starts by writing 0x2b00 = 0 five times, which may be a reset or a flush of that register's function: **unknown**.
 - Bits of 0x2482, 0x2483, 0x2600, 0x2680, 0x27c0-0x27cb, 0x2b00 beyond what `PBJ.h` names: **unknown**. **Test:** list every display-FIFO word the kernel builds with each of these addresses in the display address field (`odsyInitDBE` in `odsy_init.o`, `odsy_timings.o` and the display set-up in `odsy_tport.o`) and the values stored, with `hostfacts.py` constants for the routine; the bits those values set are the named ones, and a bit no code sets stays unknown. The PB&J register chapter of the diagnostic reference (108-0314-003) is the second route.
-- Whether the I2C registers return data in both halves of the read slot: **unknown**.
+- Whether the I2C registers return data in both halves of the read slot: **unknown**. The bit layout, clock-divider codes and write sequence of the two I2C controllers are in [i2c-controller.md](i2c-controller.md); the reset values, the hardware divider table and the meaning of status state values other than 0 and 10 are **unknown** there, with routes tried.
 
 ## What the binaries cannot settle (pass 8)
 

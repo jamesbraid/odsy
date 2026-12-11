@@ -180,7 +180,10 @@
  * odsy_i2c_read_comp_reg4 reads the first register, clears bits 12, 8
  * and 10 in its shadow, and writes it back with a type-3 header; then it
  * polls the second register for bit 9 (sll 22 then sign test), up to 133
- * times. established as code. Bit meanings: unknown. The
+ * times. established as code. The bit layout of both registers (start,
+ * stop, send, transfer, acknowledge, busy, the divider codes in 0x2700
+ * bits 14:12 and 17:15) and the sequence for one register write are in
+ * i2c-controller.md; the grades are there. The
  * clock parts (section 5), the monitor DDC channel, the compositor, the
  * "Denali" and "Rainier" parts and the dual-channel option all sit on
  * these ports (function names in odsy_i2c.o, odsy_ddc.o, odsy_denali.o,

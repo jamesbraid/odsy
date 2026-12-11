@@ -2,7 +2,7 @@
 <!-- generated from devices/pbj/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 300e63a9d600be39d01443f6380fe109eb049a4e6946e477d440f57fbedc2ca8 -->
+<!-- input sha256 90da6209592429874632902a432551c27ebb9ac68a7d014e5aa9f281bcfec54a -->
 <genxml unit="pbj" prefix="PBJ" title="VPro (Odyssey) PB&amp;J display back end (publish-safe subset)" from="odsy binary analysis of the shipped display driver">
   <doc>Host-interface, I2C and scanout-buffer registers of the Odyssey board, and the header word that frames a display FIFO write.</doc>
   <space name="pbj_regs" unit="reg"/>
@@ -22,7 +22,9 @@ in bits 17:15 of the word read back from this register, then writes it
 twice: with bit 18 clear before the clock is programmed and with bit 18
 set after a 100 ms wait. Start-up first writes 0x0006d3e0 (both selects
 5, bit 18 set, low bits 0x3e0); that is a driver-written start value,
-not a reset value.</doc>
+not a reset value. The format compiler names the two fields the DDC
+speed (bits 14:12) and the I2C speed (bits 17:15); the code-to-divider
+table is in [i2c-controller.md](i2c-controller.md).</doc>
     <field name="clock_run" start="18" size="1" type="uint" grade="established"/>
     <field name="clock_sel_b" start="15" size="3" type="uint" grade="established"/>
     <field name="clock_sel_a" start="12" size="3" type="uint" grade="established"/>
@@ -44,34 +46,82 @@ channel display option, so a set bit 10 is read as "no option card"
     <field name="version" start="0" size="3" type="uint" grade="established"/>
   </struct>
   <struct name="I2C_OPT_CTL" size="4" grade="established" from="odsy binary analysis of the shipped display driver" register="yes" offset="0x2740" access="rw" space="pbj_regs" reset="unknown">
-    <doc>I2C controller control register, option port (first of the port's two
-registers). The register-read routine reads it, clears bits 12, 8 and 10
-of its shadow and writes it back as an immediate update. The driver
-reads this register at the first word of the read-back slot, not the
-second. Bit meanings are unknown.</doc>
-    <field name="bit12" start="12" size="1" type="uint" grade="unknown"/>
-    <field name="bit10" start="10" size="1" type="uint" grade="unknown"/>
-    <field name="bit8" start="8" size="1" type="uint" grade="unknown"/>
+    <doc>Two-wire master control, option port (port 1; the first of the port's two
+registers, the second is the status word). The driver keeps a shadow
+word, changes bits in it and writes the whole word to the display FIFO
+as a type-3 header for this register plus the shadow; it reads the register
+back through the read window (first word of the slot, not the second) only
+to refresh the shadow before a transfer. A transfer is a write of
+this word with bit 9 set, plus the data byte in bits 7:0, bit 12 for
+a byte sent as master, bit 8 for a start condition, bit 11 for a stop
+condition. The clock rate is not here: the timing load puts a three-bit
+divider code in each of two clock-select fields of `hif_ctl`; which
+field clocks which port is not shown by the driver. Sequence: [i2c-controller.md](i2c-controller.md).</doc>
+    <field name="slave_addr" start="18" size="7" type="uint" grade="inferred"/>
+    <field name="slave_en" start="17" size="1" type="uint" grade="inferred"/>
+    <field name="force_idle" start="14" size="1" type="uint" grade="inferred"/>
+    <field name="force_stop" start="13" size="1" type="uint" grade="inferred"/>
+    <field name="send" start="12" size="1" type="uint" grade="established"/>
+    <field name="stop" start="11" size="1" type="uint" grade="established"/>
+    <field name="nack" start="10" size="1" type="uint" grade="inferred"/>
+    <field name="xfer" start="9" size="1" type="uint" grade="established"/>
+    <field name="start" start="8" size="1" type="uint" grade="established"/>
+    <field name="data" start="0" size="8" type="uint" grade="established"/>
   </struct>
   <struct name="I2C_OPT_DATA" size="4" grade="established" from="odsy binary analysis of the shipped display driver" register="yes" offset="0x2741" access="r" space="pbj_regs" reset="unknown">
-    <doc>I2C controller status/data register, option port. The register-read
-routine polls it for bit 9, up to 133 times. Bit meanings are unknown.</doc>
-    <field name="bit9" start="9" size="1" type="uint" grade="unknown"/>
+    <doc>Two-wire master status, option port. Read only through the window; the
+driver copies it into a shadow word and tests bits of the shadow. Bit 9
+(transfer done) is polled after every byte, bit 8 holds the acknowledge
+bit of the last byte sent (set: not acknowledged), bit 22 is the bus
+busy flag and bits 13:10 are a state field that reads 0 or 10 when the
+controller is idle. Low byte: the byte last received. Sequence:
+[i2c-controller.md](i2c-controller.md).</doc>
+    <field name="busy" start="22" size="1" type="uint" grade="established"/>
+    <field name="err_21" start="21" size="1" type="uint" grade="inferred"/>
+    <field name="err_20" start="20" size="1" type="uint" grade="inferred"/>
+    <field name="state" start="10" size="4" type="uint" grade="inferred"/>
+    <field name="done" start="9" size="1" type="uint" grade="established"/>
+    <field name="nack" start="8" size="1" type="uint" grade="established"/>
+    <field name="rx_data" start="0" size="8" type="uint" grade="established"/>
   </struct>
   <struct name="I2C_MAIN_CTL" size="4" grade="established" from="odsy binary analysis of the shipped display driver" register="yes" offset="0x2780" access="rw" space="pbj_regs" reset="unknown">
-    <doc>I2C controller control register, main port (first of the port's two
-registers). The register-read routine reads it, clears bits 12, 8 and 10
-of its shadow and writes it back as an immediate update. The driver
-reads this register at the first word of the read-back slot, not the
-second. Bit meanings are unknown.</doc>
-    <field name="bit12" start="12" size="1" type="uint" grade="unknown"/>
-    <field name="bit10" start="10" size="1" type="uint" grade="unknown"/>
-    <field name="bit8" start="8" size="1" type="uint" grade="unknown"/>
+    <doc>Two-wire master control, mainion port (port 1; the first of the port's two
+registers, the second is the status word). The driver keeps a shadow
+word, changes bits in it and writes the whole word to the display FIFO
+as a type-3 header for this register plus the shadow; it reads the register
+back through the read window (first word of the slot, not the second) only
+to refresh the shadow before a transfer. A transfer is a write of
+this word with bit 9 set, plus the data byte in bits 7:0, bit 12 for
+a byte sent as master, bit 8 for a start condition, bit 11 for a stop
+condition. The clock rate is not here: the timing load puts a three-bit
+divider code in each of two clock-select fields of `hif_ctl`; which
+field clocks which port is not shown by the driver. Sequence: [i2c-controller.md](i2c-controller.md).</doc>
+    <field name="slave_addr" start="18" size="7" type="uint" grade="inferred"/>
+    <field name="slave_en" start="17" size="1" type="uint" grade="inferred"/>
+    <field name="force_idle" start="14" size="1" type="uint" grade="inferred"/>
+    <field name="force_stop" start="13" size="1" type="uint" grade="inferred"/>
+    <field name="send" start="12" size="1" type="uint" grade="established"/>
+    <field name="stop" start="11" size="1" type="uint" grade="established"/>
+    <field name="nack" start="10" size="1" type="uint" grade="inferred"/>
+    <field name="xfer" start="9" size="1" type="uint" grade="established"/>
+    <field name="start" start="8" size="1" type="uint" grade="established"/>
+    <field name="data" start="0" size="8" type="uint" grade="established"/>
   </struct>
   <struct name="I2C_MAIN_DATA" size="4" grade="established" from="odsy binary analysis of the shipped display driver" register="yes" offset="0x2781" access="r" space="pbj_regs" reset="unknown">
-    <doc>I2C controller status/data register, main port. The register-read
-routine polls it for bit 9, up to 133 times. Bit meanings are unknown.</doc>
-    <field name="bit9" start="9" size="1" type="uint" grade="unknown"/>
+    <doc>Two-wire master status, mainion port. Read only through the window; the
+driver copies it into a shadow word and tests bits of the shadow. Bit 9
+(transfer done) is polled after every byte, bit 8 holds the acknowledge
+bit of the last byte sent (set: not acknowledged), bit 22 is the bus
+busy flag and bits 13:10 are a state field that reads 0 or 10 when the
+controller is idle. Low byte: the byte last received. Sequence:
+[i2c-controller.md](i2c-controller.md).</doc>
+    <field name="busy" start="22" size="1" type="uint" grade="established"/>
+    <field name="err_21" start="21" size="1" type="uint" grade="inferred"/>
+    <field name="err_20" start="20" size="1" type="uint" grade="inferred"/>
+    <field name="state" start="10" size="4" type="uint" grade="inferred"/>
+    <field name="done" start="9" size="1" type="uint" grade="established"/>
+    <field name="nack" start="8" size="1" type="uint" grade="established"/>
+    <field name="rx_data" start="0" size="8" type="uint" grade="established"/>
   </struct>
   <struct name="FB_BASE_B" size="4" grade="established" from="odsy binary analysis of the shipped display driver" register="yes" offset="0x2800" access="w" space="pbj_regs" reset="unknown">
     <doc>Scanout base of the second buffer region, written by the frame-buffer

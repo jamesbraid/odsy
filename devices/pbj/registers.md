@@ -1,7 +1,7 @@
 <!-- generated from devices/pbj/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 300e63a9d600be39d01443f6380fe109eb049a4e6946e477d440f57fbedc2ca8 -->
+<!-- input sha256 90da6209592429874632902a432551c27ebb9ac68a7d014e5aa9f281bcfec54a -->
 
 # VPro (Odyssey) PB&J display back end (publish-safe subset)
 
@@ -47,7 +47,9 @@ in bits 17:15 of the word read back from this register, then writes it
 twice: with bit 18 clear before the clock is programmed and with bit 18
 set after a 100 ms wait. Start-up first writes 0x0006d3e0 (both selects
 5, bit 18 set, low bits 0x3e0); that is a driver-written start value,
-not a reset value.
+not a reset value. The format compiler names the two fields the DDC
+speed (bits 14:12) and the I2C speed (bits 17:15); the code-to-divider
+table is in [i2c-controller.md](i2c-controller.md).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -71,49 +73,97 @@ channel display option, so a set bit 10 is read as "no option card"
 
 ### Register `i2c_opt_ctl`
 
-I2C controller control register, option port (first of the port's two
-registers). The register-read routine reads it, clears bits 12, 8 and 10
-of its shadow and writes it back as an immediate update. The driver
-reads this register at the first word of the read-back slot, not the
-second. Bit meanings are unknown.
+Two-wire master control, option port (port 1; the first of the port's two
+registers, the second is the status word). The driver keeps a shadow
+word, changes bits in it and writes the whole word to the display FIFO
+as a type-3 header for this register plus the shadow; it reads the register
+back through the read window (first word of the slot, not the second) only
+to refresh the shadow before a transfer. A transfer is a write of
+this word with bit 9 set, plus the data byte in bits 7:0, bit 12 for
+a byte sent as master, bit 8 for a start condition, bit 11 for a stop
+condition. The clock rate is not here: the timing load puts a three-bit
+divider code in each of two clock-select fields of `hif_ctl`; which
+field clocks which port is not shown by the driver. Sequence: [i2c-controller.md](i2c-controller.md).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 12 | `bit12` | unknown |  | odsy binary analysis of the shipped display driver |  |
-| 10 | `bit10` | unknown |  | odsy binary analysis of the shipped display driver |  |
-| 8 | `bit8` | unknown |  | odsy binary analysis of the shipped display driver |  |
+| 24:18 | `slave_addr` | inferred |  | odsy binary analysis of the shipped display driver |  |
+| 17 | `slave_en` | inferred |  | odsy binary analysis of the shipped display driver |  |
+| 14 | `force_idle` | inferred |  | odsy binary analysis of the shipped display driver |  |
+| 13 | `force_stop` | inferred |  | odsy binary analysis of the shipped display driver |  |
+| 12 | `send` | established |  | odsy binary analysis of the shipped display driver |  |
+| 11 | `stop` | established |  | odsy binary analysis of the shipped display driver |  |
+| 10 | `nack` | inferred |  | odsy binary analysis of the shipped display driver |  |
+| 9 | `xfer` | established |  | odsy binary analysis of the shipped display driver |  |
+| 8 | `start` | established |  | odsy binary analysis of the shipped display driver |  |
+| 7:0 | `data` | established |  | odsy binary analysis of the shipped display driver |  |
 
 ### Register `i2c_opt_data`
 
-I2C controller status/data register, option port. The register-read
-routine polls it for bit 9, up to 133 times. Bit meanings are unknown.
+Two-wire master status, option port. Read only through the window; the
+driver copies it into a shadow word and tests bits of the shadow. Bit 9
+(transfer done) is polled after every byte, bit 8 holds the acknowledge
+bit of the last byte sent (set: not acknowledged), bit 22 is the bus
+busy flag and bits 13:10 are a state field that reads 0 or 10 when the
+controller is idle. Low byte: the byte last received. Sequence:
+[i2c-controller.md](i2c-controller.md).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 9 | `bit9` | unknown |  | odsy binary analysis of the shipped display driver |  |
+| 22 | `busy` | established |  | odsy binary analysis of the shipped display driver |  |
+| 21 | `err_21` | inferred |  | odsy binary analysis of the shipped display driver |  |
+| 20 | `err_20` | inferred |  | odsy binary analysis of the shipped display driver |  |
+| 13:10 | `state` | inferred |  | odsy binary analysis of the shipped display driver |  |
+| 9 | `done` | established |  | odsy binary analysis of the shipped display driver |  |
+| 8 | `nack` | established |  | odsy binary analysis of the shipped display driver |  |
+| 7:0 | `rx_data` | established |  | odsy binary analysis of the shipped display driver |  |
 
 ### Register `i2c_main_ctl`
 
-I2C controller control register, main port (first of the port's two
-registers). The register-read routine reads it, clears bits 12, 8 and 10
-of its shadow and writes it back as an immediate update. The driver
-reads this register at the first word of the read-back slot, not the
-second. Bit meanings are unknown.
+Two-wire master control, mainion port (port 1; the first of the port's two
+registers, the second is the status word). The driver keeps a shadow
+word, changes bits in it and writes the whole word to the display FIFO
+as a type-3 header for this register plus the shadow; it reads the register
+back through the read window (first word of the slot, not the second) only
+to refresh the shadow before a transfer. A transfer is a write of
+this word with bit 9 set, plus the data byte in bits 7:0, bit 12 for
+a byte sent as master, bit 8 for a start condition, bit 11 for a stop
+condition. The clock rate is not here: the timing load puts a three-bit
+divider code in each of two clock-select fields of `hif_ctl`; which
+field clocks which port is not shown by the driver. Sequence: [i2c-controller.md](i2c-controller.md).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 12 | `bit12` | unknown |  | odsy binary analysis of the shipped display driver |  |
-| 10 | `bit10` | unknown |  | odsy binary analysis of the shipped display driver |  |
-| 8 | `bit8` | unknown |  | odsy binary analysis of the shipped display driver |  |
+| 24:18 | `slave_addr` | inferred |  | odsy binary analysis of the shipped display driver |  |
+| 17 | `slave_en` | inferred |  | odsy binary analysis of the shipped display driver |  |
+| 14 | `force_idle` | inferred |  | odsy binary analysis of the shipped display driver |  |
+| 13 | `force_stop` | inferred |  | odsy binary analysis of the shipped display driver |  |
+| 12 | `send` | established |  | odsy binary analysis of the shipped display driver |  |
+| 11 | `stop` | established |  | odsy binary analysis of the shipped display driver |  |
+| 10 | `nack` | inferred |  | odsy binary analysis of the shipped display driver |  |
+| 9 | `xfer` | established |  | odsy binary analysis of the shipped display driver |  |
+| 8 | `start` | established |  | odsy binary analysis of the shipped display driver |  |
+| 7:0 | `data` | established |  | odsy binary analysis of the shipped display driver |  |
 
 ### Register `i2c_main_data`
 
-I2C controller status/data register, main port. The register-read
-routine polls it for bit 9, up to 133 times. Bit meanings are unknown.
+Two-wire master status, mainion port. Read only through the window; the
+driver copies it into a shadow word and tests bits of the shadow. Bit 9
+(transfer done) is polled after every byte, bit 8 holds the acknowledge
+bit of the last byte sent (set: not acknowledged), bit 22 is the bus
+busy flag and bits 13:10 are a state field that reads 0 or 10 when the
+controller is idle. Low byte: the byte last received. Sequence:
+[i2c-controller.md](i2c-controller.md).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 9 | `bit9` | unknown |  | odsy binary analysis of the shipped display driver |  |
+| 22 | `busy` | established |  | odsy binary analysis of the shipped display driver |  |
+| 21 | `err_21` | inferred |  | odsy binary analysis of the shipped display driver |  |
+| 20 | `err_20` | inferred |  | odsy binary analysis of the shipped display driver |  |
+| 13:10 | `state` | inferred |  | odsy binary analysis of the shipped display driver |  |
+| 9 | `done` | established |  | odsy binary analysis of the shipped display driver |  |
+| 8 | `nack` | established |  | odsy binary analysis of the shipped display driver |  |
+| 7:0 | `rx_data` | established |  | odsy binary analysis of the shipped display driver |  |
 
 ### Register `fb_base_b`
 
