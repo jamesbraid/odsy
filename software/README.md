@@ -16,6 +16,7 @@
 |---|---|---|
 | [bringup-without-prom.md](kernel/bringup-without-prom.md) | Bringing the board up without a PROM, in order | The ordered list a driver needs to take a VPro board from power-on to a drawable 1280 x 1024 console, with every... |
 | [compositor-probe.md](kernel/compositor-probe.md) | The compositor probe and the gfxinfo compositor lines | How the driver decides a compositor is fitted, and what `gfxinfo` prints from the result. |
+| [dcd2-dac-init.md](kernel/dcd2-dac-init.md) | DCD2 DAC initialisation: the full register sequence | What `odsy_initDCD2DAC` writes to the dual-channel option card (DCD2), and where in a mode load it runs. |
 | [diag-messages.md](kernel/diag-messages.md) | Diagnostic and kernel-driver messages | The table diag-messages.tsv lists every call that prints, in four shipped targets of IRIX 6.5.30m and its diagnostic... |
 | [driver-functions.md](kernel/driver-functions.md) | Kernel driver functions, one entry each | Release IRIX 6.5.30m, `odyssey.a` members of the IP30 kernel build. |
 | [ioctls.md](kernel/ioctls.md) | Ioctl entries, one per request | Release IRIX 6.5.30m, IP30 kernel objects (`odyssey.a` members, `gfx.o`, `rrm.o`). |

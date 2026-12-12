@@ -66,7 +66,7 @@ All of the above is **established** for what the driver writes, reads and waits 
 
 `odsy_LoadDCD2Regs` (IP30 `odsy_brdmgr.o`; IP35 same sequence) runs when the board record's option halfword (+298) is 3. All writes are `odsy_i2cPLLRegWrite` on port 1. **Established**, read in full:
 
-1. `odsy_initDCD2DAC`: device 0x1f register 3 = 0, then a run of DAC register writes (`setDACreg`) and a 256-entry ramp.
+1. `odsy_initDCD2DAC`: device 0x1f register 3 = 0, then a run of DAC register writes (`setDACreg`) and a 256-entry ramp; the complete sequence is in [dcd2-dac-init.md](../../software/kernel/dcd2-dac-init.md).
 2. Device 0x5c, registers 0 to 7 in order: the low byte of timing words 284, 288, 292, 296, 300, 304, 308, 312. Register 2 comes from word 292 and register 5 from word 304.
 3. `odsy_usdelay(600000)`: 0.6 second.
 4. Device 0x1f: register 5 from word 256, register 6 from word 260.

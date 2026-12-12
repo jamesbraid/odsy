@@ -1149,10 +1149,10 @@ Release IRIX 6.5.30m, `odyssey.a` members of the IP30 kernel build. Each entry s
   Build: `6.5.30-media/usr/cpu/sysgen/IP30boot/odyssey.a(odsy_brdmgr.o)`.
   Initialises the DCD2 DAC over the two-wire bus. On the port record in its second argument it stores the
   byte 31 at +32 and writes register 3 of the clock part with 0; a failure logs at severity 1 with the
-  halfword at +790 of the board behind +16 and returns 1. It then makes a fixed series of `setDACreg`
-  calls (among them the values 9, 8, 41, 4, 255, 5, 236 and 65 with command codes 0 to 3) and finishes by
-  writing the index of each of 256 entries three times, with `setDACreg` command 1, which loads an
-  identity ramp. It returns 0.
+  halfword at +790 of the board behind +16 and returns 1. It then makes a fixed series of 15 `setDACreg`
+  calls (the values 9, 8, 41, 4, 255, 5, 236 and 65 with selects 0 to 3) and finishes with a loop of 256 entries
+  that writes the entry number three times each with select 1, which loads an identity ramp. It returns 0.
+  The complete argument list, the ramp pattern and the call order are in [dcd2-dac-init.md](dcd2-dac-init.md).
 - `odsy_dviFPGARegWrite` (`odsy_dvi.o`, offset 0x0, 140 bytes): **established.**
   Build: `usr/cpu/sysgen/IP35boot/odyssey.a(odsy_dvi.o)`.
   Writes one byte to the DVI FPGA over the two-wire bus. It starts a write transfer to the device address
@@ -1386,10 +1386,10 @@ Release IRIX 6.5.30m, `odyssey.a` members of the IP30 kernel build. Each entry s
   Build: `usr/cpu/sysgen/IP35boot/odyssey.a(odsy_brdmgr.o)`.
   Initialises the DCD2 DAC over the two-wire bus. On the port record in its second argument it stores the
   byte 31 at +32 and writes register 3 of the clock part with 0; a failure logs at severity 1 with the
-  halfword at +790 of the board behind +16 and returns 1. It then makes a fixed series of `setDACreg`
-  calls (among them the values 9, 8, 41, 4, 255, 5, 236 and 65 with command codes 0 to 3) and finishes by
-  writing the index of each of 256 entries three times, with `setDACreg` command 1, which loads an
-  identity ramp. It returns 0.
+  halfword at +790 of the board behind +16 and returns 1. It then makes a fixed series of 15 `setDACreg`
+  calls (the values 9, 8, 41, 4, 255, 5, 236 and 65 with selects 0 to 3) and finishes with a loop of 256 entries
+  that writes the entry number three times each with select 1, which loads an identity ramp. It returns 0.
+  The complete argument list, the ramp pattern and the call order are in [dcd2-dac-init.md](dcd2-dac-init.md).
 - `gf_OdsySetNullClip` (`odsy_clip.o`, offset 0x8a0, 56 bytes): **established.**
   Build: `vpro-patch-4103/usr/cpu/sysgen/IP30boot/odyssey.a(odsy_clip.o)`.
   Fills a clip record with the empty state, using only stores to the record in its argument. It zeroes the
