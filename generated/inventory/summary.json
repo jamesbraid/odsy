@@ -653,18 +653,18 @@
     },
     {
       "address_unknown": 0,
-      "done": 792,
+      "done": 818,
       "grades": {
-        "located": 4377,
+        "located": 4351,
         "named-only": 0,
         "no-software-dependency": 0,
-        "understood": 792,
+        "understood": 818,
         "undocumented": 0
       },
       "multi_unit": 37,
       "out_of_scope": 0,
-      "partial": 4377,
-      "pct_done": "15.3",
+      "partial": 4351,
+      "pct_done": "15.8",
       "pct_mentioned": "100.0",
       "pct_partial_or_done": "100.0",
       "reused": 69,
@@ -673,8 +673,8 @@
       "table": "functions in builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so",
       "templated": 3027,
       "to_do": 0,
-      "understood_distinct": 393,
-      "understood_with_open": 67
+      "understood_distinct": 420,
+      "understood_with_open": 82
     },
     {
       "address_unknown": 0,
@@ -703,18 +703,18 @@
     },
     {
       "address_unknown": 0,
-      "done": 1208,
+      "done": 1242,
       "grades": {
-        "located": 4005,
+        "located": 3971,
         "named-only": 3,
         "no-software-dependency": 0,
-        "understood": 1208,
+        "understood": 1242,
         "undocumented": 0
       },
       "multi_unit": 37,
       "out_of_scope": 0,
-      "partial": 4005,
-      "pct_done": "23.2",
+      "partial": 3971,
+      "pct_done": "23.8",
       "pct_mentioned": "100.0",
       "pct_partial_or_done": "99.9",
       "reused": 67,
@@ -723,8 +723,8 @@
       "table": "functions in builds/6.5.30-media/usr/gfx/arch/IP30ODSY32/libGLcore.so",
       "templated": 2805,
       "to_do": 3,
-      "understood_distinct": 733,
-      "understood_with_open": 60
+      "understood_distinct": 767,
+      "understood_with_open": 59
     },
     {
       "address_unknown": 0,
@@ -753,18 +753,18 @@
     },
     {
       "address_unknown": 0,
-      "done": 1763,
+      "done": 1797,
       "grades": {
-        "located": 2486,
+        "located": 2452,
         "named-only": 888,
         "no-software-dependency": 0,
-        "understood": 1763,
+        "understood": 1797,
         "undocumented": 0
       },
       "multi_unit": 37,
       "out_of_scope": 0,
-      "partial": 2486,
-      "pct_done": "34.3",
+      "partial": 2452,
+      "pct_done": "35.0",
       "pct_mentioned": "100.0",
       "pct_partial_or_done": "82.7",
       "reused": 20,
@@ -773,8 +773,8 @@
       "table": "functions in builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so",
       "templated": 101,
       "to_do": 888,
-      "understood_distinct": 1366,
-      "understood_with_open": 62
+      "understood_distinct": 1395,
+      "understood_with_open": 85
     },
     {
       "address_unknown": 0,
@@ -3403,18 +3403,18 @@
     },
     {
       "address_unknown": 0,
-      "done": 792,
+      "done": 818,
       "grades": {
-        "located": 4377,
+        "located": 4351,
         "named-only": 0,
         "no-software-dependency": 0,
-        "understood": 792,
+        "understood": 818,
         "undocumented": 0
       },
       "multi_unit": 37,
       "out_of_scope": 0,
-      "partial": 4377,
-      "pct_done": "15.3",
+      "partial": 4351,
+      "pct_done": "15.8",
       "pct_mentioned": "100.0",
       "pct_partial_or_done": "100.0",
       "reused": 69,
@@ -3423,8 +3423,8 @@
       "table": "functions in usr/gfx/arch/IP30ODSY/libGLcore.so",
       "templated": 3027,
       "to_do": 0,
-      "understood_distinct": 393,
-      "understood_with_open": 67
+      "understood_distinct": 420,
+      "understood_with_open": 82
     },
     {
       "address_unknown": 0,
@@ -3453,18 +3453,18 @@
     },
     {
       "address_unknown": 0,
-      "done": 1204,
+      "done": 1238,
       "grades": {
-        "located": 4009,
+        "located": 3975,
         "named-only": 3,
         "no-software-dependency": 0,
-        "understood": 1204,
+        "understood": 1238,
         "undocumented": 0
       },
       "multi_unit": 37,
       "out_of_scope": 0,
-      "partial": 4009,
-      "pct_done": "23.1",
+      "partial": 3975,
+      "pct_done": "23.7",
       "pct_mentioned": "100.0",
       "pct_partial_or_done": "99.9",
       "reused": 67,
@@ -3473,8 +3473,8 @@
       "table": "functions in usr/gfx/arch/IP30ODSY32/libGLcore.so",
       "templated": 2809,
       "to_do": 3,
-      "understood_distinct": 731,
-      "understood_with_open": 60
+      "understood_distinct": 765,
+      "understood_with_open": 59
     },
     {
       "address_unknown": 0,
@@ -3503,18 +3503,18 @@
     },
     {
       "address_unknown": 0,
-      "done": 1759,
+      "done": 1794,
       "grades": {
-        "located": 2490,
+        "located": 2455,
         "named-only": 888,
         "no-software-dependency": 0,
-        "understood": 1759,
+        "understood": 1794,
         "undocumented": 0
       },
       "multi_unit": 37,
       "out_of_scope": 0,
-      "partial": 2490,
-      "pct_done": "34.2",
+      "partial": 2455,
+      "pct_done": "34.9",
       "pct_mentioned": "100.0",
       "pct_partial_or_done": "82.7",
       "reused": 20,
@@ -3523,8 +3523,8 @@
       "table": "functions in usr/gfx/arch/IP30ODSY64/libGLcore.so",
       "templated": 80,
       "to_do": 888,
-      "understood_distinct": 1362,
-      "understood_with_open": 62
+      "understood_distinct": 1392,
+      "understood_with_open": 86
     },
     {
       "address_unknown": 0,
@@ -3553,18 +3553,18 @@
     },
     {
       "address_unknown": 0,
-      "done": 792,
+      "done": 818,
       "grades": {
-        "located": 4377,
+        "located": 4351,
         "named-only": 0,
         "no-software-dependency": 0,
-        "understood": 792,
+        "understood": 818,
         "undocumented": 0
       },
       "multi_unit": 37,
       "out_of_scope": 0,
-      "partial": 4377,
-      "pct_done": "15.3",
+      "partial": 4351,
+      "pct_done": "15.8",
       "pct_mentioned": "100.0",
       "pct_partial_or_done": "100.0",
       "reused": 69,
@@ -3573,8 +3573,8 @@
       "table": "functions in usr/gfx/arch/IP35ODSY/libGLcore.so",
       "templated": 3027,
       "to_do": 0,
-      "understood_distinct": 393,
-      "understood_with_open": 67
+      "understood_distinct": 420,
+      "understood_with_open": 82
     },
     {
       "address_unknown": 0,
@@ -3603,18 +3603,18 @@
     },
     {
       "address_unknown": 0,
-      "done": 1204,
+      "done": 1238,
       "grades": {
-        "located": 4009,
+        "located": 3975,
         "named-only": 3,
         "no-software-dependency": 0,
-        "understood": 1204,
+        "understood": 1238,
         "undocumented": 0
       },
       "multi_unit": 37,
       "out_of_scope": 0,
-      "partial": 4009,
-      "pct_done": "23.1",
+      "partial": 3975,
+      "pct_done": "23.7",
       "pct_mentioned": "100.0",
       "pct_partial_or_done": "99.9",
       "reused": 67,
@@ -3623,8 +3623,8 @@
       "table": "functions in usr/gfx/arch/IP35ODSY32/libGLcore.so",
       "templated": 2809,
       "to_do": 3,
-      "understood_distinct": 731,
-      "understood_with_open": 60
+      "understood_distinct": 765,
+      "understood_with_open": 59
     },
     {
       "address_unknown": 0,
@@ -3653,18 +3653,18 @@
     },
     {
       "address_unknown": 0,
-      "done": 1763,
+      "done": 1797,
       "grades": {
-        "located": 2486,
+        "located": 2452,
         "named-only": 888,
         "no-software-dependency": 0,
-        "understood": 1763,
+        "understood": 1797,
         "undocumented": 0
       },
       "multi_unit": 37,
       "out_of_scope": 0,
-      "partial": 2486,
-      "pct_done": "34.3",
+      "partial": 2452,
+      "pct_done": "35.0",
       "pct_mentioned": "100.0",
       "pct_partial_or_done": "82.7",
       "reused": 20,
@@ -3673,8 +3673,8 @@
       "table": "functions in usr/gfx/arch/IP35ODSY64/libGLcore.so",
       "templated": 101,
       "to_do": 888,
-      "understood_distinct": 1366,
-      "understood_with_open": 62
+      "understood_distinct": 1395,
+      "understood_with_open": 85
     },
     {
       "address_unknown": 0,
@@ -3920,22 +3920,22 @@
       "audited_sample": 20,
       "done": 268,
       "grades": {
-        "located": 0,
+        "located": 6,
         "named-only": 2,
         "no-software-dependency": 0,
         "understood": 268,
-        "undocumented": 6
+        "undocumented": 0
       },
       "out_of_scope": 0,
-      "partial": 0,
+      "partial": 6,
       "pct_done": "97.1",
-      "pct_mentioned": "97.8",
-      "pct_partial_or_done": "97.1",
+      "pct_mentioned": "100.0",
+      "pct_partial_or_done": "99.3",
       "reused": 0,
       "rows": 276,
       "table": "binaries",
-      "templated": 0,
-      "to_do": 8,
+      "templated": 6,
+      "to_do": 2,
       "understood_distinct": 154,
       "understood_with_open": 3
     },
@@ -3945,20 +3945,20 @@
       "audited_real_pct": "100.0",
       "audited_sample": 15,
       "copies": 106592,
-      "copies_done": 19651,
-      "done": 6671,
+      "copies_done": 19934,
+      "done": 6765,
       "grades": {
-        "located": 30338,
+        "located": 30244,
         "named-only": 12742,
         "no-software-dependency": 0,
-        "understood": 6671,
+        "understood": 6765,
         "undocumented": 0
       },
       "multi_unit": 556,
       "out_of_scope": 0,
-      "partial": 30338,
-      "pct_done": "13.4",
-      "pct_done_copies": "18.4",
+      "partial": 30244,
+      "pct_done": "13.6",
+      "pct_done_copies": "18.7",
       "pct_mentioned": "100.0",
       "pct_partial_or_done": "74.4",
       "reused": 878,
@@ -3967,30 +3967,30 @@
       "table": "functions",
       "templated": 38890,
       "to_do": 12742,
-      "understood_distinct": 5612,
-      "understood_with_open": 532
+      "understood_distinct": 5702,
+      "understood_with_open": 569
     },
     {
-      "done": 4159,
+      "done": 4187,
       "grades": {
-        "located": 14784,
+        "located": 14756,
         "named-only": 6,
         "no-software-dependency": 0,
-        "understood": 4159,
+        "understood": 4187,
         "undocumented": 0
       },
       "out_of_scope": 0,
-      "partial": 14784,
-      "pct_done": "21.9",
+      "partial": 14756,
+      "pct_done": "22.1",
       "pct_mentioned": "100.0",
       "pct_partial_or_done": "100.0",
       "reused": 46,
       "rows": 18949,
       "table": "functions (distinct names)",
-      "templated": 13581,
+      "templated": 13576,
       "to_do": 6,
-      "understood_distinct": 3670,
-      "understood_with_open": 241
+      "understood_distinct": 3695,
+      "understood_with_open": 275
     },
     {
       "audited_date": "2026-11-01",
