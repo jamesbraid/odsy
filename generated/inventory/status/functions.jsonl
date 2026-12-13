@@ -12886,7 +12886,7 @@
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so.md#builds6530-mediausrgfxarchip30odsy64libglcoreso-at-0x21a8800","grade":"understood","row":12885,"section":"`builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so` at `0x21a8800`","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so.md#builds6530-mediausrgfxarchip30odsy64libglcoreso-at-0x21a8e30","grade":"understood","row":12886,"section":"`builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so` at `0x21a8e30`","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so-roles-haiku.md#role-readings-builds6530-mediausrgfxarchip30odsy64libglcoreso","grade":"understood","row":12887,"section":"Role readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so`","state":"Done"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":12888,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":12888,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so.md#builds6530-mediausrgfxarchip30odsy64libglcoreso-at-0x21a8e30","grade":"understood","row":12889,"section":"`builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so` at `0x21a8e30`","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so.md#builds6530-mediausrgfxarchip30odsy64libglcoreso-at-0x231ff80","grade":"understood","row":12890,"section":"`builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so` at `0x231ff80`","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":12891,"section":"Copies that differ","state":"Done"}
@@ -18911,7 +18911,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":18910,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-polygon-material-and-stipple-paths","grade":"located","row":18911,"section":"64-bit IP30 library: polygon, material and stipple paths","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":18912,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":18913,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":18913,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":18914,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":18915,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-polygon-material-and-stipple-paths","grade":"located","row":18916,"section":"64-bit IP30 library: polygon, material and stipple paths","state":"Partial"}
@@ -18970,7 +18970,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":18969,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-vpro-patch-4103-routines-read-in-full","grade":"understood","row":18970,"section":"O32 vpro-patch-4103 routines read in full","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-vpro-patch-4103-routines-read-in-full","grade":"understood","row":18971,"section":"O32 vpro-patch-4103 routines read in full","state":"Done"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":18972,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":18972,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-vpro-patch-4103-routines-read-in-full","grade":"understood","row":18973,"section":"O32 vpro-patch-4103 routines read in full","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-vpro-patch-4103-routines-read-in-full","grade":"understood","row":18974,"section":"O32 vpro-patch-4103 routines read in full","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":18975,"section":"Copies that differ","state":"Done"}
@@ -19235,7 +19235,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19234,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19235,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19236,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19237,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":19237,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-context-lighting-and-image-paths","grade":"located","row":19238,"section":"64-bit IP30 library: context, lighting and image paths","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19239,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19240,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
@@ -19244,7 +19244,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19243,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"devices/buzz/pixel-paths.md#zoom-and-pixel-transfer","grade":"located","row":19244,"section":"Zoom and pixel transfer","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-readback-and-matrix-paths","grade":"located","row":19245,"section":"64-bit IP30 library: readback and matrix paths","state":"Partial"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19246,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":19246,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19247,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19248,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19249,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
@@ -19256,12 +19256,12 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19255,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19256,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19257,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19258,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19259,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":19258,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":19259,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-image-transfer-and-synchronization-calls","grade":"located","row":19260,"section":"64-bit IP30 library: image transfer and synchronization calls","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19261,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19262,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19263,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":19263,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19264,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19265,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-material-and-transfer-operations","grade":"located","row":19266,"section":"64-bit IP30 library: material and transfer operations","state":"Partial"}
@@ -24723,7 +24723,7 @@
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":24722,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so.md#readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":24723,"section":"Readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4104-usr-gfx-arch-IP30ODSY32-libGLcore.so.md#readings-buildsvpro-patch-4104usrgfxarchip30odsy32libglcoreso","grade":"understood","row":24724,"section":"Readings: `builds/vpro-patch-4104/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":24725,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":24725,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so.md#readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":24726,"section":"Readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so.md#readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":24727,"section":"Readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":24728,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
@@ -24988,7 +24988,7 @@
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":24987,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":24988,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":24989,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":24990,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":24990,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":24991,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":24992,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":24993,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
@@ -24997,7 +24997,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":24996,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"devices/buzz/pixel-paths.md#zoom-and-pixel-transfer","grade":"located","row":24997,"section":"Zoom and pixel transfer","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-readback-and-matrix-paths","grade":"located","row":24998,"section":"64-bit IP30 library: readback and matrix paths","state":"Partial"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":24999,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":24999,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":25000,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":25001,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":25002,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
@@ -25009,8 +25009,8 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":25008,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":25009,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":25010,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":25011,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":25012,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":25011,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":25012,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-image-transfer-and-synchronization-calls","grade":"located","row":25013,"section":"64-bit IP30 library: image transfer and synchronization calls","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":25014,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":25015,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
@@ -30469,7 +30469,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30468,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-polygon-material-and-stipple-paths","grade":"located","row":30469,"section":"64-bit IP30 library: polygon, material and stipple paths","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30470,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30471,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":30471,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30472,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30473,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-polygon-material-and-stipple-paths","grade":"located","row":30474,"section":"64-bit IP30 library: polygon, material and stipple paths","state":"Partial"}
@@ -30528,7 +30528,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30527,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4104-usr-gfx-arch-IP30ODSY64-libGLcore.so.md#buildsvpro-patch-4104usrgfxarchip30odsy64libglcoreso-at-0xbd58560","grade":"understood","row":30528,"section":"`builds/vpro-patch-4104/usr/gfx/arch/IP30ODSY64/libGLcore.so` at `0xbd58560`","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY64-libGLcore.so.md#buildsvpro-patch-4103usrgfxarchip30odsy64libglcoreso-at-0xb338bd0","grade":"understood","row":30529,"section":"`builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY64/libGLcore.so` at `0xb338bd0`","state":"Done"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30530,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":30530,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4104-usr-gfx-arch-IP30ODSY64-libGLcore.so.md#buildsvpro-patch-4104usrgfxarchip30odsy64libglcoreso-at-0xbd596d0","grade":"understood","row":30531,"section":"`builds/vpro-patch-4104/usr/gfx/arch/IP30ODSY64/libGLcore.so` at `0xbd596d0`","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY64-libGLcore.so.md#buildsvpro-patch-4103usrgfxarchip30odsy64libglcoreso-at-0xb4a0780","grade":"understood","row":30532,"section":"`builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY64/libGLcore.so` at 0xb4a0780","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":30533,"section":"Copies that differ","state":"Done"}
@@ -30793,7 +30793,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30792,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30793,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30794,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30795,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":30795,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-context-lighting-and-image-paths","grade":"located","row":30796,"section":"64-bit IP30 library: context, lighting and image paths","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30797,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30798,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
@@ -30802,7 +30802,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30801,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"devices/buzz/pixel-paths.md#zoom-and-pixel-transfer","grade":"located","row":30802,"section":"Zoom and pixel transfer","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-readback-and-matrix-paths","grade":"located","row":30803,"section":"64-bit IP30 library: readback and matrix paths","state":"Partial"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30804,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":30804,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30805,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30806,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30807,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
@@ -30814,12 +30814,12 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30813,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30814,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30815,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30816,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30817,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":30816,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":30817,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-image-transfer-and-synchronization-calls","grade":"located","row":30818,"section":"64-bit IP30 library: image transfer and synchronization calls","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30819,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30820,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30821,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":30821,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30822,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30823,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-material-and-transfer-operations","grade":"located","row":30824,"section":"64-bit IP30 library: material and transfer operations","state":"Partial"}
@@ -36487,7 +36487,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36486,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-polygon-material-and-stipple-paths","grade":"located","row":36487,"section":"64-bit IP30 library: polygon, material and stipple paths","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36488,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36489,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":36489,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36490,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36491,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-polygon-material-and-stipple-paths","grade":"located","row":36492,"section":"64-bit IP30 library: polygon, material and stipple paths","state":"Partial"}
@@ -36546,7 +36546,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36545,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-vpro-patch-4103-routines-read-in-full","grade":"understood","row":36546,"section":"O32 vpro-patch-4103 routines read in full","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-vpro-patch-4103-routines-read-in-full","grade":"understood","row":36547,"section":"O32 vpro-patch-4103 routines read in full","state":"Done"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36548,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":36548,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-vpro-patch-4103-routines-read-in-full","grade":"understood","row":36549,"section":"O32 vpro-patch-4103 routines read in full","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#o32-vpro-patch-4103-routines-read-in-full","grade":"understood","row":36550,"section":"O32 vpro-patch-4103 routines read in full","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":36551,"section":"Copies that differ","state":"Done"}
@@ -36811,7 +36811,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36810,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36811,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36812,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36813,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":36813,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-context-lighting-and-image-paths","grade":"located","row":36814,"section":"64-bit IP30 library: context, lighting and image paths","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36815,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36816,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
@@ -36820,7 +36820,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36819,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"devices/buzz/pixel-paths.md#zoom-and-pixel-transfer","grade":"located","row":36820,"section":"Zoom and pixel transfer","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-readback-and-matrix-paths","grade":"located","row":36821,"section":"64-bit IP30 library: readback and matrix paths","state":"Partial"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36822,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":36822,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36823,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36824,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36825,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
@@ -36832,12 +36832,12 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36831,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36832,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36833,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36834,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36835,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":36834,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":36835,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-image-transfer-and-synchronization-calls","grade":"located","row":36836,"section":"64-bit IP30 library: image transfer and synchronization calls","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36837,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36838,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36839,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":36839,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36840,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36841,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-material-and-transfer-operations","grade":"located","row":36842,"section":"64-bit IP30 library: material and transfer operations","state":"Partial"}
@@ -42299,7 +42299,7 @@
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":42298,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so.md#readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":42299,"section":"Readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4104-usr-gfx-arch-IP30ODSY32-libGLcore.so.md#readings-buildsvpro-patch-4104usrgfxarchip30odsy32libglcoreso","grade":"understood","row":42300,"section":"Readings: `builds/vpro-patch-4104/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":42301,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":42301,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so.md#readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":42302,"section":"Readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so.md#readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":42303,"section":"Readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":42304,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
@@ -42564,7 +42564,7 @@
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":42563,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":42564,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":42565,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":42566,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":42566,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":42567,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":42568,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":42569,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
@@ -42573,7 +42573,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":42572,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"devices/buzz/pixel-paths.md#zoom-and-pixel-transfer","grade":"located","row":42573,"section":"Zoom and pixel transfer","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-readback-and-matrix-paths","grade":"located","row":42574,"section":"64-bit IP30 library: readback and matrix paths","state":"Partial"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":42575,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":42575,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":42576,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":42577,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":42578,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
@@ -42585,8 +42585,8 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":42584,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":42585,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":42586,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":42587,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":42588,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":42587,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":42588,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-image-transfer-and-synchronization-calls","grade":"located","row":42589,"section":"64-bit IP30 library: image transfer and synchronization calls","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":42590,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":42591,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
@@ -48045,7 +48045,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48044,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-polygon-material-and-stipple-paths","grade":"located","row":48045,"section":"64-bit IP30 library: polygon, material and stipple paths","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48046,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48047,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":48047,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48048,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48049,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-polygon-material-and-stipple-paths","grade":"located","row":48050,"section":"64-bit IP30 library: polygon, material and stipple paths","state":"Partial"}
@@ -48104,7 +48104,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48103,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4104-usr-gfx-arch-IP30ODSY64-libGLcore.so.md#buildsvpro-patch-4104usrgfxarchip30odsy64libglcoreso-at-0xbd58560","grade":"understood","row":48104,"section":"`builds/vpro-patch-4104/usr/gfx/arch/IP30ODSY64/libGLcore.so` at `0xbd58560`","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY64-libGLcore.so.md#buildsvpro-patch-4103usrgfxarchip30odsy64libglcoreso-at-0xb338bd0","grade":"understood","row":48105,"section":"`builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY64/libGLcore.so` at `0xb338bd0`","state":"Done"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48106,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":48106,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4104-usr-gfx-arch-IP30ODSY64-libGLcore.so.md#buildsvpro-patch-4104usrgfxarchip30odsy64libglcoreso-at-0xbd596d0","grade":"understood","row":48107,"section":"`builds/vpro-patch-4104/usr/gfx/arch/IP30ODSY64/libGLcore.so` at `0xbd596d0`","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4104-usr-gfx-arch-IP30ODSY64-libGLcore.so.md#buildsvpro-patch-4104usrgfxarchip30odsy64libglcoreso-at-0xbd596d0","grade":"located","row":48108,"section":"`builds/vpro-patch-4104/usr/gfx/arch/IP30ODSY64/libGLcore.so` at `0xbd596d0`","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":48109,"section":"Copies that differ","state":"Done"}
@@ -48369,7 +48369,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48368,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48369,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48370,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48371,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":48371,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-context-lighting-and-image-paths","grade":"located","row":48372,"section":"64-bit IP30 library: context, lighting and image paths","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48373,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48374,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
@@ -48378,7 +48378,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48377,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"devices/buzz/pixel-paths.md#zoom-and-pixel-transfer","grade":"located","row":48378,"section":"Zoom and pixel transfer","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-readback-and-matrix-paths","grade":"located","row":48379,"section":"64-bit IP30 library: readback and matrix paths","state":"Partial"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48380,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":48380,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48381,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48382,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48383,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
@@ -48390,12 +48390,12 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48389,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48390,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48391,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48392,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48393,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":48392,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":48393,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-image-transfer-and-synchronization-calls","grade":"located","row":48394,"section":"64-bit IP30 library: image transfer and synchronization calls","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48395,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48396,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48397,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":48397,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48398,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48399,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-material-and-transfer-operations","grade":"located","row":48400,"section":"64-bit IP30 library: material and transfer operations","state":"Partial"}
@@ -79937,7 +79937,7 @@
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so.md#builds6530-mediausrgfxarchip30odsy64libglcoreso-at-0x21a8800","grade":"understood","row":79936,"section":"`builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so` at `0x21a8800`","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so.md#builds6530-mediausrgfxarchip30odsy64libglcoreso-at-0x21a8e30","grade":"understood","row":79937,"section":"`builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so` at `0x21a8e30`","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so-roles-haiku.md#role-readings-builds6530-mediausrgfxarchip30odsy64libglcoreso","grade":"understood","row":79938,"section":"Role readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so`","state":"Done"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":79939,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":79939,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so.md#builds6530-mediausrgfxarchip30odsy64libglcoreso-at-0x21a8e30","grade":"understood","row":79940,"section":"`builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so` at `0x21a8e30`","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-viewport-and-window-state-paths","grade":"understood","row":79941,"section":"64-bit IP30 library: viewport and window state paths","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":79942,"section":"Copies that differ","state":"Done"}
@@ -97476,7 +97476,7 @@
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so.md#builds6530-mediausrgfxarchip30odsy64libglcoreso-at-0x21a8800","grade":"understood","row":97475,"section":"`builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so` at `0x21a8800`","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so.md#builds6530-mediausrgfxarchip30odsy64libglcoreso-at-0x21a8e30","grade":"understood","row":97476,"section":"`builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so` at `0x21a8e30`","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so-roles-haiku.md#role-readings-builds6530-mediausrgfxarchip30odsy64libglcoreso","grade":"understood","row":97477,"section":"Role readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so`","state":"Done"}
-{"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":97478,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
+{"doc":"devices/buzz/README.md#13-v6-and-v8-against-v10-and-v12","grade":"named-only","row":97478,"section":"13. V6 and V8 against V10 and V12","state":"To do"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so.md#builds6530-mediausrgfxarchip30odsy64libglcoreso-at-0x21a8e30","grade":"understood","row":97479,"section":"`builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so` at `0x21a8e30`","state":"Done"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so.md#builds6530-mediausrgfxarchip30odsy64libglcoreso-at-0x231ff80","grade":"understood","row":97480,"section":"`builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so` at `0x231ff80`","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":97481,"section":"Copies that differ","state":"Done"}

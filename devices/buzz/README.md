@@ -548,6 +548,44 @@ Does a 64-bit store to the command or display FIFO port deliver its upper half f
 - **inferred.** The board takes the upper half first: a command word has to be seen before the operand it counts, and no shipped store uses the other order.
 - **unknown.** What the board does with a doubleword whose halves are the other way round, and which lane takes a lone 32-bit store from a little-endian host (the second is in the board page above). Nothing shipped does either. Would be settled by a bus capture of one doubleword store to the command port, or the widget specification.
 
+## 13. V6 and V8 against V10 and V12
+
+V6 and V8 carry BUZZ revision type A (revision A.1 on the published captures), V10 and V12 type B (B.1 and B.2). Memory size is the other axis: 32 MB for V6 and V10, 128 MB for V8 and V12. This section lists every place software tests the type and what it does there. The type is the only board-generation input any shipped software reads; V6 against V8 and V10 against V12 differ in software by memory size alone.
+
+**How software tells the types apart.** **established** (6.5.30m kernel, and the IRIX 6.5.7 standalone driver's board-information code, which splits the same way): bits 31:28 of board +0x04 are the BUZZ revision; values 1 to 3 are type A, 9 to 15 type B (revision stored minus 8), 0 and 4 to 8 are rejected. The 6.5.7 inventory header names the two types "Buzz Rev A" and "Buzz Rev B", and its `hinv` printed "Odyssey" and "Odyssey+" for them. The 6.5.30 `hinv` names the board from the type and the memory size, and PB&J reports version 1 on all four ([board identity](../board/README.md#the-revision-nibble-the-letter-and-the-inventory-name)). The printed number is the stored revision minus 1, so A.1 is stored revision 2 (nibble 2) and B.1 is nibble 10; **inferred** for the nibble of A.1, since no capture pairs a raw nibble with an A print.
+
+**What the kernel does differently by type.** **established** (6.5.30m `odyssey.a`; [kernel notes](../../software/kernel/kernel.md), [driver functions](../../software/kernel/driver-functions.md)):
+
+- A pixel-transfer request that sets flag bit 3 is cut into chunks ending on a multiple of 64 rows on type A and 128 rows on type B.
+- The kernel option `monitor=72hz` picks the 1280 x 1024 72 Hz console timing only on type B.
+- The inventory word carries the type, so `hinv` prints V6 or V8 against V10 or V12.
+- Not by type: a scan of the IP30 `odyssey.a` disassembly for loads at record +280 finds only the readers above, none in the microcode loader or the FIFO set-up, and `gfxinit` builds the image name from two constant strings with no type in it, so both types run the same `buzz_xform.bin` (**established** for the scan; that no other path reads the flag is **inferred**). The pixel-clock part follows the separate board-revision strap at record +292, not the BUZZ type; the IRIX 6.5.7 source also picks the clock part and its genlock settings by that strap ("board revision below 1"): **established**.
+
+**What the GL library does differently by type.** **established** (`GetBoardInfo`, N32 `libGLcore.so` 6.5.30m, [listing](../../software/opengl/asm/ODYSSEY/ody_context.s); the three words it reads come from the kernel's board-information reply: memory at +0x34, BUZZ revision at +0x40, type at +0x50). The capability word at context +0x7b70 starts at 0x10 and then differs:
+
+| | type A | type B |
+|---|---|---|
+| default capability word | 0x410 | 0x8003b3 |
+| bits 0 and 1 | set only when the revision word is 2 or more | always set |
+| minimum area, in pixels, for handing a clear to the kernel's fill (context +0x19dd4) | 10000 | 160000 |
+| row-count word read by the pixel-copy and DMA-to-board paths, which use it minus 16 as a row limit (context +0x21eec) | 64 | 128 |
+| other bits set | bit 10 (0x400) | bits 5, 7, 8, 9 and 23 |
+
+What the bits gate, from the library routines that test them (the listings are under `software/opengl/asm/ODYSSEY/`; **established** for each test, **unknown** for what the board does with the result):
+
+- Bit 0 clear: a `glStencilMask` that is neither zero nor all ones within the stencil planes is reported as unsupported and replaced with all ones (`__glOdyim_StencilMask`). So on a type A board of revision 1 (A.0) the library keeps a full stencil write mask whatever the application asked.
+- Bit 1: the copy-pixels path (`__glOdysseyImageMovePixelsCopy`); `GL_ODY_COPY_PIXELS` overrides it.
+- Bit 4 (both types): the clear may go to the kernel's fill when the area is at least the threshold above; `GL_ODY_FAST_CLEAR` overrides it.
+- Bit 7 (type B only): tested in the image-chain builders (`__glOdysseyImageChainCreate`, `ImageChainBuildColorChain`, `ImageChainAddOpScaleBias`), the transfer-parameter routine (`__glOdysseyImageCalcXferWriteParams`), the download step and the convolution routines (`RenderFunc_Convolve`, `RenderFunc_FastConvolve`, `RenderFunc_Convolve24BitMode`, `ConvolutionClampToZero`). With it clear the library converts signed pixel types on the host; the rule is in [pixel-paths.md](pixel-paths.md). What the convolution branches change is not read: **unknown**.
+- Bit 10 (type A only): the board-to-host pixel read passes a different mode value (0 instead of 2) when a second context word is nonzero and bit 2 of the word at context +0x718 is set (`__glOdysseyImageMovePixelsDMAtoHost`); what that value selects is **unknown**.
+- Bits 5, 8, 9 and 23 (type B): no test of them was found in the listings; a scan of loads of the capability word followed by a mask or shift may have missed a path. **Unknown.**
+- Bits 16 to 22 stay clear on both types (only a type value of 2, which the kernel never reports, sets them). `GL_ODY_REVB_SMALL_TILES_COPYPIXEL` is clear by default on both.
+- The largest texture side, 512 or 2048, follows memory size (128 MB or more), not type.
+
+**What the X module does differently by type.** **established** (`odyssey.so`; [board identity](../board/README.md#the-revision-nibble-the-letter-and-the-inventory-name), [display](../display/README.md)): on type A revision A.1 it refuses video formats whose pixel clock lies strictly between 109 and 194 MHz, refuses 16-byte depth with a `1280x1024_60` format, and defaults to `1280x720_72`; with 128 MB the type picks which 12-bit visuals are offered.
+
+**What is not known: whether the two types rasterise differently.** **unknown.** Nothing above changes a command word, a register value or a microcode routine by type: every difference is a host-side choice of path, threshold or refusal. A published SGI post (published-sources.md, "10 and 12-bit colour", unverified) calls V10 the newer generation and says V10 and V12 beat V6 and V8 while textures fit in board memory, which fits a faster type B but gives no output difference. Whether fill rate, texture rate, the pipe count, depth or colour rounding, antialiasing or the A.0 stencil mask differ in the chip is **unknown**. Would be settled by drawing one of the field diagnostics' stored streams on a type A and a type B board and comparing frames, or by a published BUZZ revision note; the repository's only board frames are from a V10 and from the vendor's simulator ([measured.md](measured.md), [raster.md](raster.md)).
+
 ## Used by
 
 - [Firmware and standalone images](../../software/firmware/firmware-images.md)
