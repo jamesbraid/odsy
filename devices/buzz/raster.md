@@ -1,5 +1,7 @@
 # Raster rules
 
+Also searched as: VPro, Odyssey, `odsy`, BUZZ, V10 and V12 rasteriser, vertex snap, subpixel grid, `checkr3d`, `odydiags` frames, depth from `glRasterPos`.
+
 The per-stage summary of what is known about the board's own arithmetic, with grades and the way to settle each unknown, is [raster-reference.md](raster-reference.md).
 
 
@@ -47,7 +49,7 @@ Question: does the 1/256 window-position conversion truncate or round to nearest
 
 - **established** (vendor simulation): the vendor simulator's stored frame `checkr3d.sml` (128 x 64, CRC matches `csumlist.sml`) is rebuilt exactly with truncation toward minus infinity to 1/256. Rounding to nearest 1/256 instead leaves 5 pixels wrong. This is the one stored frame that separates the two, and the other rules in the rebuild (texel index, perspective sampling) were fitted on the same frame.
 - **inferred**: the board does the same. The frames are simulator output, and the diagnostic's premise that the board matches it is not shown by any frame. Only `checkr3d.SUM` (1280 x 1024) is not working; the small frame matches and carries the evidence above.
-- **unknown**: the tie rule of a round-to-nearest variant (the survey row does not say), and any rounding mode named by a register. `registers.toml` and `BUZZ.h` name none.
+- **unknown**: the tie rule of a round-to-nearest variant (the survey row does not say), and any rounding mode named by a register (`registers.toml` and `BUZZ.h` name none). Routes tried: every stored frame, the block and word tables, the driver's matrix and viewport code, US 6,259,460, the IRIX source (no Odyssey GL driver in it). Would be settled by a frame with vertices between 1/256 steps, below.
 
 Sources examined, and whether each separates the two:
 

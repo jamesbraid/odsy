@@ -1,5 +1,7 @@
 # Pixel paths: read, write and copy headers
 
+Also searched as: VPro, Odyssey, `odsy`, BUZZ, V6, V8, V10, V12 (Octane2 and IP35 boards), image transfer, `glDrawPixels`, `glReadPixels`, `glCopyPixels`, post-filter block `0x203b`, copy block `0x2031`, signed pixel types, raster position z.
+
 How the N32 libGLcore of IRIX 6.5.30 moves pixels between host memory and the board: the
 32-byte DMA header it builds for `glReadPixels`, `glDrawPixels`, texture loads and
 `glCopyPixels`, the tables behind each header field, where zoom and pixel transfer happen, and
@@ -249,6 +251,15 @@ word and a colour word with the same class and code come from different parts of
   - Signed types (BYTE, SHORT, INT) are accepted for a direct transfer only when bit 7 of context
     +0x7b70 is set; otherwise the chain converts them on the host
     (`__glOdysseyImageChainAddOpAcceptSignedDataFromHost`).
+    **Short answer.** The library reads no board register for this. Bit 7 comes from the kernel's board-variant word
+    (reply byte 80 of ioctl 0x66), so a V10 or V12 (variant B, hinv type B, printed B.0, B.1 or B.2) sets it and a V6 or V8
+    (variant A, A.1) leaves it clear. **established** for the decode and for the hinv names by variant (software), and
+    corroborated by every published V10 and V12 `gfxinfo` print showing B (published-sources.md, section on hinv and gfxinfo
+    captures). The rule the library relies on is GL's signed-to-normalised map, sent as scale 2 and bias 1/4096 in the
+    post-filter block after the raw transfer (details below); **unknown**: what the board does with the raw signed
+    bits before that pass. Routes tried: libGLcore parameter, chain and download routines (N32 6.5.30), the kernel
+    information reply, the IRIX source tree (it holds no Odyssey GL driver, only the standalone text port), published
+    manuals and captures. Would be settled by a read-back of a signed `glDrawPixels` on a V10 or V12.
     **established** (disassembly, N32 IP30 build; the IP35 build has the same bytes for both routines): bit 7 is set by
     `GetBoardInfo` (0xd965310, stores at 0xd9653dc and 0xd9653f8) exactly when the board kind at context +0x16a70 is
     nonzero. That word is the word at byte offset 80 of the 588-byte ioctl 0x66 reply (`__glOdysseyGetBoardInfoRaw` copies the reply
@@ -354,6 +365,14 @@ eight-word copy block with one fixed set of format words: word 2 `0x80503050`, w
 question they answer is whether the board converts the pixel on the way (source field format,
 then destination field format) or moves the field unchanged.
 
+**Short answer.** Source format byte `0x08` is read class 0, code 1: **established** as the pair the library sends for an
+index-byte read of an index window (`COLOR_INDEX`/`UNSIGNED_BYTE`); **inferred** that it means "one component in the first
+byte of a 2-byte field". An index destination is moved raw when source and destination field widths agree and no scale
+or bias is pending (**inferred**, from the identity the X server and the library's index `glCopyPixels` need); the
+conversion arithmetic for any other pairing is **unknown**. Routes tried: both copy builders, the parameter tables,
+the recorded boot stream, the kernel, microcode (the short copy runs no routine). Would be settled by copying a field
+value above 0xff and a non-index source into an index window and reading both back.
+
 - **inferred** (copy blocks with word 4 `0x83331008`, word 7 low bits `0x0041` and destination
   mode `0x20086a00` were seen in one recorded command stream, with block 0x203b, which carries the
   identity scale `0x1000` and bias 0, first sent after them; the stream is not traced to the
@@ -446,6 +465,26 @@ then destination field format) or moves the field unchanged.
   equal; for a pixel written another way (a fill through a 12-bit index) they could differ.
   A discriminating test: copy a region that holds a pixel whose field value is above 0xff and
   read it back.
+
+### Clears, fills and scrolls: which engine
+
+- **Fills and clears are drawn as primitives.** The kernel text port's filled box sends a begin word, four 2D vertices
+  and an end word (`odsy_sboxfi`, 6.5.30m `odsy_tport.o`, **established**, `software/kernel/driver-functions.md`), so a
+  full-screen text-port clear goes through the general raster path as one quad. The 6.5.7 standalone text port does the
+  same with the rectangle primitive (its filled-box routine, source file `odsy_tport.c`, **established**). The
+  kernel fill ioctl behind `glClear` (`gfP_OdsyClearBuffer`) sends a rectangle primitive (begin operand 10, state word
+  `0x8f80a92f`) and the library's fallback sends quads ([measured.md](measured.md) clear section, **established**);
+  whether the board fills a rectangle faster than a quad is **unknown**.
+- **Text-port scroll repaints.** The text port's table of operations has a block-move slot, and the Odyssey table leaves
+  it empty (6.5.7 `odsy_tport.c` dispatch table, **established**; the 6.5.30m `odsy_tport.o` has no block-move routine among
+  its 11, **established**). The standalone text-port code then marks every row dirty and redraws it (`htport.c` forward
+  scroll, **established**); the kernel's table in `odsy_tport.c` has no block-move entry either, so a kernel console scroll is
+  **inferred** to repaint the same way. Either way it is box fills plus glyph draws, not a readback and write of the frame.
+- **X scroll and window moves use the board's own copy.** `odsyCopyWindow` reaches `odsyCopyRectBody`, which sends the
+  short block `0x2031` with no primitive unless word 7 bit 27 is set (`software/xsgi/odyssey-so-reads.md`,
+  **established** for the bodies, **inferred** for the chain from `odsyCopyWindow`). That copy runs inside the
+  board, so it is neither a host readback nor a general-rasteriser draw; whether the board's copy engine shares the
+  raster unit's pipeline is **unknown**.
 
 ## Pixel-buffer swap state, depth and stencil by burst, and the zoom rectangle
 
@@ -635,6 +674,16 @@ addresses. No vendor source was read for any item here.
 
 ### Depth test and colour image writes
 
+- **Short answer: where the raster-position z comes from.** The depth is host state, not board state. The clip-space raster
+  position sits in the context (+0x100), and `__glOdysseyImageCalcOdyEyeSpaceRasterPosZ` (0xd9c21b0) turns it into a board
+  depth for the zoom (texture-move) rectangle when the depth test is on, **established** (read in full). The colour burst
+  and write rectangle take one z from the record at context +0xf8 (**inferred** to be the raster position's; not proved).
+  The board holds only the raster colour, index and texture coordinates, which the library queries back with
+  `__glOdysseyUpdateRasterPos`; no header or burst word carries z, **established**. For a window destination the library
+  runs the transfer with the depth test off (the default block's block 0x004 is zero, **inferred** from running the
+  image init), so the application's depth test does not reach the board for a colour `glDrawPixels`. Whether the board's
+  copy engine tests depth is **unknown** (the library sets no bit for it); would be settled by a depth-enabled
+  `glCopyPixels` of colour over a nearer fragment, read back.
 - **established.** No routine that writes colour images (the write routine's transfer branch, the copy routine, the colour download step) has a header bit or
   register for the depth test. The stores to the raster-mode word (context +0x7bfc, block 0x004) that I read change only bit 18 (dither: cleared in the write
   routine at 0xd9ba970 to 0xd9ba97c and in the copy routine, when the context byte at +0x9dd0 is set and the source and destination pixel classes are equal),
@@ -771,6 +820,12 @@ evidence only: it fixes the words the library sends and the bytes it expects, no
 
 ### Copying a window into a scratch object
 
+- **Row order, short answer.** The only thing in the library that sets a direction is the corner order of the
+  `0xcf80a92f` record (modes 0 to 3, below): a window-to-object copy sends mode 2 (y reversed) and an object-to-window copy
+  mode 0, **established**. That the board then writes the window's lowest row first for the object, and reads it back
+  that way, is **inferred**: no header bit or word carries the direction, and the object read has no bottom-up bit.
+  Routes tried: both copy routines read in full, the header words, the read-back path, published manuals. Would be
+  settled by copying an asymmetric window image to an object and reading the object back row by row.
 - **`__glOdysseyRenderFunc_ReadbackColor`** (0x0d9a58c0), **established**: when `__glOdysseyImageCalcXferReadParams` (0x0d9bf200)
   reports no exact read and `__glOdysseyImageCalcSuitableGfxFormatForReadback` (0x0d9ac0d0) accepts the pair, it builds a
   scratch object description, copies the window rectangle into it with `__glOdysseyImageMovePixelsCopy` (transfer flag 1, so
@@ -879,6 +934,13 @@ eight floats (a2: source x0, y0, x1, y1 then destination x0, y0, x1, y1) and the
 
 ### The post-filter block 0x203b
 
+- **Scope, short answer.** The library puts a pending `0x203b` (the identity block unless a step changes it) ahead of the
+  `0x2031` copy of every image transfer, **established**. It programs a non-identity scale or bias only in the
+  scale-and-bias and signed-data steps, which copy with the transfer flag set (word 7 bit 27), and in the steps that move
+  through the texture unit (convolution, colour matrix, zoom, texture loads), **established** from the callee lists below.
+  That the board applies the block to the copy that follows is **inferred**. Whether it governs a copy with the transfer
+  flag clear (only an object-destination `RenderFunc_CopyColor` copy keeps the flag clear) is **unknown**: the library
+  never relies on it. Would be settled by a flag-clear copy of a known pattern under a non-identity block.
 - **established**: one site sends it, in `__glOdysseyValidateHardware` (0xd969320 to 0xd969398): when bit 16 of the dirty word
   at context +0x16960 is set (test at 0xd96881c) and the mode word at context +0x8ce8 is 2, it sends the settle words if one is
   pending, then `0x0001203b` and the eight words at context +0x8cec to +0x8d08. Mode 1 sends four sets of eight to

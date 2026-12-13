@@ -1,5 +1,7 @@
 # BUZZ microcode: word format, loading and dispatch
 
+Also searched as: VPro, Odyssey, `odsy`, BUZZ transform and lighting microcode, V6 to V12, `buzz_xform.bin`, half vector, shininess, `GL_NORMALIZE`, lighting precision.
+
 Labels: **established** (read from a binary, with where), **inferred** (a reasoned reading, with the reasoning), **unknown**. Release IRIX 6.5.30m. "Image" means `software/ucode/ODSY/buzz_xform.bin` unless the kernel's copy (`buzz_ucode`, see `buzz_ucode.md`) is named. Record numbers are 0-based indices of 12-byte records in the image.
 
 The listing is `software/ucode/disasm/buzz_xform.lst` (and `buzz_ucode_kernel.lst` for the kernel copy), made by `retools/tools/odsy/buzz_ucode_disasm.py`. It prints each record's six halfwords and the field groups below. "The instruction set (pass 12)" gives each field its role: register file, vector dot-product unit, two write ports, parameter memory, scalar unit, output stage and colour unit.
@@ -205,6 +207,18 @@ Release 6.5.30m, records of `software/ucode/ODSY/buzz_xform.bin` and of the kern
 - A load of operand k (r3 = 16 + k) puts operand k in all four lanes. Routine 456 loads operands 0 to 15 one per record and port V writes lane j mod 4 of load j, so each register lane receives its own operand only if every lane of the load holds it. Routine 490 writes lane w of its operand-0 load into R26.w (record 497) and lane w of its operand-3 load into R27.w (498).
 
 ### The shininess words and the specular operand
+
+- **Short answer: what the lighting path must keep.** The board's transform program takes three things from the host
+  that a lighting model must reproduce. (1) The half vector: for each infinite light with an infinite viewer the library
+  sends the negated unit half vector in light words 3 to 5 (zero for a local light); the microcode never forms it
+  (**established**, `ValidateLight`, below). (2) The shininess: the library clamps a value in (0, 2.5) up to 2.5, sends its
+  square root t and -t, and the microcode builds 8 + s and a scaled half vector from them (**established** for the
+  library side, **inferred** for the microcode arithmetic, passes 14 and 15). (3) Renormalisation: it is not applied to
+  every normal. Only the program records chosen with GL_NORMALIZE on (table records 9, 10, 18, 21 and 23) normalise, and the
+  others use the transformed normal as it arrives (**inferred**, numeric runs, "Normals with GL_NORMALIZE off" below). The
+  specular falloff itself is a table function on the chip, shape **unknown** (both (8/y)^8 and e^(8-y) fit). Routes tried:
+  the library's light and material validators, both microcode images run numerically, the diagnostics' streams (none
+  selects a lighting program). Would be settled by a lit-sphere readback with GL_NORMALIZE off and a non-unit normal.
 
 - **established** (host side, `ApplyParameterF` in `ody_attrib.s`, the GL_SHININESS case at source lines 2363 to 2380): libGLcore raises a shininess between 0 and 2.5 to 2.5, keeps 0 as 0, takes the square root t, and sends the word `0x908091ea` (routine 490) with four operands: t and -t of the front face, then t and -t of the back face. The face is the one the paired attribute word names: 0x33 for the front, 0x39 for the back, each following the four front (0x2f to 0x32) or back (0x35 to 0x38) material opcodes.
 - Routine 490 sets R26 to (2.828427, 0, 0, t) from data words 0x1e4 and 0x1e3 and operand 0, and fires R26 against itself (502): word 0x0f8 receives 8 + s, where s = t squared is the front shininess. Word 0x0f0 receives code 5 of t (500, stored at 506).
