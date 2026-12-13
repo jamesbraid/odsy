@@ -1,7 +1,7 @@
 <!-- keep -->
 # Open questions
 
-Questions the binaries and published sources have not yet answered. One entry each: the question, every route already tried, and the next route. Open questions are listed above; answered questions are listed below, each with a link to the page that holds its answer. `AGENTS.md` section 6 gives the rules.
+Questions the binaries and published sources have not yet answered. One entry each: the question, every route already tried, and the next route. When an entry is answered, move the finding into the owning header or chapter and delete the entry. `AGENTS.md` section 6 gives the rules.
 
 **Routes every entry below has already taken**, so each entry lists only what it adds: the IP30 and IP35 kernel objects of `odyssey.a` (6.5.30m, every function read where the entry names it), the N32 libGLcore with its o32 and 64-bit siblings where a constant was searched, `odyssey.so`, `gfxinfo`, and both transform microcode images. **Routes no entry has taken yet**, to try in this order unless an entry says otherwise:
 
@@ -288,9 +288,3 @@ An audit of emulator-team questions against these pages left these open. Questio
 - [hardware only] **Which retrace-driven state a guest can observe late.** The swap count, forced swap after 300 runs and video-sync wake-ups are on the retrace handler ([board/interrupts-fifo-reset.md](../devices/board/interrupts-fifo-reset.md)); how the board times the interrupt is unknown, so how late is harmless is not a hardware fact.
 - [hardware only] **Scan-out masking of a stored colour index.** The driver never reads the board's scan-out result back, and PB&J is a separate chip ([display/README.md](../devices/display/README.md), "Scanout path"), so no software shows how many index bits the scan-out chip uses. Next: a published PB&J description or a framebuffer capture.
 - [software now] **Writer of the access at +0x800024.** See [board/board-registers.md](../devices/board/board-registers.md), "Accesses that the mapped window does not reach".
-
-## Answered
-
-Each entry gives the answer and the page that holds it.
-
-- **Block 0x170 operand.** Bits 18:17 of the operand are the row-end pad of the pixel-format record, not the chunk id. Answered 2026-11-11 and re-read 2026-11-21: [opengl.md](../software/opengl/opengl.md), "Per-visual pixel format records (pass 12)" and its review note.
