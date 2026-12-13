@@ -419,7 +419,7 @@ value above 0xff and a non-index source into an index window and reading both ba
   for an index-to-index `glCopyPixels` (chain type 3 in `ImageChainDetermineChainType`).
 - **Convert or raw is not a decision any software or microcode exposes**: **unknown**. The
   short path (word 7 bit 27 clear) writes only block 0x2031 and no sequencer register, so it
-  selects no microcode routine (`ucode/buzz_routines.md`, "How a command word reaches a
+  selects no microcode routine ([`ucode/buzz_routines.md`](../../software/ucode/buzz_routines.md), "How a command word reaches a
   routine"); the copy is executed by the board itself. No routine or address holds a
   format-compare for it, and the question stays under "What the board does with the read and
   write header fields" in [open-questions.md](../../questions/README.md). Why the earlier passes did
@@ -565,7 +565,7 @@ address, not the listing's label. No vendor source was read for these three item
   dirty bits and call `__glOdysseyImageMovePixelsDMAtoGfx` (0x0d9b9e20) with its fourth argument 1, the transfer-path flag; the
   transfer branch of that routine runs `__glOdysseyValidateHardware`, sends `0x00014400` and calls the burst sender before the
   primitive end. After the call both restore the words.
-  In block terms (`buzz/tokens.md`):
+  In block terms ([`tokens.md`](tokens.md)):
   - Depth (stores at 0xd9a19a8 to 0xd9a19dc, the unzoomed branch at 0xd9a1b24 to 0xd9a1b58; dirty bits 0x84): block 0x052's
     stencil write mask, bits 19:12, is cleared; block 0x005 bits 11:10 are cleared. Colour, index and depth
     write enables (0x052 bits 11:0, 23:20, 24) are left as the application set them.
@@ -758,7 +758,7 @@ Release 6.5.30m, N32 `libGLcore.so` (`builds/6.5.30-media/usr/gfx/arch/IP30ODSY3
 - In feedback and select mode (the other branch of the 0x1c00 test) the library copies its own current colour (context +192, or +448 in colour-index mode) to the raster colour (+384) and the current texture coordinate (+224) to +288 at glRasterPos time (the raster-position module, the code after the zero blocks). The host path latches at glRasterPos time.
 - **established.** The raster position, its valid flag and the distance never come from the board (see `__glOdysseyDoGet` above), so this stream does not hand the board a transformed position. How the board forms a raster colour at all, in particular the lit colour with lighting on, is **unknown**.
 - The reply layout differs by kind. Kind 0 fills the shadow table's slots for index, colour, normal, texture coordinate and edge flag (offsets +0x900, +0x914, +0x928, +0x950, +0x978); kind 3 fills what the library reads at +0x928 (index), +0x93c (colour) and +0x950 (texture coordinate) (the state-query module 2520 to 2593: selector 3, record +40 or +60, then +80). That the +0x93c record is a stored value apart from the current-colour record at +0x914 is by inference from the two kinds using different slots.
-- **unknown.** Which microcode routine or hardware path answers the class-0 words `0x4c0 + n`. The id (0xc0 + n) is below 0x100, so by the dispatch rule in `ucode/buzz_routines.md` ("How a command word reaches a routine") it names no routine entry. No routine in `buzz_xform.bin` or the kernel copy was found that writes to host memory, and `ucode/buzz_isa.md` ("Why no operation can be named from the host side") had already recorded that the answering routine was not identified. The reply reaches the host through the write-back area at register 0x4014 and block 0x5a's tag word (`buzz/README.md` section 4). Whether the board copies a raster-colour slot written at glRasterPos time or the current colour when it processes the query is not visible in any host code. Routes tried: libGLcore sender and reader paths above, the routine map and listing, the kernel save and replay routines.
+- **unknown.** Which microcode routine or hardware path answers the class-0 words `0x4c0 + n`. The id (0xc0 + n) is below 0x100, so by the dispatch rule in [`ucode/buzz_routines.md`](../../software/ucode/buzz_routines.md) ("How a command word reaches a routine") it names no routine entry. No routine in `buzz_xform.bin` or the kernel copy was found that writes to host memory, and [`ucode/buzz_isa.md`](../../software/ucode/buzz_isa.md) ("Why no operation can be named from the host side") had already recorded that the answering routine was not identified. The reply reaches the host through the write-back area at register 0x4014 and block 0x5a's tag word (`buzz/README.md` section 4). Whether the board copies a raster-colour slot written at glRasterPos time or the current colour when it processes the query is not visible in any host code. Routes tried: libGLcore sender and reader paths above, the routine map and listing, the kernel save and replay routines.
 - **Result.** The board latches the colour at glRasterPos time: **inferred**, not established. For: the library never re-sends colour before the block and never forces the deferred query before a colour change, and its own feedback path latches at glRasterPos time. Against: nothing found. Which word in the block is the trigger (the `0x3cf8` to `0x3cfb` tail, which libGLcore sends only from this routine, is the one candidate) and the mechanism: **unknown**. Discriminating test: colour A, glRasterPos on the identity fast path, colour B, deferred query; the reply carries A. With a non-identity texture matrix the query follows the block at once and A and B readings agree.
 
 ## Related kernel and X module facts used above
@@ -1034,7 +1034,7 @@ Release IRIX 6.5.30m, IP30, N32 `libGLcore.so` (`root/builds/6.5.30-media/usr/gf
   `odsy_mm_obj_xfr_bs` manage it and hand its address to `odsyDMAOp` as the transfer's host side, and the debug dump `SpewObjectToUser` writes a
   description, not texels (**inferred** from those routines; the other routines that mention offset +80 were not read for it).
 - **`__glOdysseyImageMovePixelsTexture`** (0x0d9bbff0, 4284 bytes), the count-14 word's operand roles, **inferred**. The microcode routine that
-  `0x8f80b968` selects (`ucode/buzz_routines.md`, routine 360) takes the four slot-15 operands, the way routine 303 takes them for the ten-operand
+  `0x8f80b968` selects ([`ucode/buzz_routines.md`](../../software/ucode/buzz_routines.md), routine 360) takes the four slot-15 operands, the way routine 303 takes them for the ten-operand
   rectangle word, and ten more. The library fills the word with (0, 0, 0, 1), then x0, y, z, x1, y, z, then s0, t0, s1, t1.
   Read against 303's use of the first group as colour and its next six as two (x, y, z) corners, the last four are the two
   corners' texture coordinates, (s0, t0) for the first corner and (s1, t1) for the second. The routine never reads a filter word from this

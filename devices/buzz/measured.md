@@ -445,7 +445,7 @@ board:
   `gl-1.0-texgen` and `texgen` (GL_SPHERE_MAP among them) pass.
 - **Edge flags (measured).** `gl-1.0-edgeflag`, `-edgeflag-const` and
   `-edgeflag-quads` pass: a polygon edge flagged false is not drawn in
-  GL_LINE and GL_POINT modes (`buzz/words.md`, edge-flag words).
+  GL_LINE and GL_POINT modes ([`words.md`](words.md), edge-flag words).
 - **Window reads in the window's format (measured).** Every pixel-probing
   test on a 10:10:10:2 window passes, so a read of a window delivers the
   colour as the window stores it whatever packing the read header names
@@ -474,7 +474,7 @@ board:
   `--scene tex --texgen obj|eye|sphere`).
 - **Separate specular**: block 0x005 is 0x00084410 for the lit, textured
   draws of `two-sided-lighting-separate-specular` (bit 19 set, bits 15:13
-  = 2, `buzz/tokens.md`); the lit program is uploaded into the program
+  = 2, [`tokens.md`](tokens.md)); the lit program is uploaded into the program
   window rather than resident.
 
 ## 13. The depth of a glDrawPixels image (traced, driver in IRIS; measured, V10)
