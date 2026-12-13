@@ -26,6 +26,14 @@ minutes. `all` output from the run behind these numbers is in
 | `fit` | Candidate colour arithmetic for panel 0, which draws no logic operation: pixels each candidate leaves different |
 | `frame` | A change to the colour packing, applied to the whole frame |
 
+## Short answer: the blend arithmetic and dither
+
+Also searched as: blend arithmetic, multiply-round mode, intermediate width, dither, vendor-frame blend mismatch, isolated large errors in the blend panels.
+
+- **Blend arithmetic: unknown.** The interpolated colour is floor(256 c) (**established** for the simulator's frames, **inferred** for the board). The rebuilt panel 0 is low by one step in red and blue at most of its differing pixels; no multiply-round mode, intermediate width, weight width or 1/w width tried reaches zero (table below). Would be settled by fitting the three-vertex triangles with a published rasteriser's interpolation form, or by reading the simulator's interpolation constants.
+- **Dither: unknown, and not exercised.** The enable is bit 18 of block 0x004 (**established**), and it is clear for every drawn primitive of the stored frames, so no frame shows dither either way. Would be settled by a low-intensity gradient into a narrow window with `GL_DITHER` on and off.
+- **The isolated large errors are not coverage or order errors.** Applying each logic operation to the stored copy and no-op panels reproduces 1311 of the 1325 large errors, so they are the panel 0 one-step residue amplified by the bitwise operations (**established**, below).
+
 ## Results
 
 **Established** (counts from the run above, for this frame):

@@ -5,7 +5,7 @@
 | Page | Title | Summary |
 |---|---|---|
 | [board/](board/README.md) | Board memory and board configuration | Labels: established, inferred, unknown. |
-| [buzz/](buzz/README.md) | BUZZ notes | Companion to `BUZZ.h`. |
+| [buzz/](buzz/README.md) | BUZZ notes | Also searched as: VPro, Odyssey, `odsy`, V6, V8, V10, V12 (the same graphics ASIC in the Octane2, Fuel, Tezro and... |
 | [compositor/](compositor/README.md) | compositor | VPro (Odyssey) compositor chip: register numbers. |
 | [display/](display/README.md) | Display notes | Companion to `DISPLAY.h`. |
 | [dma/](dma/README.md) | dma | DMA-engine descriptor words of the Odyssey board: the kick words, the transfer entry and its tag. |

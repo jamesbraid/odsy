@@ -1063,7 +1063,7 @@
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1062,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":1063,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":1064,"section":"Copies that differ","state":"Done"}
-{"doc":"devices/buzz/words.md#validator-only-raster-blocks-stored-to-the-fifo","grade":"located","row":1065,"section":"Validator-only raster blocks stored to the FIFO","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#64-bit-ip30-routines-read-in-full","grade":"named-only","row":1065,"section":"64-bit IP30 routines read in full","state":"To do"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1066,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1067,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":1068,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
@@ -18881,7 +18881,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":18880,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-memory-object-and-transfer-paths","grade":"located","row":18881,"section":"64-bit IP30 library: memory-object and transfer paths","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":18882,"section":"Copies that differ","state":"Done"}
-{"doc":"devices/buzz/words.md#validator-only-raster-blocks-stored-to-the-fifo","grade":"located","row":18883,"section":"Validator-only raster blocks stored to the FIFO","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#64-bit-ip30-routines-read-in-full","grade":"named-only","row":18883,"section":"64-bit IP30 routines read in full","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":18884,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":18885,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":18886,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
@@ -24634,7 +24634,7 @@
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":24633,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":24634,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":24635,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
-{"doc":"devices/buzz/words.md#validator-only-raster-blocks-stored-to-the-fifo","grade":"located","row":24636,"section":"Validator-only raster blocks stored to the FIFO","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#64-bit-ip30-routines-read-in-full","grade":"named-only","row":24636,"section":"64-bit IP30 routines read in full","state":"To do"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":24637,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":24638,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":24639,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
@@ -30439,7 +30439,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30438,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-memory-object-and-transfer-paths","grade":"located","row":30439,"section":"64-bit IP30 library: memory-object and transfer paths","state":"Partial"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":30440,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
-{"doc":"devices/buzz/words.md#validator-only-raster-blocks-stored-to-the-fifo","grade":"located","row":30441,"section":"Validator-only raster blocks stored to the FIFO","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#64-bit-ip30-routines-read-in-full","grade":"named-only","row":30441,"section":"64-bit IP30 routines read in full","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30442,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30443,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30444,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
@@ -36457,7 +36457,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36456,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-memory-object-and-transfer-paths","grade":"located","row":36457,"section":"64-bit IP30 library: memory-object and transfer paths","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":36458,"section":"Copies that differ","state":"Done"}
-{"doc":"devices/buzz/words.md#validator-only-raster-blocks-stored-to-the-fifo","grade":"located","row":36459,"section":"Validator-only raster blocks stored to the FIFO","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#64-bit-ip30-routines-read-in-full","grade":"named-only","row":36459,"section":"64-bit IP30 routines read in full","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36460,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36461,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36462,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
@@ -42210,7 +42210,7 @@
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":42209,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":42210,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":42211,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
-{"doc":"devices/buzz/words.md#validator-only-raster-blocks-stored-to-the-fifo","grade":"located","row":42212,"section":"Validator-only raster blocks stored to the FIFO","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#64-bit-ip30-routines-read-in-full","grade":"named-only","row":42212,"section":"64-bit IP30 routines read in full","state":"To do"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":42213,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":42214,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":42215,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
@@ -48015,7 +48015,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48014,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-memory-object-and-transfer-paths","grade":"located","row":48015,"section":"64-bit IP30 library: memory-object and transfer paths","state":"Partial"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":48016,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
-{"doc":"devices/buzz/words.md#validator-only-raster-blocks-stored-to-the-fifo","grade":"located","row":48017,"section":"Validator-only raster blocks stored to the FIFO","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#64-bit-ip30-routines-read-in-full","grade":"named-only","row":48017,"section":"64-bit IP30 routines read in full","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48018,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48019,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48020,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
@@ -68114,7 +68114,7 @@
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68113,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":68114,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":68115,"section":"Copies that differ","state":"Done"}
-{"doc":"devices/buzz/words.md#validator-only-raster-blocks-stored-to-the-fifo","grade":"located","row":68116,"section":"Validator-only raster blocks stored to the FIFO","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#64-bit-ip30-routines-read-in-full","grade":"named-only","row":68116,"section":"64-bit IP30 routines read in full","state":"To do"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68117,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68118,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":68119,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
@@ -85653,7 +85653,7 @@
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85652,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":85653,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":85654,"section":"Copies that differ","state":"Done"}
-{"doc":"devices/buzz/words.md#validator-only-raster-blocks-stored-to-the-fifo","grade":"located","row":85655,"section":"Validator-only raster blocks stored to the FIFO","state":"Partial"}
+{"doc":"software/opengl/libglcore-odyssey-builds.md#64-bit-ip30-routines-read-in-full","grade":"named-only","row":85655,"section":"64-bit IP30 routines read in full","state":"To do"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85656,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85657,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":85658,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}

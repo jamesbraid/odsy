@@ -1,7 +1,7 @@
 <!-- generated from devices/buzz/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 17150079454b41dc09e3087c653121d30f28a2498537ee1c6308c934f779fa07 -->
+<!-- input sha256 d782144184e662ba48298db5c96f160f6d2c1748340def7d79141c05dae7736a -->
 
 # VPro (Odyssey) "Buzz" graphics ASIC: command and image
 
@@ -422,7 +422,7 @@ Write header type code (bits 8:5).
 | `INIT_FIFO_BYPASS` | 0x7b500000001 | established | odsy binary analysis of the shipped GL library and kernel command senders | formerly INIT_DW_7B5. value 1; role inferred as a bypass switch from the value alone, unknown whether it is |
 | `INIT_FIFO_HIGH_MARK` | 0x6b200007dc0 | established | odsy binary analysis of the shipped GL library and kernel command senders | formerly INIT_DW_6B2. value 32192; role inferred as the high-water mark, 32,768 minus 576 |
 | `INIT_FIFO_LOW_MARK` | 0x6b300005e50 | established | odsy binary analysis of the shipped GL library and kernel command senders | formerly INIT_DW_6B3. value 24144; role inferred as the low-water mark, three quarters of the high mark |
-| `INIT_FIFO_SIZE_TILES` | 0x6b100000100 | established | odsy binary analysis of the shipped GL library and kernel command senders | formerly INIT_DW_6B1. value 256; role inferred as the FIFO size in 128-word tiles (32,768 words) |
+| `INIT_FIFO_SIZE_TILES` | 0x6b100000100 | established | odsy binary analysis of the shipped GL library and kernel command senders | formerly INIT_DW_6B1. value 256 = the FIFO size in tiles of 512 bytes (128 words of 4 bytes, 16 x 16 pixels at 2 bytes), 32,768 words; role established by exact value match with the IRIX standalone library's size constants (devices/board/fifo-ports-and-credits.md) |
 | `INIT_SYNC_TIMEOUT` | 0x7f03b9aca00 | established | odsy binary analysis of the shipped GL library and kernel command senders | formerly INIT_DW_7F0. value 10^9; role inferred as a sync timeout in board clocks that raises flag bit 1 |
 | `OP_COPY` | 0x2031 | established | odsy binary analysis of the shipped GL library and kernel command senders |  |
 | `OP_COPY_WORDS` | 0x8 | established | odsy binary analysis of the shipped GL library and kernel command senders | operand count of the COPY command, always sent with eight operands |
