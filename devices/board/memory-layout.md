@@ -2,6 +2,13 @@
 
 Release IRIX 6.5.30m, IP30 `odsy_brdmgr.o` (`odsyConfigFb`) and `odsy_pmm.o` (`odsyMMinit`, `mm_init_freespace`, `odsy_mm_obj_new`, `odsy_mm_reserve`, `odsy_mm_commit`, `mm_get_extent`, `mm_check_enode`), the N32 `libGLcore.so` senders named below, and the IRIX 6.5.7 standalone library read from the IRIX source tree (its board-memory header and source and its board-manager source), restated in our words. Labels: **established** (whole routine or source passage read), **inferred**, **unknown**. The 6.5.7 library is the older and simpler memory manager of the same family, so it supports a layout the 6.5.30m binary was checked against, not a fact about the 6.5.30m allocator's internals. Written for a driver author who places window, texture and pixel buffers in board memory himself.
 
+Also searched as: V12 board memory size, V12 memory layout, SDRAM size, board memory map, frame buffer placement, framebuffer start address, tile.
+
+## Short answer: where the size and layout of V12 board memory come from
+
+- **Size.** The board reports it: the strap word at board +0x106c, bits 31:30 (0 is 32 MB, 1 is 64 MB, 2 is 128 MB, 3 is a 32 MB board that is programmed like 128 MB), with bank count in bit 29 and CAS latency in bit 28 ([README.md](README.md#the-strap-word-at-board-0x106c)). The kernel reads it once at attach and keeps megabytes at board record +252. The V12 reads 128 MB, 4 banks, CAS 3. **established** (6.5.30m kernel; the IRIX 6.5.7 standalone source decodes the same bits; published `odydiags` and PROM prints for a V12).
+- **Layout.** Software decides it, not the board: `odsyConfigFb` lays out the command FIFO, frame buffer, overlay and window-id buffer, accumulation buffers and the free zone from the screen size and depth, in the table below, and the memory manager places every other object in the free zone. **established** for the layout, **unknown** for the byte layout inside a tile and for the chip organisation behind it ([README.md](README.md), memory configuration word) and for any per-revision difference: the software has one layout for A and B boards and for 32 and 128 MB, so none is known.
+
 ## Units
 
 - **Pixel size is bytes per pixel, not bits. established.** The allocation request's pixel-size byte must be 2, 4, 8, 16 or 32 (`odsy_mm_obj_new` rejects anything else; the 6.5.7 library says the same and calls the field `bpp`). The frame buffer's depth argument is 8, 16 or 32 in the same unit, and its depth code is log2(bytes) - 1: 2, 3 or 4 (`odsyConfigFb`, [display/README.md](../display/README.md)). Earlier readings of bits per pixel were wrong.

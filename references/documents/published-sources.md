@@ -244,6 +244,7 @@ Facts (established, published):
 
 Facts (established, published):
 
+- The Fuel documents list V10 and V12 only; the datasheet's graphics-memory list is "VPro V10: 32MB" and "VPro V12: 128MB", and no Fuel source names a V6 or V8 (**inferred** not offered).
 - V10 has 32 MB and V12 128 MB of SDRAM; the board has one DVI-I port carrying analog RGB and digital video, plus swap-ready, StereoView and genlock; the swap-ready feature "is not functional at this time" (007-4480-001 p. 35); the optional DCD daughterboard adds two DVI-I ports (p. 35).
 - The diagnostic reference lists the field-replaceable boards: VPro V10 as part 013-3513-00x (32 MB), VPro V12 as 013-3416-00x (128 MB) and an "X2-brick dual channel" board 030-1713-00x, tested by `odydiags` and by the scan chain that includes the graphics card (108-0350-002, the hardware inventory and scan sections); the scan tools can include or skip the "Odyssey" slot (108-0263-004 pp. 24-25).
 - The datasheet lists V10 (32 MB, up to 8 MB of it for textures) and V12 (128 MB, up to 104 MB for textures; 80 MB when the DCD is used), 12 bits per component and alpha double-buffered, a 10-bit DAC interface, 8-bit window ids, a 96-bit hardware accumulation buffer and, for the 48-bit RGBA visual, double buffering and a 16-bit Z buffer on V12 only. It also states a 24-bit eye-space Z buffer with 8-bit stencil for the 32-bit visuals (specs/fuel-datasheet-3215.pdf). The 80 MB figure under the DCD suggests the second channel's output memory comes out of the texture share; **inferred**.
@@ -253,13 +254,14 @@ Facts (established, published):
 Facts (established, published unless marked):
 
 - The Tezro rackmount guides describe one VPro board (128 MB of SDRAM) on the back of the PCI riser, analog RGB and digital video on one DVI-I port, swap-ready, StereoView and genlock ports, and the same optional DCD daughterboard (007-4643-003 p. 32). Revisions -001 to -003 agree on these points.
+- The Autodesk Effects and Editing 2007 setup guide names the Tezro's graphics board "V12", and the fxguide article (secondary) says the Tezro "uses the same V12 graphics as OCTANE2". No Tezro document names a V10, V6 or V8. The one Tezro `hinv` dump with a V10 comes from an owner who fitted a spare Fuel V10 as a test board, so it is not evidence that a V10 shipped; Tezro with V12 only is **established** for V12 and **inferred** for the absence of the others.
 - The fxguide article (secondary) says the Tezro V12 has a better connection to the crossbar than the Octane2 and moves images into graphics 15 to 25 percent faster; that is a magazine claim, not an SGI figure, and the manuals give no rate (**unknown**).
 
 ## 12. Onyx 3000 and Onyx 350 documents (007-4264-002, 007-4632-001, compositor guides, Cx-brick addendum, Onyx family datasheet)
 
 Facts (established, published):
 
-- **V-brick.** A V-brick holds one or two InfinitePerformance pipes; each pipe is one V12 board occupying two of four slots. The midplane carries an Xbridge ASIC that connects the brick's two ports (A and B, 800 MB/s each, shown as XIO 10 and XIO 11) to the V12 boards. With one pipe installed, the second port may go to another compute brick for more bandwidth (007-4264-002 pp. 52-56).
+- **V-brick.** A V-brick holds one or two InfinitePerformance pipes; each pipe is one V12 board occupying two of four slots. The midplane carries an Xbridge ASIC that connects the brick's two ports (A and B, 800 MB/s each, shown as XIO 10 and XIO 11) to the V12 boards. With one pipe installed, the second port may go to another compute brick for more bandwidth (007-4264-002 pp. 52-56). Each pipe needs its own C-brick, so a graphics system has at least as many C-bricks as pipes plus one for the I-brick (p. 19); the two external connectors are labelled XIO 10 and XIO 11 (pp. 55-56). The manual's block diagram shows a host interface board between the ports and the Xbridge and draws no PCI device on it (Figure 2-14, p. 54).
 - **V12 board connectors in a V-brick.** Two DVI-I connectors, a 13W3 analog connector that is blocked, genlock, swap-ready and stereo (pp. 56-57). The swap-ready lines synchronise buffer swaps across up to four V-bricks and four V12 boards (p. 56).
 - **Onyx 350.** An Onyx 350 "IP graphics and compute module" puts one InfinitePerformance pipe in a compute module; the compositor can direct two or more such pipes to one display (p. 73); it offers the DCD option and no redundant fan or DM3 option because of where the board sits (007-4632-001 pp. 5 and 73-79).
 - The compositor guides (007-4489-001, 007-4602-001 to -003) call each input an InfinitePerformance pipe and a V12 board in a V-brick, and expose a "VPro video format" setting; the Cx-brick addendum mentions pipes of two V12 boards each (007-4572-001).
@@ -269,6 +271,7 @@ Facts (established, published):
 Facts (established, published):
 
 - The Octane2 datasheet and the May 2001 desktop table agree with source 5: V6 and V10 have 32 MB with 8 MB for textures; V8 and V12 have 128 MB with 104 MB for textures; all are 48-bit RGBA; the table marks V8 and V12 double buffered; the descriptor "OpenGL on a chip" is SGI's. The table, last updated 21 May 2001, already lists V10.
+- The Octane2 datasheet's graphics-memory list names exactly four boards: V6 and V10 with 32 MB (up to 8 MB texture), V8 and V12 with 128 MB (up to 104 MB), and its dual-head option takes two V10 or two V12 boards (specs/octane2-datasheet-vpro.pdf). So the V12 is an Octane2 product and all four of V6, V8, V10 and V12 shipped for it.
 - The German brochure repeats 128 MB, 104 MB of textures, a 96-bit accumulation buffer and OpenGL on a Chip for the Octane2 V12 (scanned; read from its archive text).
 - The sgistuff page (secondary) lists the Octane2, Fuel, Tezro and Onyx 350 as hosts and says the Octane2 and Tezro or Fuel boards are not interchangeable; no manual in this set says why beyond form factor.
 

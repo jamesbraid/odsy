@@ -15,6 +15,8 @@ A published `hinv -v` capture lists each board by its hardware-graph location, a
 | Onyx 350 | `/hw/module/<m>/IXbrick/xtalk/12` | 12 | ASTODY, ODY128B1_2 | V12 | 5 |
 | Origin 350 | `/hw/module/<m>/IXbrick/xtalk/12` | 12 | ASTODYB | V10 | 1 |
 
+Which boards shipped with each host (as against which were seen in a dump) is in [README.md](README.md#short-answers): the Tezro's single V10 dump is a spare Fuel V10 that the owner fitted as a test board, so Tezro shipped with V12 only, and no Fuel or Tezro source lists a V6 or V8. No dump of an Onyx 3000 V-brick exists, so the widget a V12 answers at in a V-brick is **unknown** ([README.md](README.md#published-board-facts-guides-datasheets-and-the-revision-003-diagnostic-reference)).
+
 Counts are over every capture whose location line is followed by an `ODY` board; a post that holds several dumps of one machine counts each dump once. No capture of any host puts a VPro board at a widget other than the ones in the table.
 
 ### What else sits on the crossbar in the same captures
