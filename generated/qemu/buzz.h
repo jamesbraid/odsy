@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 d782144184e662ba48298db5c96f160f6d2c1748340def7d79141c05dae7736a */
+/* input sha256 34dd38cb6860c2a0c34f2a32068062b3aefb5f2593206112aa4878e7c286089b */
 /* VPro (Odyssey) "Buzz" graphics ASIC: command and image */
 /* Names are VPRO_BUZZ_*; name source: ours. */
 #ifndef HW_VPRO_BUZZ_REGS_H
