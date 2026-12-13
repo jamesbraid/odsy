@@ -539,6 +539,15 @@ The `references/code/linux/` submodule (d89e1d186ec9) has no VPro driver. For th
 
 Linux has no VPro driver and no register definition beyond the widget header, so the other 0x1000-block registers, the interrupt routing, flow control and context save rest on the IRIX binaries alone.
 
+## 12. Byte order of 64-bit stores to the FIFO ports
+
+Does a 64-bit store to the command or display FIFO port deliver its upper half first?
+
+- **established.** Shipped software always builds a 64-bit FIFO store from two consecutive stream words, the earlier in the upper 32 bits: the command word or display header high, its operand low. Seen in the five FIFO set-up doublewords, the two DMA kick doublewords and every display-FIFO store ([board FIFO ports](../board/fifo-ports-and-credits.md#byte-lanes-what-a-little-endian-cpu-changes), [display FIFO header](../pbj/registers.md)). The display FIFO runs a header's data words on across stores, so the port reads as a stream of 32-bit words, upper half first, not as aligned pairs. Source: the 6.5.30m kernel and X module constants and stores cited on those pages.
+- **established** (IRIX 6.5.7 source, standalone driver). The same pairing: its doubleword helper takes two words, its text-port and board-manager code feed it the stream's words in order (an odd word waits for its partner), and its FIFO set-up and sync-timeout stores pass the command word first and the operand second. The helper that places the two arguments in the halves is defined in a header the tree does not hold, so the half order itself is read from the 6.5.30m constants above, not from source.
+- **inferred.** The board takes the upper half first: a command word has to be seen before the operand it counts, and no shipped store uses the other order.
+- **unknown.** What the board does with a doubleword whose halves are the other way round, and which lane takes a lone 32-bit store from a little-endian host (the second is in the board page above). Nothing shipped does either. Would be settled by a bus capture of one doubleword store to the command port, or the widget specification.
+
 ## Used by
 
 - [Firmware and standalone images](../../software/firmware/firmware-images.md)
