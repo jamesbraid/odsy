@@ -4,6 +4,27 @@ Also searched as: VPro, Odyssey, `odsy`, V6, V8, V10, V12 (the same graphics ASI
 
 Companion to `BUZZ.h`. Facts are labelled **established** (read from a binary, with where), **inferred** (a reasoned reading) or **unknown**. Release is IRIX 6.5.30 unless said. "IP35" means the kernel objects under `usr/cpu/sysgen/IP35boot/` (`software/kernel/ip35/`), read from the 6.5.30 Installation Tools and Overlays disc; the IP30 objects are under `software/kernel/ip30/`. A fact about one host does not fill a gap in the other.
 
+## Where to find
+
+Each answer lives in the section linked; this table does not repeat it.
+
+| Question | Where |
+|---|---|
+| Command word grammar: class, COUNT in bits 13:10, id in bits 9:0, how many operands follow | [BUZZ.h](BUZZ.h) section 1, [section 2](#2-per-vertex-and-attribute-words), [COUNT 8 to 14](#count-8-to-14-in-command-words), [words.md](words.md) |
+| A word with an id no software sends: shipped words with bit 23 clear take no operands, with bit 23 set COUNT operands (**inferred**, BUZZ.h section 1); what the board does with an id it does not decode is **unknown** | [questions](../../questions/README.md) |
+| Depth word format and rounding | [The depth word](raster.md#the-depth-word), [store format and rounding](raster-reference.md#depth-interpolation-store-format-and-rounding), [numeric-formats.md](numeric-formats.md) |
+| Context-save record layout and completion protocol | [section 4](#4-context-save-and-restore-kernel-odsy_ctxswo), [completion word and saved record](#pass-5-completion-word-saved-record-and-the-libglcore-side), [fresh-context.md](fresh-context.md#the-save-record) |
+| Host-write fence (word 0x0a5a): layout, interrupt, ordering | [section 14](#14-the-raster-runs-behind-the-cpu-the-queue-and-the-host-write-fence), [completion tag in DMA](../dma/README.md), [block 0x5a](#pass-5-completion-word-saved-record-and-the-libglcore-side) |
+| Does the raster run behind the CPU | [section 14](#14-the-raster-runs-behind-the-cpu-the-queue-and-the-host-write-fence), [credits and FIFO depth](../board/interrupts-fifo-reset.md#command-fifo-and-credits) |
+| Interrupt sources and their routing | [section 6](#6-interrupt-sources-routing-and-the-handlers-not-covered-earlier), [board interrupts](../board/interrupts-fifo-reset.md) |
+| Reset store sequence at attach | [the reset store sequence](#the-reset-store-sequence), [board reset](../board/interrupts-fifo-reset.md) |
+| Upper half first for 64-bit FIFO stores | [section 12](#12-byte-order-of-64-bit-stores-to-the-fifo-ports) |
+| V6 and V8 against V10 and V12 | [section 13](#13-v6-and-v8-against-v10-and-v12), [board identity](../board/README.md#the-revision-nibble-the-letter-and-the-inventory-name) |
+| Display, DMA and board registers (outside the raster) | [board registers](../board/board-registers.md), [FIFO ports and credits](../board/fifo-ports-and-credits.md), [DMA](../dma/README.md), [display](../display/README.md), [PB&J](../pbj/README.md); BUZZ's own: [registers.md](registers.md), [section 8](#8-register-map-pass-7) |
+| What the transform microcode does, and what a model must provide | [summary](../../software/ucode/buzz_isa.md#summary), [routine map](../../software/ucode/buzz_routines.md), [transform numbers](numeric-formats.md#2-transform-clip-and-perspective-divide) |
+
+The transform microcode (`buzz_xform.bin`, 96-bit instructions) is the board's transform and lighting stage: the host loads it into instruction RAM through the command FIFO and enters a routine by writing its record number to a sequencer register. **established** ([buzz_isa.md](../../software/ucode/buzz_isa.md#summary)). A model either executes it or reproduces each routine's results; the microcode carries no rendering precision (sub-texel bits, filter weights), which is in [raster-reference.md](raster-reference.md). **inferred** that every drawn vertex passes through it, since the host sends untransformed vertices and the combined matrix ([numeric-formats.md](numeric-formats.md#2-transform-clip-and-perspective-divide)).
+
 ## 1. IP35 against IP30: command FIFO set-up, water marks, flow control
 
 ### What was compared
