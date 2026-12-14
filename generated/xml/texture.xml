@@ -2,7 +2,7 @@
 <!-- generated from devices/texture/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 e1a72907bca982844abc1ab5d1b935d756326dc6422dcb5b01cf6984b9aa0609 -->
+<!-- input sha256 c1096d49d79c23ac53714ba33c3073d45114e771ac64fa6cf435b63df5e3ba7e -->
 <genxml unit="texture" prefix="TEX" title='VPro (Odyssey) "Buzz" texture state: environment,' from="odsy binary analysis of the shipped GL library texture routines">
   <doc>Texture state words of the Odyssey command stream: environment, mode, LOD, offset and target blocks, and the opcodes that carry them.</doc>
   <enum name="class_value">
@@ -186,10 +186,19 @@ wrote).</doc>
     </test>
   </struct>
   <struct name="MODE_W0" size="4" grade="unknown" from="odsy binary analysis of the shipped GL library texture routines">
+    <doc>Bits 24:20 and 19:15 hold the log2 width and height of the detail texture's
+level 0, border excluded, with no base-level subtraction (bits 14:0 subtract
+it). The library writes them only for a detail magnification filter on a 2D
+target when the detail's level-0 board format index equals the primary's and
+its first level is not empty; otherwise it sets the filter field to 1 and
+leaves them as they were, so they keep stale values and matter only while
+word 4 carries magnification code 2, 3 or 4. Established as library writes;
+that the board reads the detail size from them is inferred.</doc>
     <field name="detail_modulate" start="31" size="1" type="uint" grade="established"/>
     <field name="bit30" start="30" size="1" type="uint" grade="unknown"/>
     <field name="detail_level" start="25" size="5" type="uint" grade="established"/>
-    <field name="unwritten" start="15" size="10" type="uint" grade="unknown"/>
+    <field name="detail_log2_w" start="20" size="5" type="uint" grade="inferred"/>
+    <field name="detail_log2_h" start="15" size="5" type="uint" grade="inferred"/>
     <field name="log2_s" start="10" size="5" type="uint" grade="inferred"/>
     <field name="log2_t" start="5" size="5" type="uint" grade="inferred"/>
     <field name="log2_r" start="0" size="5" type="uint" grade="inferred"/>

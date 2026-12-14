@@ -610,7 +610,7 @@ address, not the listing's label. No vendor source was read for these three item
   2. `__glOdysseyImageCalcPixelModeFields` into context +0x969c; settle; block 0x01d `0x0001081d` with the scissor words +0x7c20 and +0x7c24.
   3. A state-loader (0x0d9bff00, 452 bytes) rewrites block 0x004's word (+0x7bfc, from +0x11c34 with bit 11 cleared when enable bit 6 is set), the three
      block 0x021 words (+0x7c34 to +0x7c3c, from +0x11c3c to +0x11c44) and the descriptor word at +0x96a4 from the snapshot words at context
-     +0x11c28 to +0x11cc0, so the rectangle draws with a stored snapshot of raster state, not the application's. Dirty bits 0x200083 (blocks 0x021, 0x004, 0x052 and the descriptor block 0x017) are raised and
+     +0x11c28 to +0x11cc0, which hold the application's values, so the zoom rectangle's fragment operations are the application's (the rectangle count follows the zoom: branch 0x0d9bc864, loop 0x0d9bce20; with no y zoom one rectangle per source row, and with a nonzero zoom flag on the destination and the transfer flag 1 it adds |zoom y| (context +0x2ec) per source row). Dirty bits 0x200083 (blocks 0x021, 0x004, 0x052 and the descriptor block 0x017) are raised and
      `__glOdysseyValidateHardware` sends the changed blocks. Block 0x006's low six bits are 60 (level 60). If the depth test is on (block 0x004 bit 16) the routine
      calls `__glOdysseyImageCalcOdyEyeSpaceRasterPosZ` (0x0d9c21b0) for z; otherwise z is 0.0.
   4. `0x00014400` with operand 7 (primitive begin, type 7).
@@ -681,7 +681,7 @@ addresses. No vendor source was read for any item here.
     TEXMODE4 bits 25:23 are set to 6 (the value the X server's start-up also writes). Dirty bits 0x200 (block 0x016) and 0x200000 (block 0x017) are raised.
 - **established.** The move writes no other bit of TEXMODE4: wrap bits 13:8, trilinear bit 17, filter bits 7:1, bits 22:18 and 0 and bit 28 are not
   touched. So the wrap, the minification and magnification filter are whatever the context's block 0x016 shadow holds when the move runs.
-  **inferred**: that is the shadow left by the last texture activation or the object-initialiser default (`TEXMODE4` = 0x82: mag filter linear), so the
+  The transfer's default block supplies the rest (`TEXMODE4` `0x03640000`, nearest filters, repeat wrap; see the correction under the state-loader reading below), so the
   zoom's magnification filter is not chosen by the zoom step; bits 22:18 are the context-kept bits (`BUZZ.h`), and bit 28 (set when the active level has no border) is absent unless the context carries it.
   Meaning of bits 25:23 and 22:18: bits 25:23 are the 3-bit class value the texture activation takes from the current-texture lookup (`TEXMODE4_ACT_MASK` in `BUZZ.h`, which records 5 and 6 as the RGB and RGBA classes the driver derives), and bits 22:18 are the context-kept bits (`TEXMODE4_CTX_BITS`; 22:20 are the colour-table format code). What the board does with either field is **unknown**. **Test:** a drawing capture that varies only the class value, or the published texture-unit description; no shipped code reads the fields back.
 - **established.** The four floats 0, 0, 0, 1 in each rectangle word are sent to the board; the move sets neither block 0x01b (texture environment) nor the raster
@@ -694,9 +694,9 @@ addresses. No vendor source was read for any item here.
   depth for the zoom (texture-move) rectangle when the depth test is on, **established** (read in full). The colour burst
   and write rectangle take one z from the record at context +0xf8 (**inferred** to be the raster position's; not proved).
   The board holds only the raster colour, index and texture coordinates, which the library queries back with
-  `__glOdysseyUpdateRasterPos`; no header or burst word carries z, **established**. For a window destination the library
-  runs the transfer with the depth test off (the default block's block 0x004 is zero, **inferred** from running the
-  image init), so the application's depth test does not reach the board for a colour `glDrawPixels`. Whether the board's
+  `__glOdysseyUpdateRasterPos`; no header or burst word carries z, **established**. A colour `glDrawPixels` or
+  `glCopyPixels` to a window runs under the application's state, because the transfer's state loader restores the
+  application's blocks 0x004, 0x021 and 0x052 (see the draw-description reading below; this replaces an earlier reading that the transfer ran under the default block). Whether the board's
   copy engine tests depth is **unknown** (the library sets no bit for it); would be settled by a depth-enabled
   `glCopyPixels` of colour over a nearer fragment, read back.
 - **established.** No routine that writes colour images (the write routine's transfer branch, the copy routine, the colour download step) has a header bit or
@@ -726,8 +726,7 @@ texture move's filter bits are not the application's.
   block 0x052 `0x01ffffff` (every write enable, depth write included) and block 0x005 `0x2400`; block 0x004 is not written, so it is 0 if the
   context starts zeroed (**inferred**: no depth test, blend, stencil test or alpha test during a transfer). The only users of the user save inside a step
   are the loader at 0x0d9bff00, which copies the user's 0x004, 0x021, 0x052 and descriptor word back (the texture move calls it, at 0xd9bc5c4; the write routine calls it at 0xd9bb2f4 on the path entered at 0xd9bb22c when the destination's byte +8 is set and the fifth argument matches), and the write
-  routine's 0x052 replacement at 0xd9ba89c (destination byte +10). `__glOdysseyImageDescribeWindow` sets byte +9 for a window description and byte +8 for the other kind
-  (0xd9899f8 to 0xd989a00) and zeroes byte +10.
+  routine's 0x052 replacement at 0xd9ba89c (destination byte +10). `__glOdysseyImageDescribeWindow` (0x0d989710) is called with second argument 0 for the draw description and 1 for the read description (callers 0x0d965b80 to 0x0d965bf0): with 0 it stores buffer code -3 and the value 1 into byte +8 (0x0d989a10), and with a nonzero argument it stores -4 and 1 into byte +9 (0x0d98978c to 0x0d989794); it zeroes byte +10. **established** (shipped listing); this replaces an earlier reading that a window description sets byte +9.
 - **established (corrects the zoom filter).** The texture move changes only the texture-mode bits listed above, so its TEXMODE4 is the default block's after
   the transfer's loader: `0x03640000`, with bits 25:23 then forced to 6 (`0x03000000` as written). Minification bits 7:5 and magnification bits 4:1 are 0 (NEAREST), wrap bits 13:8 are 0 (REPEAT), bit 17 and bit 28 are clear. The zoom
   samples nearest. The earlier reading of the application's texture state with an object default of `0x82` is wrong.
@@ -738,8 +737,7 @@ texture move's filter bits are not the application's.
   with two rows of a matrix and divided, plus the constant 5e-7 (the double 0x3ea0c6f7a0b5ed8d in `.lit8`). That z is host state set when the raster position is set; the
   raster colour, index and texture coordinates are refreshed from the board by `__glOdysseyUpdateRasterPos` (called from `__glOdysseyImageXfer` at 0xd989644 under conditions on the enable word +0x700 and, for a depth-format image, two context words; the conditions were not fully traced), z is not. No header carries z.
   Whether the first four floats are the raster position's window x, y, z, w was not proved.
-- **inferred.** For a window destination (byte +9) the burst runs with block 0x004 = 0, so the library asks for no depth test on a colour `glDrawPixels` and the application's depth test enable
-  does not reach the board. Destination kinds other than windows were not all traced.
+- **established** (libGLcore 6.5.30 IP30ODSY32). For a window destination (draw description byte +8) the write routine's test of that byte enters the state-loader path (0x0d9bb22c), which calls the loader 0x0d9bff00 and so restores the application's blocks 0x004, 0x021 and 0x052 (dirty bits 0x200083) before the burst: the application's depth test and blend apply to a colour `glDrawPixels`. The colour download step calls the DMA writer with fifth argument 1 on its identity and in-range paths (0x0d9a4fb8, 0x0d9a5360, 0x0d9a571c; only the clamped branch 0x0d9a4464 passes 0), and the colour copy step calls the copy routine at 0x0d990df0. The transfer branch tests the state word against `0x0013c010` (logic op, blend, depth test, stencil test, alpha test, polygon stipple: bits 20, 17, 16, 15, 14, 4) at 0x0d9ba934; when none is set, 0x0d9bb598 tests the block 0x052 colour enables (bits 23:20). What the local flag cleared at 0x0d9ba94c selects was not traced. Destination kinds other than windows were not all traced.
 - **established.** Stencil index shift, offset and map are host steps: `__glOdysseyImageConvertHostImage` (0x0d9a9e10) installs `__glOdySpanShiftOffsetIndex` (0x0d9a8250) and `__glOdySpanMapStencil` (0x0d9a88f0) as span stages with the application's values,
   `RenderFunc_IndexShiftOffset` (0x0d9a62a0) is one call of the converter, and the pack stage at 0x0d9a8d90 reuses the shift routine with 16 and 0 (saving and restoring context +316 and +332). Nothing of the application's shift, offset or map reaches the board; it receives `value << 16`.
   The `stencil/draw/shift-offset-mask` result therefore depends on the value after the host steps and on the board's handling of bits above 23:16, which is **unknown**.
@@ -874,10 +872,7 @@ evidence only: it fixes the words the library sends and the bytes it expects, no
 - **inferred**: the board walks the destination corners as a directed rectangle, as it does for the image raster record, so
   reversed y puts the source's top window row last and its bottom row first, which is the order the object read (row 0 first,
   no bit 30) expects. Not read: what the board does with the record.
-- **unknown**: `glCopyTexImage` reaches the same copy through the image chain's copy step (`RenderFunc_CopyColor`,
-  0x0d990dd0, transfer flag 0), which sends no corner record; whether `MovePixelsCopy` forces the transfer path there is not resolved
-  (the decompiler folds the branch). Settle by running `MovePixelsCopy` under the probe for a window-to-texture-object copy and
-  listing its FIFO words with `retools/tools/odsy/fifo_words.py`.
+- **established** (`__glOdysseyImageMovePixelsCopy`, 0x0d9b7a2c to 0x0d9b7a4c and 0x0d9b8ac4 to 0x0d9b8cd4, read in the shipped listing): `glCopyTexImage` reaches the same copy through the image chain's copy step (`RenderFunc_CopyColor`, 0x0d990dd0, caller-passed transfer flag 0). The routine raises the flag to 1 itself when the destination is the draw window description (byte +8) and, for an object destination, when the destination's word +4 differs from the source's, when the pixel class (+0x34) differs from a field of the copy-parameter result, or when byte +10 is set and the context words at +0x11cc0 and +0x11d94 differ (0x0d9b8778 to 0x0d9b8780); otherwise the flag stays as passed (0x0d9b9210). Whether a given `glCopyTexImage` sends the corner record therefore depends on those conditions.
 
 ### Read conversion on the host
 
@@ -905,6 +900,10 @@ evidence only: it fixes the words the library sends and the bytes it expects, no
 - **established**: the per-row loop of `ConvertHostImage` (0x0d9aa4d0 to 0x0d9aa55c) advances its two row pointers by exactly those
   two strides, doubling the step only when byte 28 of the user image is set (zero for a read). The mismatch needs an odd width at
   pack alignment 4; a 12-pixel row is 72 bytes under both rules.
+
+### Reading a texture back as luminance
+
+- **established** (libGLcore 6.5.30 IP30ODSY32, software behaviour). The texture readback entry (`__glOdyim_GetTexImage`, 0x0d9d54f0) checks the format and type pair with the host format checker (0x0d9d3650, call at 0x0d9d5594), which accepts `LUMINANCE` and `LUMINANCE_ALPHA` with `UNSIGNED_BYTE` unchanged (0x0d9d36bc to 0x0d9d3774) and `ALPHA` in readback mode (0x0d9d3950) unless context word +1180 is 0x85a3 or 0x85a4. It then calls the transfer driver once (0x0d9d59f4) or per slice (0x0d9d5998) with the texture level as source and client memory as destination. No RGBA 8/8/8/8 class has a `LUMINANCE` row in the read table, so the step reads the texels into a scratch image and calls the host converter (0x0d9a5d54) with the client description first. The converter picks a span reducer by client format (selector 0x0d9ab720): `LUMINANCE` the luminance reducer (0x0da02a00), `LUMINANCE_ALPHA` its alpha twin (0x0da02b30), `RED` a plain red copy (0x0da02d80); no flag affects the choice. The luminance reducer computes wR*R + wG*G + wB*B clamped to the colour scale, with weights at context +30856 to +30864 written only by the colour-scale routines (0x0da33b20, 0x0da33eb0) as ratios of channel scales; that the weights are 1 for an RGBA8 context is **inferred**. So `glGetTexImage` of an RGBA8 texture as `LUMINANCE` returns min(1, R + G + B) computed on the host from the RGBA bytes the board returns, and the board takes no part in the value. This is the arithmetic OpenGL 1.2.1 section 4.3.2 gives for `ReadPixels`; section 6.1.4 gives no rule for it on `GetTexImage`.
 
 ## Object-to-window copies, the post-filter block and five state calls
 

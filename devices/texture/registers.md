@@ -1,7 +1,7 @@
 <!-- generated from devices/texture/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 e1a72907bca982844abc1ab5d1b935d756326dc6422dcb5b01cf6984b9aa0609 -->
+<!-- input sha256 c1096d49d79c23ac53714ba33c3073d45114e771ac64fa6cf435b63df5e3ba7e -->
 
 # VPro (Odyssey) "Buzz" texture state: environment,
 
@@ -185,12 +185,22 @@ wrote).
 
 ### Word `MODE_W0`
 
+Bits 24:20 and 19:15 hold the log2 width and height of the detail texture's
+level 0, border excluded, with no base-level subtraction (bits 14:0 subtract
+it). The library writes them only for a detail magnification filter on a 2D
+target when the detail's level-0 board format index equals the primary's and
+its first level is not empty; otherwise it sets the filter field to 1 and
+leaves them as they were, so they keep stale values and matter only while
+word 4 carries magnification code 2, 3 or 4. Established as library writes;
+that the board reads the detail size from them is inferred.
+
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 31 | `detail_modulate` | established |  | odsy binary analysis of the shipped GL library texture routines |  |
 | 30 | `bit30` | unknown |  | odsy binary analysis of the shipped GL library texture routines |  |
 | 29:25 | `detail_level` | established |  | odsy binary analysis of the shipped GL library texture routines |  |
-| 24:15 | `unwritten` | unknown |  | odsy binary analysis of the shipped GL library texture routines |  |
+| 24:20 | `detail_log2_w` | inferred |  | odsy binary analysis of the shipped GL library texture routines |  |
+| 19:15 | `detail_log2_h` | inferred |  | odsy binary analysis of the shipped GL library texture routines |  |
 | 14:10 | `log2_s` | inferred |  | odsy binary analysis of the shipped GL library texture routines |  |
 | 9:5 | `log2_t` | inferred |  | odsy binary analysis of the shipped GL library texture routines |  |
 | 4:0 | `log2_r` | inferred |  | odsy binary analysis of the shipped GL library texture routines |  |

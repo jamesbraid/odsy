@@ -229,3 +229,12 @@ Read 2026-11-10 from `odsy_pmm.o` of the 6.5.30m IP30 `odyssey.a` (`odsy_mm_obj_
 ## Routes tried
 
 No table in libGLcore, the kernel driver or the X module maps an index to a board texel format beyond the four routines above (instruction scan of the last two, above). Published patents describe the texture cache and texel sizes but give no format codes ([published-sources.md](../../references/documents/published-sources.md)). The question of the board's decoding therefore stays in [open-questions.md](../../questions/README.md).
+
+## Source codes for textures kept at 12 bits a component
+
+Software expectation, observed from a model guest probe that uploaded distinct values for every internal format, source format and type (IRIX 6.5.30 libGLcore), and from one demo photograph; no board image settles it.
+
+- The library sends 12-bit textures, the default internal formats included, with source codes in the `0x6_` row: `0x62` luminance, `0x68` luminance then alpha, `0x69` R, G, B, `0x6b` R, G, B, A and `0x6c` A, B, G, R (the GL_ABGR_EXT source). The code names the components in the source's own order. The 8-bit GL_ABGR_EXT source is `0x4c`, bytes A, B, G, R, the same code the X server sends. 8-bit luminance sources use `0x42` and `0x48`.
+- In a DMA header, word 7 bits 18:16 then give one byte or one big-endian 16-bit word to a component.
+- In a pixel burst the 16-bit sources arrive as 16-bit components: `0x62` as two luminances a word and `0x68` as one pair a word under burst format `0x10` when the destination is a luminance, luminance-alpha or index object; `0x69`, `0x6b` and `0x6c` as a stream of halves under format `0x12`, so a `0x69` pixel straddles words. A GL draw into an RGBA destination sends `0x62` and `0x68` under format `0x12`, and the 8-bit luminance-alpha code `0x48` under `0x11` ([burst tags](../buzz/pixel-paths.md)).
+- A demo photograph's `0x6c` texels carry the image file's blue, green and red bytes repeated into both halves of each word.

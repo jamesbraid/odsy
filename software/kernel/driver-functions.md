@@ -3491,7 +3491,7 @@ Release IRIX 6.5.30m, `odyssey.a` members of the IP30 kernel build. Each entry s
   otherwise. Mode 1 (RGB) sets bit 20 of that word, writes 0 and 2 to the cache at +9828 and +9832 (`sw` at 0x274 and 0x27c), and
   sends the sequencer words 0x22008000 and 0x23008000 with the cached values ORed into their low bits, which gives the RGB pair;
   modes 0 and 2 (colour index) set bit 19 and store the pair 0x22008001 and 0x23008003. When the colour-block flag and the enable flag are both set,
-  the routine first writes the constant-colour block 0x021 from +188, +192 and +196: 512, then the stack value widened to 12 bits a channel
+  the routine first writes the constant-colour block 0x021 from +188, +192 and +196: 512, then the stack value widened to 12 bits a channel (`(c << 4) | (c >> 4)`, the top nibble repeated below, in bits 23:12 of that channel's word; **established**, `odsy_tport.o` `ODSY_SET_GC`; colour-map entries use the 10-bit rule `c << 2 | c >> 6`)
   (RGB mode), or 512, the stack value shifted left by 12 and 1 (index mode), and sets bit 17 of the raster-mode word. It sends block 0x004
   from +132, the sequencer pair, and the colour: RGB mode sends 0xc580cc08 and the three bytes of the first colour, index mode sends 0xce80cc08, three zeros,
   0xc580c406 and the colour itself. The second colour fills +232 and +236 (RGB: widened per channel; index: shifted left by 12 and 1) and goes out in block

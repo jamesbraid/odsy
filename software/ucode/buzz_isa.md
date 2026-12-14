@@ -46,8 +46,8 @@ The numbering is **established** from the shadow stride above and the host uses:
 
 | Reg | Role | Who writes it, with what |
 |---|---|---|
-| 0x20 | size of one light record in the colour unit's memory | `ody_lighting.s` |
-| 0x21 | size of one light record in parameter memory | `ody_lighting.s` |
+| 0x20 | size of one light record in the colour unit's memory | `ody_lighting.s`: the library stores 3 (register-select word `0x20008003`) |
+| 0x21 | size of one light record in parameter memory | `ody_lighting.s`: the library stores 16 (register-select word `0x21008010`) |
 | 0x22-0x25 | four colour-unit format words | context default 0, 2, 10, 14; kernel textport and the X module write 0x22 = 1, 0x23 = 3 before colour-index drawing and 0, 2 before RGB drawing (`opengl/opengl.md`) |
 | 0x26 | role unknown (a limit on w is a guess from the value) | 127 at kernel start-up |
 | 0x27 | instruction write address | the loaders (above) |
@@ -110,7 +110,7 @@ The record with only bit 19 set (h4 = 0x0008, rest zero; 150 times) appears in l
 
 - **established.** Value 1 appears 95 times in the image; for 41 of the 51 libGLcore entries the record five before the entry has value 1. Value 2 appears 26 times; it sits five before entries 515, 1173 and 1198, and five before 410 (the lighting loader entry). In the run 1153-1193 it is the first record of each 5-record routine.
 - **inferred.** Both are "end of routine" marks with four delay slots: the instruction carrying the mark and the four after it execute. After a 1 the sequencer starts the next routine of the list; after a 2 the command is finished and the sequencer waits for the next command word (pass 14 below gives the evidence).
-- **unknown.** Value 3 (43 times) comes in pairs 15 to 40 records apart (219/250, 1491/1504, 1984/2019, ...). A loop start and loop end would look like this, but nothing holds a count or target.
+- **unknown.** Value 3 (43 times) comes in pairs 10 to 38 records apart for the first five pairs (219/250, 1491/1504, 1984/2019, ...; the listed positions further down are the count). A loop start and loop end would look like this, but nothing holds a count or target.
 - **inferred** (pass 11). In the kernel's built-in program a value-3 mark ends a part that a sequencer value names: the start-up stream of `odsy_tport.o` sets sequencer 0x2a to 224 and 0x2c to 234, five records after the marks at 219 and 229 (`ucode/buzz_routines.md`, routine 214).
 
 ## The instruction set (pass 12)

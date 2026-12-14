@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 e1a72907bca982844abc1ab5d1b935d756326dc6422dcb5b01cf6984b9aa0609 */
+/* input sha256 c1096d49d79c23ac53714ba33c3073d45114e771ac64fa6cf435b63df5e3ba7e */
 /* VPro (Odyssey) "Buzz" texture state: environment, */
 #ifndef TEX_GEN_H
 #define TEX_GEN_H
@@ -224,6 +224,16 @@
 #define TEX_LOD_VALUE_MASK                           0x3fffu
 #define TEX_LOD_VALUE_INPLACE (TEX_LOD_VALUE_MASK << TEX_LOD_VALUE_SHIFT)
 
+/*
+ * Bits 24:20 and 19:15 hold the log2 width and height of the detail texture's
+ * level 0, border excluded, with no base-level subtraction (bits 14:0 subtract
+ * it). The library writes them only for a detail magnification filter on a 2D
+ * target when the detail's level-0 board format index equals the primary's and
+ * its first level is not empty; otherwise it sets the filter field to 1 and
+ * leaves them as they were, so they keep stale values and matter only while
+ * word 4 carries magnification code 2, 3 or 4. Established as library writes;
+ * that the board reads the detail size from them is inferred.
+ */
 /* word MODE_W0: 32 bits; odsy binary analysis of the shipped GL library texture
  * routines */
 #define TEX_MODE_W0_WIDTH                            32 /* unknown */
@@ -236,9 +246,12 @@
 #define TEX_MODE_W0_DETAIL_LEVEL_SHIFT               25 /* established */
 #define TEX_MODE_W0_DETAIL_LEVEL_MASK                0x1fu
 #define TEX_MODE_W0_DETAIL_LEVEL_INPLACE (TEX_MODE_W0_DETAIL_LEVEL_MASK << TEX_MODE_W0_DETAIL_LEVEL_SHIFT)
-#define TEX_MODE_W0_UNWRITTEN_SHIFT                  15 /* unknown */
-#define TEX_MODE_W0_UNWRITTEN_MASK                   0x3ffu
-#define TEX_MODE_W0_UNWRITTEN_INPLACE (TEX_MODE_W0_UNWRITTEN_MASK << TEX_MODE_W0_UNWRITTEN_SHIFT)
+#define TEX_MODE_W0_DETAIL_LOG2_W_SHIFT              20 /* inferred */
+#define TEX_MODE_W0_DETAIL_LOG2_W_MASK               0x1fu
+#define TEX_MODE_W0_DETAIL_LOG2_W_INPLACE (TEX_MODE_W0_DETAIL_LOG2_W_MASK << TEX_MODE_W0_DETAIL_LOG2_W_SHIFT)
+#define TEX_MODE_W0_DETAIL_LOG2_H_SHIFT              15 /* inferred */
+#define TEX_MODE_W0_DETAIL_LOG2_H_MASK               0x1fu
+#define TEX_MODE_W0_DETAIL_LOG2_H_INPLACE (TEX_MODE_W0_DETAIL_LOG2_H_MASK << TEX_MODE_W0_DETAIL_LOG2_H_SHIFT)
 #define TEX_MODE_W0_LOG2_S_SHIFT                     10 /* inferred */
 #define TEX_MODE_W0_LOG2_S_MASK                      0x1fu
 #define TEX_MODE_W0_LOG2_S_INPLACE (TEX_MODE_W0_LOG2_S_MASK << TEX_MODE_W0_LOG2_S_SHIFT)

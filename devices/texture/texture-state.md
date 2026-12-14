@@ -99,3 +99,20 @@ Binary `builds/6.5.30-media/usr/gfx/arch/IP30ODSY32/libGLcore.so`; each routine 
   Resamples an application table to 256 or 4096 entries by replication and converts each channel to `trunc(4095 x + 0.5) & 0xfff`; a component the table's format lacks gets the identity ramp `trunc(0.5 + 4095 i / (n - 1))` (i the first index of the run sharing one element).
 - `__glOdyim_ColorTableSGI` (`builds/6.5.30-media/usr/gfx/arch/IP30ODSY32/libGLcore.so`, 0xd98d560, 1296 bytes): **established.**
   Checks the width (a power of two, at most 256 for the texture target), builds the board table through the routines above and, for the texture target, copies the record over the 512-word shadow at context +0x8d7c and merges the table's code into bits 22:20 of the sampler word 4.
+
+## Sampler and level words the IRIX demos send
+
+Software expectation: values IRIX 6.5.30 demos sent to an Octane2 V12 model; no board image settles the sampling rules.
+
+- Sampler word 4 pairs with a level entry's format field: RGB lower mipmap levels send word 4 `0x12e40000` with level format field `0x00c`; a luminance-alpha label (128, 64 and 32 texel levels) sends `0x11e40000` with `0x00b`. The label's DMA header words 4, 6 and 7 were `0x80001000`, `0x200` and `0x32000048`.
+- A 3D RGBA volume under linear filtering sends sampler word `0x13000022` with level word 2 equal to 6.
+- Clamp to edge (wrap field 1) carries `0x4` in bits 23:16 of that axis's size word. The flag is not part of the size; that it means clamp-to-edge is **inferred** from the pairing.
+- A 2D image with a stored one-texel border (word 4 bit 28 clear, word 6 top byte 1) sits 16 texels in from its allocation corner with the border at row and column 15. Its row length is the width plus 32 texels in 16-texel units, rounded up to even. This reproduces the ten strides of a 512 x 512 mipmap and the captured 2 x 2, 1D and 64-wide strides. The arithmetic is established as software behaviour; that the board reads the data so placed is **inferred**.
+
+## Detail size and entries
+
+**Established** as library writes (`__glOdysseyValidateTexture` detail branch at 0x0d9d2a70, `__glOdysseyTextureActivate` detail branch at 0x0d9d2310, IRIX 6.5.30 N32 `IP30ODSY32`). The size stored in sampler word 0 bits 24:15 is `floor(log2(size - 2 * border))` of the detail's level 0, as the memory allocator stores it, with no base-level subtraction. Detail entries are level-table entries 64 - n through 63, n being the negated detail level taken from the application's level, not the copy in word 0 (which the setter clamps to 15); entry 64 - n + k describes detail level min(k, L), L the detail's last level. In those entries word 1 bits 11:0 take the width in 16-texel units rounded up to even, without the border subtraction and without the width rule for the ICC internal formats `0x8466` and `0x8467`; bits 25:20 carry the detail level's own format index and bits 31:30 its size code. Neither the setter nor activation bounds n against the 64-entry table.
+
+The library never sends a detail entry whose level-0 board format index differs from the primary's: when they differ it sends plain linear magnification (filter code 1) and no detail entries. What the board does with a detail entry whose format bits differ from the primary's is **unknown**; it would be settled by a board texture draw built with a hand-sent differing detail entry.
+
+Software expectation, observed in model runs of IRIX 6.5.30 programs: the sampler words `0x02108000`, `0x04108000`, `0x06108000`, `0x04208000`, `0x04110000` and `0x84108000` decode by this rule to 2 x 2, 4 x 2 and 2 x 4 detail images in entries 61 to 63, and `0x0873a500` to a 128 x 128 detail image at level -4 in entry 60 over a 512 x 256 base. That the board reads the detail image from these entries and sizes is **inferred**; sub-texel position bits, filter weight widths and the level-of-detail fraction between levels are **unknown**: no register the driver writes holds them.

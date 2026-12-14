@@ -235,12 +235,22 @@ expect = { value = 0x3100 }
 [words.MODE_W0]
 width = 32
 grade = "unknown"
+doc = """
+Bits 24:20 and 19:15 hold the log2 width and height of the detail texture's
+level 0, border excluded, with no base-level subtraction (bits 14:0 subtract
+it). The library writes them only for a detail magnification filter on a 2D
+target when the detail's level-0 board format index equals the primary's and
+its first level is not empty; otherwise it sets the filter field to 1 and
+leaves them as they were, so they keep stale values and matter only while
+word 4 carries magnification code 2, 3 or 4. Established as library writes;
+that the board reads the detail size from them is inferred."""
 
 [words.MODE_W0.fields]
 detail_modulate = { bits = [31, 31], grade = "established" }
 bit30 = { bits = [30, 30], grade = "unknown" }
 detail_level = { bits = [29, 25], grade = "established" }
-unwritten = { bits = [24, 15], grade = "unknown" }
+detail_log2_w = { bits = [24, 20], grade = "inferred" }
+detail_log2_h = { bits = [19, 15], grade = "inferred" }
 log2_s = { bits = [14, 10], grade = "inferred" }
 log2_t = { bits = [9, 5], grade = "inferred" }
 log2_r = { bits = [4, 0], grade = "inferred" }

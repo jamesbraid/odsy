@@ -897,8 +897,10 @@ that carry it. The shadow offsets are the replay table of `odsyRestoreRaster` (`
   A ten-operand state word: `odsyCopyRectBody` sends four floats from context +6988 to +7000, then the source rectangle
   corners as floats and two zeros, ahead of a Vertex2 word, when the copy needs the transform engine; `odsyRestartContext` and `odsyDMAOps` send the same word in the kernel. What the ten floats set on the board is unknown.
 - `0xcf809014` (slot 15, four operands, opcode 0x14, `odsy_init.o`): **established.**
-  Built only by `odsyZeroOut`, which stores it once at the start of its fill loop together with the constants 1856 and 448
-  and then writes zero words in runs of up to 16 through the command FIFO port. **inferred** from the zero fill that the loop clears a memory; what register the word addresses is unknown.
+  Built only by `odsyZeroOut`, which sends it once, after the zero fill, followed by four zero operands. The fill itself is the word `0x0740`
+  (class-0 id `0x340`, the constant 1856) with operand 448, then 36 groups of the word `0x00003f41` (class-0 id `0x341`, count 15 meaning 16) each followed by 16 zero
+  words (576 zeros), sent through the command FIFO port. **established** for the sequence (IP30 `odsy_init.o` disassembly). So `0x3f41` frames 16 data words for the port that `0x340` addressed;
+  that the port steps its address on each word is **inferred** from the single address store, and which memory it clears, and what register `0xcf809014` addresses, are unknown.
 
 - `0x8f80a944` (ten-operand state word, opcode 0x144, `libGLcore.so`) (by inference).
   The clear-rectangle form. `__glOdysseyClear` (`software/opengl/decomp/ODYSSEY/ody_clear.c`) sends it after the primitive begin word 0x14400 with operand 7 and before the end word 0x14001, with ten operands: four floats loaded from words 0, 4, 8 and 12 of the record that the pointer at 196(sp) names, the first corner as two floats converted from the integers at 208(sp) and 212(sp), the float at 200(sp), the second corner as two floats (those integers plus the ones at 216(sp) and 220(sp)), and the float at 200(sp) again. The branch at 0xd96794c, taken when a3 is nonzero, skips these stores. `LoadAndSendStippledQuads` (the bitmap module) sends the same word.
@@ -925,6 +927,7 @@ The inventory's second store scan lists every constant the kernel and library st
 - `0x9080bda2` (16-operand block word, `odsy_ctxsw.o`): **established.**
   `odsyRestoreXform` completes it with `ori t9,t9,0xbda2` at 0x27e8 and stores it at 0x2810 inside the register 0x31 replay loop, ahead of each run of sixteen words.
   The word's field layout is unknown; [`words.md`](words.md) above ties it to the 512-word table behind register 0x31.
+  The X server's default-state set-up (`odsyInitDefaultHW`, `odyssey.so` 0x15c68d0 inside it) also sends it, after setting register `0x31`, followed by 16 floats computed from the screen size; the OpenBSD console set-up sends it with 16 constants. **software expectation** (carried from the Origami datasheet reading; `odyssey.so` not re-read here). That the table behind register `0x31` is the transform engine's matrix and constant store is **inferred** (OpenBSD labels its upload the transform set-up).
 - `0x9080bdc8` (16-operand block word, `odsy_ctxsw.o`): **established.**
   Built in `odsyRestoreXform` by `lui t2,0x9080` at 0x2af8 and `ori` at 0x2b04, and sent once register 0x34 is set to index 0, followed by sixteen words from the saved hardware state.
   Register 0x34 is a 68-word table; this block is its first sixteen words (`buzz/README.md`, replay pass 4).

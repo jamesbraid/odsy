@@ -169,6 +169,7 @@ after the settle group (`0x00010443`, 250, `0x00010046` twice) when a context fl
   operand each. The kernel textport sends 0x80 for both (`buzz_init`, `odsy_tport.o`)
   which would read as 1.0 in fixed point with seven
   fraction bits (**inferred** from the value alone).
+  **observed** on a model run of the shipped IRIX 6.5.30 libraries (a V12 model, 2026-10-23; not a board measurement): register 0x084a carried 0x80 and 0x80 (line width and point size 1.0) for the blast, clock, i3dm and noof programs, and 0 and 0 once at each program start.
 - **0x04a** operands, `__glOdysseyValidateContextRasterMisc` (0x0d969500, 488 bytes, source
   lines 2073 to 2103, the context module) with `__glOdyim_LineWidth` (0x0d95c2a0) and
   `__glOdyim_PointSize` (0x0d95d300): the first operand (context +31828) is the line width and the
@@ -283,6 +284,8 @@ kernel's `odsyRestoreRaster` (`odsy_ctxsw.o`) replays them after a lost context.
 | 19 | `GL_INDEX_LOGIC_OP` | line 307 | inferred |
 | 20 | `GL_COLOR_LOGIC_OP` | line 317 | inferred |
 | 22 | `GL_FOG` | line 270 | inferred |
+
+`glGetBooleanv` for `GL_POLYGON_OFFSET_POINT` (0x2a01) and `GL_POLYGON_OFFSET_LINE` (0x2a02): **established** as library behaviour (libGLcore 6.5.30 IP30ODSY32, getter run on both codes under the probe). The board-aware getter (0x0d986380) has no case for them and falls through (call at 0x0d9864c8) to the generic getter (0x0da45e08 to 0x0da43ffc), which writes nothing and raises `GL_INVALID_ENUM`; `glIsEnabled` answers both, and `GL_POLYGON_OFFSET_FILL` is answered by `glGetBooleanv`.
 
 The Grade column is **inferred** from running `__glOdyim_Enable` (0xd956bc0, N32 libGLcore, 6.5.30m) once per enumerant under `retools/tools/odsy/glcore_probe.py` with a zeroed context: each enumerant sets exactly the one bit shown in the word at context +31740 (0x7bfc), the shadow this block is sent from. GL_POINT_SMOOTH 0xb10 gives 0x1, GL_LINE_SMOOTH 0xb20 0x2, GL_POLYGON_SMOOTH 0xb41 0x4, GL_LINE_STIPPLE 0xb24 0x8, GL_POLYGON_STIPPLE 0xb42 0x10, the three polygon-offset enumerants 0x2a01, 0x2a02 and 0x8037 0x20, 0x40 and 0x80, GL_ALPHA_TEST 0xbc0 0x4000, GL_DITHER 0xbd0 0x40000, GL_INDEX_LOGIC_OP 0xbf1 0x80000, GL_COLOR_LOGIC_OP 0xbf2 0x100000 and GL_FOG 0xb60 0x400000. The same probe of `__glOdyim_CullFace` (0x404 front gives 0x400, 0x405 back 0x200, 0x408 both 0x600), `__glOdyim_ShadeModel` (GL_FLAT 0x1d00 gives 0x1000) and `__glOdyim_FrontFace` (GL_CW 0x900 gives 0x800000) confirms bits 9, 10, 12 and 23. Whether the board treats a bit as the table names it is not shown by this: the evidence is the driver's own store.
 
