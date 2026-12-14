@@ -970,6 +970,34 @@ eight floats (a2: source x0, y0, x1, y1 then destination x0, y0, x1, y1) and the
   as this block followed by a copy. The board's effect on an identity block is nil, so only the signed pass (`2x + 1/4096`)
   distinguishes it.
 
+### Scale and bias on a host image write
+
+- **established** (library): for a host source the colour-chain builder (0xd98f9b0) adds the colour download step (0xd9a3c00,
+  call at 0xd9907b8) with the application's scale (context +0x280 to +0x28c) and bias (+0x294 to +0x2a0). The step's flag bit 0
+  is set when any scale differs from 1.0 or any bias from 0.0, unless the source is `COLOR_INDEX` (0xd9a3ce0 to 0xd9a3d9c).
+  When the write-parameter routine (0xd9bd800) accepts the transfer directly, the source is unsigned and every scale and bias
+  magnitude is at most 7.999756 (`.lit4` 0xdaf4bf8), the render routine (0xd9a3db0) calls the post-filter writer (0xd99ca10,
+  call at 0xd9a5688). It stores `trunc(x * 4096) & 0xffff` into the eight words at context +0x8cec, sets dirty bit 16 and
+  stores mode 2. The step then calls the DMA writer (0xd9b9e20, call at 0xd9a4fb8) with a fourth argument of 1 when scale
+  and bias are not the identity and 0 when they are (branch at 0xd9a4f98 to 0xd9a5794). The writer validates state before
+  its data, so `0x0001203b` and the eight words go out first, and the nonzero fourth argument sets word 7 bit 27.
+- **established**: for `RGBA`/`UNSIGNED_BYTE` with scale (0.5, 1, 2, 0.75) and bias (0, 0.25, -0.5, 0) the board receives
+  block `0x203b` = `0800 0000 1000 0400 2000 f800 0c00 0000`, then a `0x4b` write with bit 27. `LUMINANCE`/`UNSIGNED_BYTE`
+  sends the same block, then `0x42` with the expand bit and bit 27.
+- **established**: if any scale exceeds 63.0 the limit drops to 4.0 (0xd9a3de4 to 0xd9a3e3c). Values beyond the limit take a
+  branch that clamps them, writes the post-filter and calls the DMA writer with fourth argument 1 and fifth argument 0
+  (0xd9a42e8 to 0xd9a4464). **unknown**: what that branch does with the remainder was not read; settled by reading the
+  routine from 0xd9a4464 on.
+- **established**: a source the write table does not take directly (`FLOAT`, or a signed type with capability bit 7 clear) is
+  converted on the host to `RGBA`/`UNSIGNED_SHORT` by the host converter (0xd9a9e10), scale and bias applied there
+  (0xd9a5110 to 0xd9a52e0), then written with fourth argument 0 (0xd9a5360). The post-filter writer is not called, so only
+  the identity block the transfer entry loads is pending.
+- **inferred**: the board applies the pending `0x203b` block to the host write that follows it; no other step on this path
+  performs scale and bias. That luminance is spread and given alpha 1.0 before the block applies is also inferred, from GL's
+  order of operations. A model that applies `0x203b` to every host write stays correct on the host-converted path, where the
+  block is the identity. A discriminating test: `0x203b` with the words above, then a `0x4b` write with bit 27, checking the
+  scaled and biased components; control: the same write after an identity block.
+
 ### Five state calls
 
 - **GL_FOG_INDEX**: `__glOdyim_Fogfv` (0xd9813e0, the branch at 0xd98156c) truncates the value to an integer, masks it with
@@ -980,12 +1008,23 @@ eight floats (a2: source x0, y0, x1, y1 then destination x0, y0, x1, y1) and the
   +0xcb4 is the index bit count is **inferred** from the test answer (7 asked, 0 returned on an RGB visual).
 - **glIndexMask**: `__glOdyim_IndexMask` (0xd95c0f0) ANDs the argument with the word at context +0x7848, stores it at +0x758,
   replaces bits 11:0 of the word at +0x7c5c and sets dirty bit 0x80; validation sends the one-word block `0x00010452`
-  (register 0x052, 0xd968aec). **established**. `glGet(INDEX_WRITEMASK)` returns the +0x758 word. No writer of +0x7848 was found
-  in the library; from the test answers (0x1c asked, 0 returned) `w & 0x1c` must be 0: **inferred**.
+  (register 0x052, 0xd968aec). **established**. `glGet(INDEX_WRITEMASK)` returns the +0x758 word. The +0x7848 word is
+  written at buffer set-up, not by a state call: see [the index mask word](#the-index-mask-word-and-index-bits).
 - **glClearIndex**: the generic routine `__glim_ClearIndex` (0xda23730), no Odyssey routine of its own. It stores
   `(int)(c * 16) & ((context +0x7848 << 4) | 0xf)` over 16 as a float at +0x754 and sends nothing. `__glOdyim_Clear`
   (0xd9644d0) reads it only when byte +0xc94 is zero and uses it as the red clear component, with green, blue and alpha 0
-  (0xd9648d4). **established**. Test answer (11 asked, 1 returned) needs `(w & 0xb) == 1` for the +0x7848 word `w`: **inferred**.
+  (0xd9648d4). **established**. On an RGBA visual `w` is 1, so `glClearIndex(11)` reads back `((int)(11 * 16) & 0x1f) / 16`
+  = 1.0, matching the test answer.
+- <a id="the-index-mask-word-and-index-bits"></a>**The index mask word and `INDEX_BITS`** (**established**, library).
+  Context creation (0xd96c71c to 0xd96c798) copies the caller's 160-byte visual-mode record to +0xd30 and then +0xc90, so
+  +0xc94 is the record's RGBA flag, +0xc95 its colour-index flag and +0xcb4 its word 0x24. `glGetIntegerv(GL_INDEX_BITS)`
+  returns +0xcb4 unchanged (0xda4351c; a probe run with 0x1d stored there returned 0x1d). The buffer set-up routine
+  (0xd967bc0) initialises the front colour-buffer record at +0x7800 as RGB or colour index by byte +0xc95. The RGB
+  initialiser stores 1 at record +72, which is +0x7848 (0xd9cad7c); the colour-index one stores `(1 << n) - 1` with n =
+  +0xcb4, or -1 when n is 32 or more (0xd964414 to 0xd96444c). The fog index mask `(1 << n) - 1` uses a MIPS variable shift,
+  so it takes n mod 32 and n = 32 gives 0 (0xd981578 to 0xd981590). On an RGBA visual `glIndexMask(0x1c)` therefore reads
+  back 0. The model run's RGBA8 visual (0x43) reports `INDEX_BITS` 32 (**observed**); the value comes from the GLX visual
+  description, not a board register, so a real board should report the same (**inferred**).
 - **GL_PIXEL_TEXTURE_SGIS enable**: `__glOdyim_Enable` sets bit 0x4000 of context +0x704 (0xd9576a4) with no dirty bit and no
   word sent; `glDisable` clears it, `__glOdyim_IsEnabled` returns it (0xd956960). Its only reader is the colour chain builder
   (0xd9905e0, above). **established** for enable, disable and `glIsEnabled`. The generic getter has no case for 0x8353 in any
@@ -1045,6 +1084,133 @@ Release IRIX 6.5.30m, IP30, N32 `libGLcore.so` (`root/builds/6.5.30-media/usr/gf
   from a caller that breaks the `GLubyte` prototype; the vector emitter loads each component with `lbu`, so it cannot send one. No shipped
   software is known to depend on what the board answers for a byte operand above 255: **unknown**. Routes tried: the two emitters and the
   four-component pair `__glOdyim_Color4ubv` (0x0dad4f00, 52 bytes), the kernel's textport colour store, and the OpenBSD driver's fill (three bytes).
+
+## Lookup tables, byte swap, index copies and the y-flipped copy
+
+What the library sends the board for pixel maps, byte swap and index transfers, with the board's side rated separately. The
+library facts are as the datasheet grades them (**established** from the shipped library); this clone has no IRIX binaries
+to re-read them.
+
+### Colour maps and index maps
+
+- **established** (library): the context byte +0x2f8 is `GL_MAP_COLOR` (stored at 0xd9fd114 to 0xd9fd134). When set, the
+  colour-chain builder adds a kind 7 lookup step (0xd990e20) after the download step for a host source and after the board
+  scale-and-bias step for a board source, so draws, window reads and copies all get it.
+- **established**: the table builder (0xd9c4440, case 7) reads the R, G, B and A maps at context +0x448, +0x454, +0x460 and
+  +0x46c. The table has 256 entries when every map has at most 256, else 4096. A map of `size` entries is walked with
+  `step = N / size` and entry i takes `trunc(4095 * map[k] + 0.5) & 0xfff`, so a 256-entry map is copied one to one and a
+  16-entry map gives entries [16k, 16k + 16) the value map[k]: a truncating index `floor(i * size / 256)`. GL 1.2.1 addresses
+  `round(c * (size - 1))`; the two disagree below 256 entries (35 of 65 pixels of the suite's 16-entry RGBA draw differ by
+  more than one count). Each entry is four halfwords R, G, B, A.
+- **established**: the render routine (0xd990eb0), when the record's state word (+2052) is 1, copies the record's 512 words
+  over the shadow at context +0x8d7c, raises dirty bit 22, sets bit 0 of texture-mode word 4 (block `0x016`, context +0x7cd4)
+  with the record's code (+2056) in bits 22:20, then moves the image with transfer flag 1. Validation sends the shadow as
+  `0x3e00+i` from +0x8d7c and `0x3e10+i` from +0x917c (0xd968bc4 to 0xd968d4c); entry n is word n & 15 of upload n >> 4 in
+  both blocks.
+- **inferred** (board): while block `0x016` word 4 bit 0 is set, the board replaces each component of the moved image with the
+  table entry it selects. **unknown**: which component bits select the entry (a model choice: the top eight bits for a
+  256-entry table, the top twelve for 4096), the 12- to 8-bit narrowing of a lane (truncation is the model's choice) and the
+  table object's internal addressing. Would be settled by a register trace or board read-back of a one-entry `I_TO_R` map of
+  0.5 and of a 16-entry RGBA map.
+- **established** (library): a colour-index source into an RGBA window (chain type 2) always gets a kind 6 step (the four
+  index-to-RGBA maps, 0xd9905ac); into an index window (type 3) a kind 4 step (`I_TO_I`) only when `GL_MAP_COLOR` is set
+  (0xd98fae4). `glPixelMapfv` (0xd98acd0) rebuilds them; kinds 4 and 6 are 4096 entries of four 16-bit lanes (lane =
+  `trunc(4095 * v + 0.5) & 0xfff` for kind 6, `I_TO_I[k] & 0xfff` for kind 4; entry k takes map element `k mod size`).
+  `GL_MAX_PIXEL_MAP_TABLE` is 4096. The table store (0xd9c3c50) marks a 256-entry table mode 1 and any other mode 2, with
+  format code 6, and writes each lane shifted left by 4 into a 256 by 16 object of 8-byte texels: texel x of row r holds lane
+  `2 * (r & 1) + (x & 1)` of entry `2048 * ((r >> 1) & 1) + 128 * (x >> 4) + 32 * (r >> 2) + 4 * ((x >> 1) & 7) + c` for
+  component c = 0 to 3 (0xd9c3d68 to 0xd9c3ed4).
+- **established** (library): in mode 2 the lookup step stores the table reference and format code at context +0x981c and
+  +0x9820, sends block `0x042` with those two words (`0x00010842`, 0xd991404), sets bit 6 of block `0x005`
+  (0xd991464 to 0xd991480) and copies the download's scratch object (pixel class 17, index shorts) to the window with fourth
+  and fifth arguments 1, then restores +0x981c, +0x9820 and block `0x005`. No route looks up an index on the host for a draw.
+- **inferred** (board): while block `0x005` bit 6 is set and block `0x042` holds (table reference, 6), the board replaces each
+  source index i of the copy with entry `i & 0xfff`; into an RGBA window the four lanes are the 12-bit colours, into an index
+  window the value is the index under the index write enable. "No lookup" is ruled out: it would fail every index draw into
+  RGBA even with default maps. **unknown**: whether index bits above 11 are dropped before the lookup.
+- Test: write a 4096-entry table object in the library's texel order, send `0x042` (reference, 6) and `0x005` with bit 6,
+  copy a class 17 index object into an RGBA 8/8/8/8 window and a 12-bit index window; control the same copy with bit 6 clear
+  (raw index).
+- Index shift and offset are host steps: `GL_INDEX_SHIFT` (+0x2f0) and `GL_INDEX_OFFSET` (+0x2f4) make the download step give
+  up the direct path for a `COLOR_INDEX` source, and the host stage (0xd9a8250) computes `(index << shift) + offset` on 32-bit
+  integers with no mask. `GL_BITMAP` and `FLOAT` index sources also convert on the host (a bitmap bit becoming index 0 or 1
+  is **inferred**). The board never receives the offset for a copy either. **established** (library).
+- Reads: for chain types 2 and 3 with a board source the builder adds the host shift-and-offset step, the kind 4 lookup under
+  `GL_MAP_COLOR` (type 3) or kind 6 always (type 2), and a read-back step before the first step whose source is a board image
+  (0xd98fbec). The read check (0xd9fe470) refuses `COLOR_INDEX` on an RGBA visual and `STENCIL_INDEX` without stencil, and
+  does not refuse `RGBA` on an index visual. **established** (library).
+
+### Byte swap
+
+- **established** (library): `GL_UNPACK_SWAP_BYTES` is the byte at context +0x4a4, `GL_UNPACK_LSB_FIRST` +0x4a5,
+  `GL_PACK_SWAP_BYTES` +0x478, `GL_PACK_LSB_FIRST` +0x479, `GL_PACK_ROW_LENGTH` the word at +0x47c. Only four routines in the
+  transfer code read the swap bytes: the depth download (0xd9a1714), the depth read-back (0xd9a2678), the host converter
+  (0xd9aa0d4, 0xd9aa0ec) and the DMA writer (0xd9ba564, unpack byte only).
+- Unpack: the DMA writer sets word 7 bit 10 when +0x4a4 is set and the source description's byte +0 is 0, whatever the type
+  (`glDrawPixels` describes client images with byte +0 = 0; the library's own scratch images carry 1). The download step never
+  reads the swap byte, so a swapped `UNSIGNED_SHORT`, `INT`, `UNSIGNED_SHORT_5_5_5_1` or unsigned index image reaches the board
+  as the client's bytes with bit 10 set; a source converted on the host for another reason is swapped there and sent with
+  bit 10 clear. **established** (library).
+- Pack: the read builder (0xd9bb8a0) clears word 7 bits 12:0 of every read and never reads the pack swap byte. A read the
+  library serves directly, or through a scratch object straight to the client, ignores `GL_PACK_SWAP_BYTES`, departing from
+  GL 1.2.1 section 4.3.2; only the host converter applies it. Depth reads differ: the depth read-back refuses the direct path
+  when the pack swap byte is set. **established** (library; the `UNSIGNED_SHORT_4_4_4_4` read from an RGBA 8 window was
+  also run in a guest and no conversion call followed the builder call; that the builder call at 0xd9a5e6c is the read into
+  client memory is **inferred** from the read-back step's layout).
+- **inferred** (board): with bit 10 set the board reverses the bytes of each element of the type code's width (two bytes for
+  codes 3, 6, 7 and 0xa, four for 4 and 8) before using it; the library has no other swap for a direct write. **unknown**: what
+  bit 10 does under a one-byte type (the model ignores it; GL makes it a no-op). Would be settled by a board byte draw with
+  the swap mode set.
+- Test: write `0x61` and `0x81` index images and a type 7 RGBA image with bit 10 set and each element's bytes reversed and
+  check the stored values are the unreversed ones; controls: bit 10 clear in natural order, and a `0x41` write with bit 10 set,
+  which must not change.
+
+### Index reads and copies through a scratch object, index write enable
+
+- **established** (library): the read-back step (0xd9a58c0) offers a pair that is not in the read table (or is exact with a
+  nonzero `GL_PACK_ROW_LENGTH`) to the suitable-format routine (0xd9ac0d0). It accepts `COLOR_INDEX`/`UNSIGNED_BYTE` as
+  scratch class 16, `COLOR_INDEX`/`UNSIGNED_SHORT` as class 17, and `RGBA` with `UNSIGNED_BYTE` (10), `UNSIGNED_SHORT` (12),
+  `UNSIGNED_SHORT_4_4_4_4` (7), `UNSIGNED_SHORT_5_5_5_1` (8) and `UNSIGNED_INT_10_10_10_2` (11); other pairs are read in the
+  window's own pair and converted on the host. An accepted pair is copied from the window into a scratch object with transfer
+  flag 1 and fifth argument 0, then read straight into client memory (row length 0) or into a host scratch image and
+  converted. So an 8-bit index window read as `UNSIGNED_SHORT` is a copy into a class 17 object and a class 1 code 14 read.
+- **inferred** (board): copying 8-bit indices into a 12-bit index object zero-extends them and copying 12-bit indices into an
+  8-bit object keeps the low eight bits; only that gives GL's packed result, and the library has no host mask or widening
+  step on these paths. **unknown**: what the board keeps in planes 11:8 of an 8-bit index window. Tests: a class 16 rectangle
+  of `0x11`, `0xff` copied into a class 17 object and read as class 1 code 14 gives `0x0011`, `0x00ff`; a class 17 rectangle of
+  `0x011`, `0xa5f` copied into a class 16 object and read as class 0 gives `0x11`, `0x5f`.
+- **established** (library): `glCopyPixels` passes the draw-window description (context +0x11d98) as destination and the
+  read-window description (+0x11dd4) as source (0xd98aa40). The transfer driver saves the live block `0x052` shadow
+  (+0x7c5c) at +0x11cc0 before loading the default block; the copy routine (destination byte +8 set, fifth argument 1,
+  0xd9b8138 to 0xd9b814c) and the DMA writer (0xd9ba7a0, 0xd9ba818) call the state loader (0xd9bff00), which restores the
+  application's `0x052` word and blocks `0x004` and `0x021` and raises dirty bits `0x200083`. So a colour or index
+  `glDrawPixels` or `glCopyPixels` to a window sends block `0x052` with the application's word (bits 11:0 are the
+  `glIndexMask` value) right before the image words or the eight copy words.
+- **inferred** (board): block `0x052` bits 11:0 are the index-plane write enable on an image write or `0x2031` copy into an
+  index window; a disabled bit keeps its old value. The library replaces its all-enables default with the application's word
+  for exactly these steps, which has a use only if the board honours it. **unknown**: how the twelve bits line up with an
+  8-bit window (the model: bit i enables index bit i). Test: block `0x052` bits 11:0 = `0x807`, the rest set, then a
+  `0x2031` copy inside a 12-bit index window keeps bits outside `0x807`; control the same copy under `0x01ffffff`.
+- **established** (library): a host index image drawn with zoom other than (1, 1) or (1, -1) and enable word +0x704 bit 5
+  clear gets the index zoom step (0xd990448 to 0xd990498) after a download to a class 17 scratch object, which draws a
+  nearest-sampled textured rectangle from it. **inferred** (board): the texture path delivers the index texel as the
+  fragment's index on an index window.
+
+### A y-flipped colour copy
+
+- **established** (library, observed in a guest run of `glCopyPixels` at raster position (70, 100) of a 21 by 9 window
+  rectangle at (60, 60), `glPixelZoom(1, -1)` against the control (1, 1)): zoom (1, -1) adds no zoom step and the library
+  carries the flip in the destination box it builds on the host. One `0x2031` block goes out in both cases: no negative
+  stride, no bottom-up loop. Destination box words (x0, y0, x1, y1): (70, 156, 91, 147) for (1, 1) and (70, 156, 91, 165) for
+  (1, -1); the source box is (60, 196, 81, 187) in both.
+- The ten-float record `0xcf80a92f` has destination corners (91, 147, 0) then (70, 156, 0) for (1, 1) and (91, 165, 0) then
+  (70, 156, 0) for (1, -1). Both cases have copy word 7 bit 31 set and bit 30 clear (a window source, both corners reversed
+  from the box order). The eight copy words are identical except word 6, the destination smaller corner: `0x00930046` for
+  (1, 1) and `0x009c0046` for (1, -1); word 3 (`0x00090015`) and word 7 (`0xb863204b`) do not change.
+- **inferred** (board): the board writes rows in the order the record's destination y corners give; no word or bit names a
+  direction. **unknown**: whether it takes the order from the corners or from word 6 alone, since both change together. Would be
+  settled by a register-level test with the record's corners swapped and word 6 held. How the host builds the box from the
+  negative zoom (the caller at 0xd9b8cc8) was not read.
 
 ## Corrections (2026-11-10)
 
