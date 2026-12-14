@@ -1,7 +1,7 @@
 """generated from devices/board/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 0919734d0a1bd9fb88f98c5d529fe217ceebc57efd60a713a497f3996b9afebc
+input sha256 159ae9b1d5693f21a3c1569bc4bdc2005b705af1e4ec1c56b7a6c77c01dd805f
 VPro (Odyssey) graphics board: widget identity, board"""
 
 UNIT = 'board'

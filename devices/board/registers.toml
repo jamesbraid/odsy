@@ -203,7 +203,7 @@ BOARD_ERR_ADDR_HI = { value = 0x14, grade = "established" }
 BOARD_ERR_ADDR_LO = { value = 0x1c, grade = "established" }
 BOARD_ERR_COMMAND = { value = 0x44, grade = "established" }
 BOARD_FLAGS = { value = 0x1014, grade = "established" }
-BOARD_FLAG_CLEAR = { value = 0x101c, grade = "established" }
+BOARD_FLAG_CLEAR = { value = 0x101c, grade = "inferred" }
 BOARD_FLAG_INTR_DISABLE = { value = 0x103c, grade = "established" }
 BOARD_FLAG_INTR_ENABLE = { value = 0x1034, grade = "established" }
 BOARD_FLOW_CLEAR = { value = 0x1084, grade = "established" }

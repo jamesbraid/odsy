@@ -2,7 +2,7 @@
 <!-- generated from devices/board/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 0919734d0a1bd9fb88f98c5d529fe217ceebc57efd60a713a497f3996b9afebc -->
+<!-- input sha256 159ae9b1d5693f21a3c1569bc4bdc2005b705af1e4ec1c56b7a6c77c01dd805f -->
 <genxml unit="board" prefix="ODSY" title="VPro (Odyssey) graphics board: widget identity, board" from="odsy binary analysis of the shipped kernel board routines">
   <doc>Board identity on the crossbar, the register positions of the board window, and the identity, strap and memory-configuration words.</doc>
   <enum name="sdram_cfg_size">
@@ -150,7 +150,7 @@
   <constant name="BOARD_ERR_ADDR_LO" value="0x1c" grade="established"/>
   <constant name="BOARD_ERR_COMMAND" value="0x44" grade="established"/>
   <constant name="BOARD_FLAGS" value="0x1014" grade="established"/>
-  <constant name="BOARD_FLAG_CLEAR" value="0x101c" grade="established"/>
+  <constant name="BOARD_FLAG_CLEAR" value="0x101c" grade="inferred"/>
   <constant name="BOARD_FLAG_INTR_DISABLE" value="0x103c" grade="established"/>
   <constant name="BOARD_FLAG_INTR_ENABLE" value="0x1034" grade="established"/>
   <constant name="BOARD_FLOW_CLEAR" value="0x1084" grade="established"/>

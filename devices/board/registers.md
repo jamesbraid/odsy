@@ -1,7 +1,7 @@
 <!-- generated from devices/board/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 0919734d0a1bd9fb88f98c5d529fe217ceebc57efd60a713a497f3996b9afebc -->
+<!-- input sha256 159ae9b1d5693f21a3c1569bc4bdc2005b705af1e4ec1c56b7a6c77c01dd805f -->
 
 # VPro (Odyssey) graphics board: widget identity, board
 
@@ -136,7 +136,7 @@ One interrupt header group (ten bits, held in a 16-bit view), as the kernel buil
 | `BOARD_ERR_ADDR_LO` | 0x1c | established | odsy binary analysis of the shipped kernel board routines |  |
 | `BOARD_ERR_COMMAND` | 0x44 | established | odsy binary analysis of the shipped kernel board routines |  |
 | `BOARD_FLAGS` | 0x1014 | established | odsy binary analysis of the shipped kernel board routines |  |
-| `BOARD_FLAG_CLEAR` | 0x101c | established | odsy binary analysis of the shipped kernel board routines |  |
+| `BOARD_FLAG_CLEAR` | 0x101c | inferred | odsy binary analysis of the shipped kernel board routines |  |
 | `BOARD_FLAG_INTR_DISABLE` | 0x103c | established | odsy binary analysis of the shipped kernel board routines |  |
 | `BOARD_FLAG_INTR_ENABLE` | 0x1034 | established | odsy binary analysis of the shipped kernel board routines |  |
 | `BOARD_FLOW_CLEAR` | 0x1084 | established | odsy binary analysis of the shipped kernel board routines |  |
