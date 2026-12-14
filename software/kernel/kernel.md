@@ -279,7 +279,7 @@ the processor's interrupts off for the whole hold.
 - **The context-switch save poll is not masked.** `gf_OdsyPcxSwap` and
   `gfP_OdsySaveHwShadow` request the save at +0x118000, then poll the
   completion word (record +2300) with `us_delay(1)` until the board writes
-  it, outside any `splhi`.
+  it, outside any `splhi`. Before the doorbell store the outgoing record's word at +2300 is zeroed (`sw zero,2300`, `gf_OdsyPcxSwap` in `odsy_ctxsw.o`), and a 1500-tick watchdog is armed (`odsy_ctxsw_timeout`, which logs and calls `odsy_teardown` when a driver flag is set and otherwise re-arms itself, so a board that never answers is shut down); no kernel or library code writes a nonzero value there (**established** as code, IP30 6.5.30m).
   - `gf_OdsyPcxSwap` is reached from `RRM_ValidFault` through
     `rrmValidateMyPcx`, operation-table slot 128, which takes no lock around
     the call.
