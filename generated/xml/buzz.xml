@@ -2,7 +2,7 @@
 <!-- generated from devices/buzz/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 34dd38cb6860c2a0c34f2a32068062b3aefb5f2593206112aa4878e7c286089b -->
+<!-- input sha256 6c8e504d521789deb58c80760d38dc70ec310a8567766d7730ef8e1cca850a3b -->
 <genxml unit="buzz" prefix="BUZZ" title='VPro (Odyssey) "Buzz" graphics ASIC: command and image' from="odsy binary analysis of the shipped GL library and kernel command senders">
   <doc>Command opcodes and the image, copy, pixel-mode, texture-level and sampler words of the Odyssey geometry and pixel engine's command stream.</doc>
   <enum name="fieldfmt">
@@ -369,7 +369,7 @@ The write header's word 7, and the COPY destination control. formerly HDR_W7.</d
   <constant name="INIT_FIFO_HIGH_MARK" value="0x6b200007dc0" grade="established"/>
   <constant name="INIT_FIFO_LOW_MARK" value="0x6b300005e50" grade="established"/>
   <constant name="INIT_FIFO_SIZE_TILES" value="0x6b100000100" grade="established"/>
-  <constant name="INIT_SYNC_TIMEOUT" value="0x7f03b9aca00" grade="established"/>
+  <constant name="INIT_SYNC_TIMEOUT" value="0x7f03b9aca00" grade="inferred"/>
   <constant name="OP_COPY" value="0x2031" grade="established"/>
   <constant name="OP_COPY_WORDS" value="0x8" grade="established"/>
   <constant name="OP_POSTFILTER" value="0x203b" grade="established"/>

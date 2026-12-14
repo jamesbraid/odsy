@@ -497,7 +497,7 @@ INIT_FIFO_SIZE_TILES = { value = 0x6b100000100, grade = "established", doc = "fo
 INIT_FIFO_HIGH_MARK = { value = 0x6b200007dc0, grade = "established", doc = "formerly INIT_DW_6B2. value 32192; role inferred as the high-water mark, 32,768 minus 576" }
 INIT_FIFO_LOW_MARK = { value = 0x6b300005e50, grade = "established", doc = "formerly INIT_DW_6B3. value 24144; role inferred as the low-water mark, three quarters of the high mark" }
 INIT_FIFO_BYPASS = { value = 0x7b500000001, grade = "established", doc = "formerly INIT_DW_7B5. value 1; role inferred as a bypass switch from the value alone, unknown whether it is" }
-INIT_SYNC_TIMEOUT = { value = 0x7f03b9aca00, grade = "established", doc = "formerly INIT_DW_7F0. value 10^9, in BUZZ clocks; role established as the hardware-sync timeout (the IRIX source names the command and gives 5 s at 200 MHz for this value); that expiry raises flag bit 1 is inferred from the flag name" }
+INIT_SYNC_TIMEOUT = { value = 0x7f03b9aca00, grade = "inferred", from = "shipped IRIX public source: the stand-alone driver names this command the sync timeout in a comment and gives 5 s at 200 MHz", doc = "formerly INIT_DW_7F0. The value 10^9 is stored by the shipped drivers; its role as the hardware-sync timeout, in BUZZ clocks, is a software expectation from a driver comment, and that expiry raises flag bit 1 is inferred from the flag name" }
 OP_COPY = { value = 0x2031, grade = "established" }
 OP_POSTFILTER = { value = 0x203b, grade = "established" }
 PF_ONE = { value = 0x1000, grade = "established" }

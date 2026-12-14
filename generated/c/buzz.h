@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 34dd38cb6860c2a0c34f2a32068062b3aefb5f2593206112aa4878e7c286089b */
+/* input sha256 6c8e504d521789deb58c80760d38dc70ec310a8567766d7730ef8e1cca850a3b */
 /* VPro (Odyssey) "Buzz" graphics ASIC: command and image */
 #ifndef BUZZ_GEN_H
 #define BUZZ_GEN_H
@@ -508,7 +508,7 @@
 #define BUZZ_INIT_FIFO_LOW_MARK                      0x6b300005e50ull
 /* established */
 #define BUZZ_INIT_FIFO_SIZE_TILES                    0x6b100000100ull
-/* established */
+/* inferred */
 #define BUZZ_INIT_SYNC_TIMEOUT                       0x7f03b9aca00ull
 #define BUZZ_OP_COPY                                 0x2031u /* established */
 #define BUZZ_OP_COPY_WORDS                           0x8u /* established */

@@ -1,7 +1,7 @@
 // @generated from devices/buzz/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 34dd38cb6860c2a0c34f2a32068062b3aefb5f2593206112aa4878e7c286089b
+// input sha256 6c8e504d521789deb58c80760d38dc70ec310a8567766d7730ef8e1cca850a3b
 // VPro (Odyssey) "Buzz" graphics ASIC: command and image
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -1234,7 +1234,7 @@ pub const INIT_FIFO_BYPASS: u64 = 0x7b500000001; // established
 pub const INIT_FIFO_HIGH_MARK: u64 = 0x6b200007dc0; // established
 pub const INIT_FIFO_LOW_MARK: u64 = 0x6b300005e50; // established
 pub const INIT_FIFO_SIZE_TILES: u64 = 0x6b100000100; // established
-pub const INIT_SYNC_TIMEOUT: u64 = 0x7f03b9aca00; // established
+pub const INIT_SYNC_TIMEOUT: u64 = 0x7f03b9aca00; // inferred
 pub const OP_COPY: u32 = 0x2031; // established
 pub const OP_COPY_WORDS: u32 = 0x8; // established
 pub const OP_POSTFILTER: u32 = 0x203b; // established
