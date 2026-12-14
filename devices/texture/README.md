@@ -19,7 +19,45 @@ Grades: **established** (code read), **inferred**, **unknown**. IRIX 6.5.30m N32
 - **Offset code 2 in level word 1 bits 28:26.** The library can store it: only the pixel-to-texture move writes a non-zero code, and it writes 2 for source pair (2,2) and 0 for the six other legal pairs. **established**. No traced caller supplies pair (2,2), so code 2 is **inferred** unreachable in shipped software. The board's reaction to codes 1 to 7 is **unknown**.
 - **Sampler word 6 bit 24 against word 4 bit 28.** They are complements wherever the texture code writes them (validation and the hardware downsample). **established**. They can disagree in the convolution steps of a pixel transfer, which set word 4 bit 28 whatever the bound texture's border is. **established** for two steps, **inferred** for the rest. The pixel-to-texture move writes neither. Board behaviour with both set or both clear: **unknown**.
 
+## Texture memory on each board kind, and paging
+
+Grades as above.
+
+- **One pool, no separate texture memory.** All four marketed boards (V6, V8, V10, V12) keep commands, frame buffers and textures in the one board SDRAM pool. **Inferred**: no capture or source shows a second memory, and the kernel's board-memory manager books textures against the board's memory budget ([texture-formats.md](texture-formats.md), "How large one texture can be").
+- **Size ceilings by board.** A newsgroup post gives up to 8 MB of textures on a V6 or V10 (32 MB boards) and up to 104 MB on a V8 or V12 (128 MB boards) (Usenet `<pcPWb.1824$hm4.901@newsread3.news.atl.earthlink.net>`; a user's report, not a manual). **Inferred** as a statement about the hardware. The library's own `GL_MAX_TEXTURE_SIZE` is 512 on a board under 128 MB and 2048 otherwise, **established** from the library's start-up code as read for the datasheet; an environment variable (`GL_ODY_*`) can override the fast-path defaults but this limit has no override read.
+- **Paging on a full small board.** When the pool fills, the kernel's memory manager copies objects to a backing store in host memory and back, through the DMA engine, as raw copies. Its header builder sets two words from the object's bytes a texel, **established** from the kernel's backing-store transfer routine (`odsy_pmm.o`):
+
+  | Bytes a texel | Header word 4 | Header word 7, in | Header word 7, out |
+  | --- | --- | --- | --- |
+  | 2 | `0x1001` | `0x32000000` | `0x33000000` |
+  | 4 | `0x13002` | `0x32010000` | `0x33010000` |
+  | 8 | `0x25004` | `0x32020000` | `0x33020000` |
+
+  A 16-byte object logs a severity-4 message and takes the 8-byte code; a 32-byte object, and any other size, take the code from a stack word nothing wrote, so no header is predictable for them. The library's texture allocator books at most 8 bytes a texel, so stock software never pages the other sizes (**established**). The transfer routine and its header are in [kernel driver functions](../../software/kernel/driver-functions.md) and [pixel paths](../buzz/pixel-paths.md).
+- **Texel layout in board memory: unknown.** No shipped code reads the bytes of a backing-store page, so software cannot see the layout as long as a page-out followed by a page-in returns every texel unchanged (**inferred**). A capture of a real V6's paged bytes for a known texture would settle the component order, bit widths and byte order.
+
 ## Used by
 
 - [Odyssey driver routines of `libGLcore.so`, read one by one](../../software/opengl/libglcore-odyssey-reads.md)
 - [OpenGL core and X module notes](../../software/opengl/opengl.md)
+
+## Behaviour checklist
+
+| Item | Answer |
+| --- | --- |
+| register map | [registers.md](registers.md) |
+| reset values | Unknown: the board's reset content of the level table, sampler words and colour table, which no shipped software reads (the library sends them before any textured draw); would be settled by a board capture that draws once after reset with nothing sent, a step that needs a proposal first |
+| bring-up sequence | [first switch-in after board start replays everything](../board/interrupts-fifo-reset.md#reset-values-of-drawing-state); the library fills the level table in [level table: which entries and which bits the library writes](texture-state.md#level-table-which-entries-and-which-bits-the-library-writes) |
+| interrupts | Not applicable: texture state words raise no interrupt of their own; draw completion and FIFO interrupts belong to the board |
+| DMA and descriptor formats | [what reaches the engine](../dma/README.md#what-reaches-the-engine) (texture levels and colour tables travel as memory-object transfers); paging headers in [texture memory on each board kind, and paging](#texture-memory-on-each-board-kind-and-paging) |
+| byte order | Unknown: the byte and component order of a texel stored in board memory (the command words follow the [byte lanes](../board/fifo-ports-and-credits.md#byte-lanes-what-a-little-endian-cpu-changes)); would be settled by a capture of a real V6's paged-out bytes for a known texture |
+| error behaviour | [wider limits the library applies](texture-state.md#wider-limits-the-library-applies) (library errors); board behaviour on an out-of-range level entry, mixed wrap or unusual offset code is unknown in the pages named in [texture-formats.md](texture-formats.md#the-offset-code-level-word-1-bits-2826-and-the-offset-flag-pair) |
+| timing and ordering | Unknown: when a changed sampler, level or colour-table word takes effect against drawing already queued; would be settled by a diagnostic frame that changes one word between two draws on a real board |
+| revision differences | [texture memory on each board kind, and paging](#texture-memory-on-each-board-kind-and-paging) |
+| software expectations | [texture state the library sends](texture-state.md#routines-read-for-this-chapter) and [the format table](texture-formats.md#who-writes-the-field) |
+| pixel formats and arithmetic | [the format table](texture-formats.md#the-table) |
+| algorithms | [mipmap level of detail: the diagonal rule](texture-state.md#mipmap-level-of-detail-the-diagonal-rule) |
+| errata and driver workarounds | Unknown: any board erratum or driver workaround for texturing; no shipped code or published note names one; would be settled by the board revision notes of the diagnostic reference 108-0314-003 or a later issue of it |
+| board wiring | Not applicable: texturing runs inside the BUZZ ASIC, with texture data held in the board SDRAM pool (see [board memory layout](../board/memory-layout.md)) |
+
+Checklist: complete
