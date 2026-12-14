@@ -2,6 +2,8 @@
 
 Companion to `PBJ.h`. Labels: **established** (read from a binary, with where), **inferred** (reasoned, with the reasoning), **unknown**. IRIX 6.5.30m, IP30 kernel objects unless IP35 is named; `usr/gfx/gfxinit` (N32, stripped, from the same install).
 
+Also searched as: PB&J, PBJ, pixel blaster and jammer, DBE, display back end, back-end chip, display FIFO, display control bus (DCB), display address, read window 0x220000, 0x2701 version register, I2C controller 0x2740 0x2780, PB&J version.
+
 ## How the chip was identified
 
 1. **established.** No kernel object, `odyssey.so`, `Xsgi` or libGLcore contains the string "PB&J" or "PBJ". The only binary in `root/` that does is `usr/gfx/gfxinit`, at file offset 0x228c8 (`"\tPB&J version %d\n"`), next to `"\tBUZZ version "`, the memory size and the SDRAM bank and CAS-latency lines.
@@ -41,6 +43,20 @@ Display addresses the IP30 and IP35 kernels write by constant, from the `.lit8` 
 | 0x2b00 | 1 | display control bus clock field |
 
 The colour map (addresses 0 up), the cursor image and colour blocks (0x2500, 0x2590, 0x25c0), the I2C register pairs (0x2740, 0x2741, 0x2780, 0x2781) and the 37-entry mode table at 0x2900 are written through headers built in registers, so they are not in the constant list. The ranges above add to 1188. A tally of 1184 distinct back-end addresses in a model run is not derivable from them: what a run touches depends on the mode and how many table entries it sends, and the tally depends on which of the optional rows (cursor, 0x2808) the counter included. Treat the ranges as the address set and any run count as a property of that run.
+
+## What the vendor documents say about PB&J
+
+**Established** from the documents, not from the driver. Revisions: the diagnostic reference 108-0314-003 is the latest and 108-0314-001 the earlier issue; the porting guide 007-4271-001 is the only issue held. Page numbers are printed ones. Sources are in [published sources](../../references/documents/published-sources.md).
+
+- **PB&J is the display back-end chip** (108-0314-003 p. 1 and its glossary; 007-4271-001 p. 5 names BUZZ as the transform and rasterizer chip and PB&J as the back-end video chip).
+- **It merges pixel streams in multi-raster systems.** 108-0314-001 p. 1 says PB&J is required in multi-raster systems to combine the pixel streams from the raster units and to output pixels to the DACs; it merges the BUZZ connected to it and any additional Odyssey boards, and has outputs for a DAC and for later boards or an option board. That a board carries one BUZZ, so the chain runs board to board, is **inferred**; the text gives no case of one PB&J serving several BUZZ chips on a board. The later 108-0314-003 drops the multi-raster sentence and the board chaining, so this rests on the earlier issue alone.
+- **A DAC can attach to BUZZ without PB&J.** 108-0314-001 p. 1 says BUZZ interfaces with either a DAC or PB&J over a dedicated bus; 108-0314-003 p. 1 names only PB&J, so the DAC-only form rests on the earlier issue.
+- **An 8-bit display control bus joins BUZZ and PB&J.** It is bidirectional (108-0314-003 p. 18 and its glossary); the diagnostic sends walking patterns across it by writing a PB&J register.
+- **PB&J's registers are reached through BUZZ.** The diagnostics' register read and write commands take back-end register addresses in BUZZ's register space: reads in `0x220000`-`0x23ffff`, where `0x222580` reads back-end register `0x2580`, and writes from `0x400000`, where `0x402580` writes it (108-0314-003 p. 22). The document gives the ranges and the bus path; it does not describe BUZZ forwarding as a mechanism. The ranges agree with the read window and write stream in [`PBJ.h`](PBJ.h) section 2.
+
+## Version register on real boards
+
+gfxinfo's "PB&J version" is bits 2:0 of the read-window word at +0x23380c (display address 0x2701); the kernel's board-information gather masks it with 7 (**established**, IP30 6.5.30 kernel). Every captured board reports 1: a V12 (`030-1611-001`, BUZZ B.1) in a Usenet gfxinfo listing, the first-party `odydiags -getinfo` example (128 MB, BUZZ revision 10), a V6 (`030-1403-003`) in the Octane capture and two Usenet V6 listings, and a Tezro V10 in the Tezro rack capture (**established** for those specimens). That a V8 reports 1 has no capture and is **inferred** from its generation. The display back-end initialisation also reads this word and skips only the option-card probe when bit 10 is set (**established** as driver behaviour); what bit 10 means beyond "no option card" is **unknown**, and a capture of the whole word on a real board would settle it. That the reported version changes no rendering path is **inferred** from a search of the library and kernel reads of that structure offset.
 
 ## Open questions
 
@@ -89,3 +105,24 @@ Release IRIX 6.5.30m, IP30 kernel objects. The offset starting each row is a dis
 
 - [Kernel driver notes](../../software/kernel/kernel.md)
 - [VPro tool functions, one entry each](../../software/userland/vpro-tool-functions.md)
+
+## Behaviour checklist
+
+| Item | Answer |
+| --- | --- |
+| register map | [display-address registers, one entry each](#display-address-registers-one-entry-each) and [registers.md](registers.md); address ranges in [the back-end address ranges](#the-back-end-address-ranges-as-index-ranges) |
+| reset values | Unknown: whether PB&J has a reset of its own and the power-on values of its registers (`odsyInitDBE` writes 0x2b00 five times and 0x2700 = 0x0006d3e0, but nothing reads them back); would be settled by reading display addresses 0x2b00 and 0x2700 through the read window straight after power-on and again after `odsyInitDBE` (read-only, needs the proposal step) |
+| bring-up sequence | [PBJ.h](PBJ.h) section 6, start-up and scanout set-up |
+| interrupts | [what the binaries cannot settle](#what-the-binaries-cannot-settle-pass-8) (what raises genlock, display overflow and retrace) and [genlock clock values](#genlock-clock-values); routing is on the board page [interrupts](../board/interrupts-fifo-reset.md#the-interrupt-header-fields-source-by-source) |
+| DMA and descriptor formats | Not applicable: PB&J has no host-visible DMA; its registers are written as 64-bit display-FIFO stores described in [PBJ.h](PBJ.h) section 2 (how it fetches pixels from BUZZ memory is [unknown](#what-the-binaries-cannot-settle-pass-8)) |
+| byte order | [PBJ.h](PBJ.h) section 2, address space, writes and read-back (a read is a 32-bit load at +4 of the 8-byte slot); the little-endian question is on [the board page](../board/fifo-ports-and-credits.md#byte-lanes-what-a-little-endian-cpu-changes) |
+| error behaviour | [what the binaries cannot settle](#what-the-binaries-cannot-settle-pass-8) (display FIFO word types other than 3 and 7, overflow) and [i2c-controller.md](i2c-controller.md#status-register-read) (bus status) |
+| timing and ordering | [PBJ.h](PBJ.h) section 2 (a read waits for queued writes; type 7 words apply at the next vertical blank, inferred) and [i2c-controller.md](i2c-controller.md#access) |
+| revision differences | [version register on real boards](#version-register-on-real-boards) |
+| software expectations | [PBJ.h](PBJ.h) section 3, the address map as the kernel uses it, and [the back-end address ranges](#the-back-end-address-ranges-as-index-ranges) |
+| pixel formats and arithmetic | Not applicable: PB&J carries display modes and colour maps, not a pixel format of its own; the mode words and colour chain are in [display](../display/README.md#colour-output-chain-and-the-default-gamma-pass-13) |
+| algorithms | [genlock clock values](#genlock-clock-values) and [i2c-controller.md](i2c-controller.md#clock-divider) |
+| errata and driver workarounds | Unknown: any chip erratum or driver workaround for PB&J; no shipped code or published note names one; would be settled by the board revision notes of the diagnostic reference 108-0314-003 or a later issue |
+| board wiring | [how the chip was identified](#how-the-chip-was-identified) and [what the vendor documents say about PB&J](#what-the-vendor-documents-say-about-pbj) (the 8-bit display control bus, DAC and option-board outputs); the I2C devices hung off it are in [i2c-controller.md](i2c-controller.md) |
+
+Checklist: complete
