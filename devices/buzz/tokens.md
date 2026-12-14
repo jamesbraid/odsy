@@ -360,9 +360,9 @@ A sequencer word is `(reg << 24) | 0x8000 | enc(value)` with `enc(v) = (v & 0x3f
 | `0x34008014` | 0x34, table index | 20 | `odsyRestoreXform` | the fifth block in the full replay |
 | `0x34008024` | 0x34, table index | 36 | `odsyRestoreXform` | the third block in the full replay |
 | `0x34008034` | 0x34, table index | 52 | `odsyRestoreXform` | the fourth block in the full replay |
-| `0x35008000` | 0x35 | 0 | `__glOdysseyValidateContext` | the context default ([`ucode/buzz_isa.md`](../../software/ucode/buzz_isa.md)); meaning **unknown** (test: find the microcode routine that reads register 0x35 and what it branches on) |
+| `0x35008000` | 0x35 | 0 | `__glOdysseyValidateContext` | the context default ([`ucode/buzz_isa.md`](../../software/ucode/buzz_isa.md)); the library sends the colour-material enable mask in this word ([software-expectations.md](software-expectations.md#colour-material-word-class-0x35)); the microcode routine that reads it: **unknown** (test: find the routine that reads register 0x35 and what it branches on) |
 
-- **unknown: no shipped software or published source depends on it.** What registers 0x28, 0x31, 0x34 and 0x35 select on the board. The host sets them and never reads them back.
+- **unknown: no shipped software or published source depends on it.** What registers 0x28, 0x31 and 0x34 select on the board. The host sets them and never reads them back.
 
 ## Words that are not board commands
 

@@ -1,6 +1,6 @@
 # BUZZ notes
 
-Also searched as: VPro, Odyssey, `odsy`, V6, V8, V10, V12 (the same graphics ASIC in the Octane2, Fuel, Tezro and Onyx 350), BUZZ A.1 and B.1 revisions, the command FIFO, context save and restore.
+Also searched as: VPro, Odyssey, `odsy`, V6, V8, V10, V12 (the same graphics ASIC in the Octane2, Fuel, Tezro and Onyx 350), BUZZ A.1 and B.1 revisions, the command FIFO, context save and restore, Buzz geometry and raster ASIC, transform and lighting microcode (`buzz_xform.bin`, `buzz_ucode`), `odyssey.a` and `odsy_*.o` kernel objects, `libGLcore` Odyssey driver, `odyssey.so` X module, Octane2 graphics, VPro command words, sequencer registers, host-write fence (`0x0a5a`), drawable-id test, V6/V8/V10/V12 differences.
 
 Companion to `BUZZ.h`. Facts are labelled **established** (read from a binary, with where), **inferred** (a reasoned reading) or **unknown**. Release is IRIX 6.5.30 unless said. "IP35" means the kernel objects under `usr/cpu/sysgen/IP35boot/` (`software/kernel/ip35/`), read from the 6.5.30 Installation Tools and Overlays disc; the IP30 objects are under `software/kernel/ip30/`. A fact about one host does not fill a gap in the other.
 
@@ -623,6 +623,90 @@ What the bits gate, from the library routines that test them (the listings are u
 **Register 0x7f0.** **Software expectation** (a comment in the IRIX 6.5.7 standalone driver): the command it stores is named the sync timeout and carries a count of BUZZ clocks; the driver's own figure for the value 10^9 is five seconds at 200 MHz (the clock rate is the driver's statement, **inferred** as a board fact). Expiry raises the sync-timeout flag, bit 1 of the flags register 0x1014 (**inferred** from the name and the position).
 
 **Unknown, and what would settle it.** (1) Whether the tag write waits for the raster to finish earlier work: a capture of one draw followed by a tag, timing the host write against the frame-buffer result. (2) Whether DMA data and the tag reach host memory in order: a capture of a read-back's host writes. Both are filed in `questions/README.md`.
+
+## Bring-up sequence
+
+The order software brings the board up, with the page that holds each step. **established** unless marked (IRIX 6.5.30m IP30 and IP35 kernel objects, the N32 `libGLcore.so`).
+
+1. **Before the kernel attaches (textport).** `odsy_earlyinit` finds the board and calls `odsyReset`, then registers the text console ([kernel notes](../../software/kernel/kernel.md#odsyreset-order-of-operations)). The PROM runs a copy of the same reset ([firmware images](../../software/firmware/firmware-images.md)).
+2. **Reset.** `odsyLowLevelReset` pulses board 0x100c (two forms by host chip), the widget control word +0x24 and the memory word 0x1004 are written, then the 0x1000 and 0x4000 register groups are zeroed in a fixed order ([the reset store sequence](#the-reset-store-sequence), [board reset](../board/interrupts-fifo-reset.md)).
+3. **Initialise.** `gf_OdsyInitialize` makes up to six attempts of: `odsyReset`, allocate the flow-control object, wait for the FIFO level word 0x106c bits 15:7 to read zero, pulse 0x1084 as 0, 1, 0, write the flow configuration word to 0x1074 and call `odsyInitCfifo` ([kernel notes](../../software/kernel/kernel.md#initialise-and-start-gf_odsyinitialize-gf_odsystart-odsyinitdma)).
+4. **Command FIFO set-up (`odsyInitCfifo`).** In order: block 0x054 with 0 and 0x0fffffff; the five water-mark stores (0x6b0, 0x6b1, 0x6b3, 0x6b2, 0x7b5); a 2000 microsecond delay; a read of board +0x201594 that must equal 0x003d0046 (otherwise flow control is dropped and the call fails); the microcode header words 0x2e008380, 0x2600807f, 0x27008000 and 12288 microcode words from the kernel's array; then 0x7f0 = 0x3b9aca00. Flow control is attached after it ([BUZZ.h](BUZZ.h), "Command FIFO initialisation"; [section 1](#1-ip35-against-ip30-command-fifo-set-up-water-marks-flow-control)).
+5. **Interrupts and DMA.** `odsyInitMM`, `odsyInitDMA`, `odsyInitRetrace` and `odsyInitInterrupts` run in `gf_OdsyInitialize`; interrupt routing is in [section 6](#6-interrupt-sources-routing-and-the-handlers-not-covered-earlier).
+6. **Start.** `gf_OdsyStart` stores 127 (no context) in the current-slot word, sets up the drawables, and writes the software-sync region address to 0x4034 and 0x403c.
+7. **Transform microcode.** `gfxinit` selects `/usr/gfx/ucode/ODSY/buzz_xform.bin` and uploads it through `odsyDownloadUcode` (class 0x27 write address, then six halfwords an instruction, last halfword first; a start at or past entry 2047 is rejected). The kernel's own copy loaded in step 4 is an older build of the same program ([buzz_ucode.md](../../software/ucode/buzz_ucode.md), [buzz_isa.md](../../software/ucode/buzz_isa.md)). The microcode is entered by writing a record number to a sequencer register ([the summary above](#where-to-find)).
+8. **First context.** The first switch-in finds the current-slot word at 127 and does a full replay of the context's saved state; the library sends the context default words ([fresh-context.md](fresh-context.md#the-kernels-decision-in-gf_odsypcxswap), [attribute word defaults](#attribute-word-defaults-odsyresethwshadow)). Display and back-end bring-up is [PB&J](../pbj/README.md) and the [board](../board/README.md).
+
+Order of the steps relative to each other inside `gf_OdsyInitialize` after step 4 is **established** by the routine's call order (kernel notes above); that every step is needed, or what the board does if one is skipped, is **unknown**: every driver does all of them. Would be settled by a bring-up with steps left out on a board, which no software evidence can replace.
+
+## Reset values of drawing state
+
+**unknown** for every drawing-state register: no shipped software depends on a reset value, because each path sends its state before drawing (**established** by reading the senders listed). A model may pick any value and should say it is a pick. What is established is who sends what first.
+
+- **Draw mask (block 0x024).** The kernel textport sends it before every primitive, the buffer-select push sends it on bind and swap, and the kernel's state replay includes it; the X server sends it before drawing, its first value untraced (**inferred**). A reset of 3 (both eyes of buffer 0) would match every stock path's first value.
+- **Colour mode.** The kernel textport sends the index form (`0x22008001`, `0x23008003`) before every fill; the OpenBSD console sends the RGB form (`0x22008000`, `0x23008002`) before its fill; the X server's fill routines send constants for both (**inferred**). Current colour index record: no shipped path draws in index mode without sending an index word.
+- **Transform, raster and geometry state** (lighting constants, depth function, write masks, clip rectangles): board start stores 127 ("no context") in the current-slot word; the context swap takes its full-replay path when that word is 127 or 0 or the incoming context's saved word is zero ([fresh-context.md](fresh-context.md)). The library's make-current and swap send the window origin, clip and id-compare blocks (0x0841, 0x204b, 0x0840: [software-expectations.md](software-expectations.md#drawable-id-test-block-0x040)).
+- **Geometry program memory.** Reset content unknown; the kernel loads 12,288 words in `odsyInitCfifo` before any context, and the microcode download loads again.
+- **Depth plane contents.** Unknown; the depth-clear word is unknown ([raster.md](raster.md#the-depth-clear)); nothing reads depth before a clear.
+- **Registers.** The reset stores and the register values the driver writes are in [the reset store sequence](#the-reset-store-sequence) and [the fields the binaries cannot settle](#reset-the-fields-the-binaries-cannot-settle); the 0x28 widget request timeout read as 0x000fffff in a PROM print is in [board registers](../board/board-registers.md).
+
+Would be settled by a read of the drawing-state registers after a reset and before any context is bound, which no software does.
+
+## Error behaviour
+
+What the board reports and what software does about it. All **established** as code in the kernel objects unless marked.
+
+- **Flags register 0x1014.** Each error source has a flag bit (command push error 28, command FIFO overflow 27, display back-end overflow 24, transform data, instruction, microcode and parameter-table overflow 23 to 20, privilege violation 13, DMA command overflow 10, illegal output format 8, multiple-get 7, ECC 4 to 2, sync timeout 1, heuristic overflow 0). Names and the handler's per-bit action are in [BUZZ.h](BUZZ.h), "Flags interrupt handler". The handler logs the bit, and if the raw flags intersect 0x39f02587 it calls `odsy_teardown` and shuts the board down (bits 29, 28, 27, 24 to 20, 13, 10, 8, 7, 2, 1, 0; not the ECC-correctable bits, the stalled clock, the cross-talk stall, host flag, DMA done or high water). The test uses the raw flags, so a disabled flag still tears the board down when any other interrupt arrives. The start-up enable mask is 0x79e4259e if the shadow starts at zero (**inferred**).
+- **Crossbar error interrupt.** `odsyXtErrorInterrupt` tests bit 8 (response timeout), bit 7 (address error, the only case that tears the board down) and bit 6 (packet format error) of the widget error word, prints the header, and clears it ([BUZZ.h](BUZZ.h)).
+- **Command FIFO full.** Software avoids it with credits and descheduling; a board-side overflow is a flagged fatal error (flag 27, **inferred** from the name and the teardown mask). What the host chip does to a CPU store at zero credits, and whether the board refuses or overwrites excess data: **unknown**. Raising flag 27 on overflow is implied by the binaries; whether data is discarded or overwritten is not. Would be settled by posting stores with the consumer stopped, which needs a board ([credits and FIFO depth](../board/interrupts-fifo-reset.md#command-fifo-and-credits)).
+- **A command the board does not decode.** Unknown ids: the shipped words with bit 23 clear take no operands and with bit 23 set COUNT operands (**inferred**); what the board does with an unknown id is **unknown** ([where to find](#where-to-find), [questions](../../questions/README.md)). The microcode loader rejects a start address at or above 2047 or a range past 2048 (host side, `odsyDownloadUcode`). The library's `glBegin` raises `GL_INVALID_ENUM` for a primitive type of 10 or more; the board's behaviour above 10 is unknown ([software-expectations.md](software-expectations.md#primitive-types-and-pixel-chunks-the-x-server-sends)).
+- **Vertices outside the range.** With the library's preclip guard off, which is the default, w of zero or below and far out-of-window vertices reach the board unguarded; the board's behaviour is **unknown** ([numeric-formats.md](numeric-formats.md#2-transform-clip-and-perspective-divide), [software-expectations.md](software-expectations.md#depth-divide-by-block-16-raster-position-depth-and-clip-planes)).
+- **Context save timeout.** The kernel zeroes the completion word, requests a save and polls the word for 1500 ticks; on timeout it logs at severity 1 and either tears the board down or re-arms the timer, depending on a small-data word the read did not resolve. What the board saves for each primitive type is unknown (the kernel has restore walkers for types 0 to 10: **inferred** that the board saves them all). A switch inside a primitive the board cannot save must still complete ([section 4](#4-context-save-and-restore-kernel-odsy_ctxswo)).
+- **Replay rejection.** The kernel's attribute replay rejects a selected word whose operand count is zero unless it is one of the two edge-flag words `0x3000c02e` or `0x2f00c02e`, and prints `odsy: illegal attr restore cmd: NAME = 0xWORD` ([section 4](#4-context-save-and-restore-kernel-odsy_ctxswo)).
+- **Register 0x7f0, the sync timeout.** Expiry raises flag bit 1 (**inferred**, [section 14](#14-the-raster-runs-behind-the-cpu-the-queue-and-the-host-write-fence)).
+
+## Timing and ordering
+
+- **Posted writes and fences.** The kernel textport issues a MIPS `sync` after every FIFO store in its state set-up routine and brackets its other primitives with write-buffer flushes; `libGLcore` issues no barrier between user FIFO stores. The board accepts words in store order and needs no per-word fence (**inferred**) ([BUZZ.h](BUZZ.h), "Ordering of posted writes").
+- **Settle and flush words.** `0x00010443` with a count (a drain wait), `0x00010046` (a filler) and `0x00010019` (a pipeline flush), in the sequences the drivers send after every textport primitive and in `glFlush` and `glFinish` ([BUZZ.h](BUZZ.h), "The settle sequence"; roles **inferred**).
+- **The raster runs behind the CPU; the host-write fence.** [Section 14](#14-the-raster-runs-behind-the-cpu-the-queue-and-the-host-write-fence).
+- **Credit return and the flow-control timers.** One credit is 8 bytes; the host waits ten 1 microsecond polls for credits to return before parking the writer, then a 1500-tick timeout ends in `odsyFifoTimeout` ([section 1](#flow-control), [credits and FIFO depth](../board/interrupts-fifo-reset.md#command-fifo-and-credits)). The credit-return latency and drain rate: **unknown** ([board](../board/interrupts-fifo-reset.md)).
+- **Swap against queued drawing.** The buffer flip is direct 32-bit stores to 0x10bc, 0x10c4, 0x10cc and 0x10b4, each followed by `sync`; no command word names a swap. Ordering behind drawing is made in software: the tag write-back `0x0a5a` after the frame, the kernel's equality test, then the software-sync handler's 16-bit greater-or-equal compare. That the swap-register store is not ordered behind queued FIFO work is **inferred** (the tag mechanism would be unnecessary otherwise). The latch within a retrace and the timing of the 0x10d4 read-back against a draw: **unknown**. A swap pending for 300 or more retraces is forced by the retrace handler (**established**) ([pixel-paths.md](pixel-paths.md#pixel-buffer-swap-state-depth-and-stencil-by-burst-and-the-zoom-rectangle), [display](../display/README.md)).
+- **Reset waits.** 0x100c pulse: 200 ms (the 0x16d form) or 1 s (the 0x200 form); widget control word then 100 ms; the microcode load follows a 2000 microsecond delay ([the reset store sequence](#the-reset-store-sequence), [kernel notes](../../software/kernel/kernel.md#odsyreset-order-of-operations)).
+
+## Errata and driver workarounds
+
+No silicon errata for BUZZ are published in the documents this repository holds ([published sources](../../references/documents/published-sources.md) names no errata list, and none of the held manuals, patents or release text lists one). The Library search service was unavailable when this page was last checked, so no search of it was made: a release-note or patch-text search for VPro would settle whether an errata list exists. What the software does to work around chip behaviour:
+
+- **Near-plane and small-w guard.** The library ends the board's primitive when w changes sign or becomes small and finishes the primitive on the host with its own clipper; strip parity and ring slots are read back from the saved pipe state ([software-expectations.md](software-expectations.md#strip-parity-in-the-saved-pipe-state), [raster.md](raster.md#vertex-pre-clip-in-the-library)).
+- **Type A stencil mask.** On a BUZZ type A board of revision 1 the library keeps a full stencil write mask whatever the application asked, because capability bit 0 is clear ([section 13](#13-v6-and-v8-against-v10-and-v12)).
+- **Front and back together.** The library writes only front-left for `GL_FRONT_AND_BACK` in the 8,8,8,8 format unless the revision index is 2 or more or `GL_ODY_FRONTBACK_OCTBYTES` forces it ([software-expectations.md](software-expectations.md#front-and-back-buffers-together-on-a-type-b-board)).
+- **Pixel transfers cut by type.** A transfer with flag bit 3 is cut into chunks ending on a multiple of 64 rows on type A and 128 rows on type B (kernel, [section 13](#13-v6-and-v8-against-v10-and-v12)).
+- **Settle words.** The textport and library send the drain-wait and flush sequences after every primitive and before state changes that must not overtake one ([BUZZ.h](BUZZ.h)).
+- **Reset forms.** The two 0x100c forms are chosen by a host chip identity field ([the reset store sequence](#the-reset-store-sequence)); the IRIX 6.5.7 standalone driver leaves the one-shot board-reset flag commented out because its source says it froze the system, and notes that the standalone build panics without its hardware sync ([section 10](#board-reset-control-0x100c-and-the-abort-register), [section 14](#14-the-raster-runs-behind-the-cpu-the-queue-and-the-host-write-fence)).
+- **Stuck pipe.** The high-water handler's failure path turns credit flow off, and the 1500-tick FIFO timer ends in `odsyFifoTimeout` ("CFIFO timeout") ([section 1](#flow-control)).
+- **Environment overrides the library reads.** `GL_ODY_FAST_CLEAR`, `GL_ODY_COPY_PIXELS`, `GL_ODY_REVB_SMALL_TILES_COPYPIXEL`, `GL_ODY_FRONTBACK_OCTBYTES`, `GL_VERTEX_PRECLIP` and its limits `GL_ODY_VERTEX_PRECLIP_W_LIMIT` and `GL_ODY_VERTEX_PRECLIP_MAG_LIMIT` ([section 13](#13-v6-and-v8-against-v10-and-v12), [raster.md](raster.md#vertex-pre-clip-in-the-library)). Why each exists is **unknown**: nothing shipped says.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Register map](#8-register-map-pass-7); the word fields are in [registers.md](registers.md) and the constants in [BUZZ.h](BUZZ.h) |
+| reset values | [Reset values of drawing state](#reset-values-of-drawing-state) and [the reset store sequence](#the-reset-store-sequence) |
+| bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
+| interrupts | [Interrupt sources, routing and the handlers](#6-interrupt-sources-routing-and-the-handlers-not-covered-earlier) |
+| DMA and descriptor formats | [Pixel transfer headers](pixel-paths.md#the-header) and [the rectangle write by DMA](rectangle-write.md#by-dma); the engine and its completion tag are in [../dma/README.md](../dma/README.md) |
+| byte order | [Byte order of 64-bit stores to the FIFO ports](#12-byte-order-of-64-bit-stores-to-the-fifo-ports) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [V6 and V8 against V10 and V12](#13-v6-and-v8-against-v10-and-v12) |
+| software expectations | [software-expectations.md](software-expectations.md), [words.md](words.md) and [tokens.md](tokens.md) |
+| pixel formats and arithmetic | [numeric-formats.md](numeric-formats.md), [raster-reference.md](raster-reference.md) and [pixel-paths.md](pixel-paths.md) |
+| algorithms | [Transform microcode](../../software/ucode/buzz_isa.md#summary), [raster rules](raster.md#rules) and [rectangle fills](rectangle-write.md) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | Not applicable: BUZZ is one ASIC on the VPro board and has no GPIO or interrupt pin of its own; its interrupts leave through the crossbar widget (section 6) and the board's wiring is on the board pages |
+
+Checklist: complete
 
 ## Used by
 
