@@ -31,6 +31,12 @@ So the numbers the emulator models (widget 13 for the Fuel, 12 for the Tezro and
 
 The IP35 PROM prints "Odyssey board #0 found on nasid N" for the board ([prom-board-handoff.md](../../software/firmware/prom-board-handoff.md)); the transcripts read give nasid 0 and 3 and no widget number. The IP30 PROM prints its widget list as "xtalk 0x<n>" followed by `ODSY: ` ([firmware-images.md](../../software/firmware/firmware-images.md)); no published IP30 PROM transcript with that line was found.
 
+## Processor address windows on the Octane (IP30)
+
+- **software expectation** (OpenBSD `sys/arch/sgi/sgi/ip30_machdep.c` at `2df91d80c104636deeef8124252ddd5951b55fbf`): each crossbar widget has a 16 MiB short window at `0x10000000 | (widget << 24)` and a 64 GiB long window at `widget << 36`. A board at widget 11 therefore has the processor bases `0x1b000000` (short) and `0xb000000000` (long); both views deliver the same device-relative offset, original access width and big-endian value. The IP30 PROM's graphics probe uses base `0x1b000000` for link 11 (PROM instruction sequence read at physical `0x1fc3b858`, software expectation). Host-chip register semantics are in the chips repository, not here.
+- **inferred** (arithmetic): widget 11 adds bit 11 (`0x800`) to the host chip's widget-presence word, so a presence value of `0x8100` with no graphics board becomes `0x8900` with one. Widgets 8 (HEART) and 15 (base I/O bridge) are the other occupied ports in that word.
+- **software expectation:** the public console driver maps `0x410000` bytes of the board's widget space. That extent does not establish full address decode or a frame buffer, so holes and the end of the mapping must not be treated as registers or wrap into the register space; the register offsets the driver uses (status reads at `+0x1064` and `+0x106c`, command writes at `+0x110000`, 64-bit data writes at `+0x400000`) are in [board-registers.md](board-registers.md).
+
 ## Interrupt routing
 
 - **unknown from captures.** No `hinv`, `gfxinfo` or PROM transcript read gives a vector, an interrupt level or a target for the board; `hinv` does not print them.
