@@ -1425,9 +1425,9 @@ binds = [
 
 [[claims]]
 group = "board"
-label = "strap board revision"
+label = "strap board type nibble"
 doc = "devices/board/README.md"
-regex = '\| (\d+):(\d+) \| board revision'
+regex = '\| (\d+):(\d+) \| board type nibble'
 binds = [
   ["F", "STRAP.board_rev", 1, 2],
 ]
