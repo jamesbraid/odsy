@@ -298,6 +298,19 @@ word and a colour word with the same class and code come from different parts of
     `0x042` is also written by `RenderFunc_Lut` (0xd991404) and `RenderFunc_ColorMatrix` (0xd99bb68); the
     scale-and-bias-shaped chain op `ImageChainAddOpAcceptSignedDataFromHost` (0xd99a950, render routine 0xd99aaa0)
     has no static caller found by page-relative or table search.
+  - **established** (library): a texture load takes the same image chain as `glDrawPixels`: `glTexImage2D` reaches the host
+    texture loader (0xd9d08a0), which describes the host source and the texture level as a board object and calls the transfer
+    driver (0xd9892d0) once per load or per slice. The signed scale-and-bias step is added for a host colour source when the
+    transfer is direct, the record's signed byte is 1 and capability bit 7 is set (0xd990274 to 0xd9909b0), with no test of the
+    destination kind, so a signed texture load runs the same `2x + 1/4096` pass with the texture as destination (**inferred**
+    from the loader's descriptions). Every exit of the step (0xd998010) writes scale 2.0 and bias 1/4096 and then copies; the
+    alpha bias overwrite to `0x1000` is the `ori` at 0xd998b1c, guarded by byte +60 of a record the routine holds (what sets
+    that byte was not traced). When the library converts signed data on the host instead, its span unpackers use GL's
+    `(2c + 1) / (2^n - 1)` for bytes (0xda14830), shorts (0xda14a30) and ints (0xda14c50, converted to single precision
+    first). A signed `ABGR_EXT`/`BYTE` draw keeps alpha through the pass; that it downloads to a 12-bit scratch object and sends
+    pair `0x16c` is **inferred** (scratch class 12 set at 0xd98f8b0), and a FIFO trace of it and of the `ABGR_EXT`/`INT` draw
+    would settle it. A test should cover a texture-object destination, an `ALPHA` or `LUMINANCE_ALPHA` source (alpha goes
+    through the pass) and a `LUMINANCE` source with positive L (the spread).
   - So the word 7 low bytes seen in traces decode as format
     plus type: 0x41 index bytes, 0x42 luminance bytes, 0x48 luminance-alpha bytes, 0x49 RGB
     bytes, 0x4b RGBA bytes, 0x4c ABGR bytes, 0x61 16-bit index, 0x6b RGBA shorts, 0x6c ABGR
@@ -568,11 +581,13 @@ address, not the listing's label. No vendor source was read for these three item
   In block terms ([`tokens.md`](tokens.md)):
   - Depth (stores at 0xd9a19a8 to 0xd9a19dc, the unzoomed branch at 0xd9a1b24 to 0xd9a1b58; dirty bits 0x84): block 0x052's
     stencil write mask, bits 19:12, is cleared; block 0x005 bits 11:10 are cleared. Colour, index and depth
-    write enables (0x052 bits 11:0, 23:20, 24) are left as the application set them.
+    write enables (0x052 bits 11:0, 23:20, 24) are left as the application set them, so from the default's all-ones the word
+    is `0x01f00fff`.
   - Stencil (stores at 0xd9a20bc to 0xd9a212c; dirty bits 0x86): block 0x052 bits 11:0 (index mask), 20 to 23 (colour
     enables) and 24 (depth write) are cleared and the stencil write mask 19:12 is left as the application set it;
     block 0x005 bits 11:10 are cleared; block 0x004 bit 15 (stencil test) is set when the visual has stencil planes (byte
-    +0xc9a) and cleared otherwise. Stencil function and operation blocks are not touched.
+    +0xc9a) and cleared otherwise. Stencil function and operation blocks are not touched. From the default's all-ones the
+    0x052 word is `0x000ff000`.
   - The depth and stencil copy steps (0x0d9a2b40 and 0x0d9a3400) change the same words the same way around their write-back call.
 - **inferred.** A format-0 write targets the combined depth and stencil word, and the 0x052 enables decide which part
   lands: a depth download zeroes the stencil mask so only depth bits change; a stencil download switches off colour, index and depth
@@ -817,6 +832,14 @@ evidence only: it fixes the words the library sends and the bytes it expects, no
 - **inferred**: bits 18:17 name the pad that the board must discard. Nothing in the library reads them back.
 - The bytes in the pad are whatever follows the row in host memory (the next row, or a gap), or the aligned buffer's
   contents, so the board cannot treat them as pixels.
+- **established** (as what the library sends): when a pixel completes a row, the rest of the burst word is padding and is
+  dropped whatever the header's count says. This covers the 12-bit component stream (`0x69`, RGB shorts at 6 bytes a pixel,
+  whose last word of a 13-pixel row holds one pad half; `0x6b` and `0x6c` are 8 bytes a pixel and leave no pad at that
+  width), the write-table shorts and the two- and three-byte formats other than 16-bit index. **unknown** from software: that
+  the board drops the pad by itself rather than by the count; the count reading is **inferred**. A model replay of a traced
+  13-pixel RGB short draw, whose second row began with the pad half `0x5a5a` under a count that did not stop it, is model
+  evidence only. One-byte pixels and 16-bit indices are padded the same way, but their header count is in pixels and bounds
+  the row, so the count alone ends it (**inferred**).
 
 ### Copying a window into a scratch object
 
@@ -861,6 +884,14 @@ evidence only: it fixes the words the library sends and the bytes it expects, no
 - **inferred** (`__glOdysseyImageCalcXferReadParams` run on an RGBA8 window, class 10): `RGB`, `RED` and `GREEN` with `UNSIGNED_SHORT`, `SHORT` or
   `FLOAT`, and `RGBA` with `UNSIGNED_SHORT`, are not exact; the pair the library requests is `RGBA`/`UNSIGNED_BYTE` (class 2, code 8), four
   bytes a pixel, and it converts on the host. On an RGBA12 window (class 12) `RGB`/`UNSIGNED_SHORT` is exact (class 3, code 8).
+- **established** (read-parameter routine 0xd9bf200 run on an RGBA 8/8/8/8 window): the converted-read request is word 4
+  `0x12633042` (class 2, code 8, size field 1) with row bytes `4 * width` and skip 0, so a board answering it with 52-byte
+  rows for 13 pixels is correct. The 78-against-80-byte mismatch below needs an odd width at pack alignment 4: a 12-pixel row
+  is 72 bytes under both rules, alignments 1, 2 and 8 agree, and the failure is the library's own rule given correct board
+  data. A traced read of `0x8989` at (0, 1) matches row 1 starting 2 bytes early. Test: a 13 by 5 read answered with that
+  header, 52-byte rows and skip 0, checking the payload byte for byte; control `RGBA`/`UNSIGNED_SHORT` (104-byte rows under
+  both rules).
+
 - **established** (`__glOdysseyRenderFunc_ReadbackColor`): the scratch host image for that read has alignment 1 and image byte 0
   set, so `DMAtoHost` takes its row stride as the pixel row (`4 * width`) with no round-up and sends skip 0.
 - **established** (`__glOdyim_ReadPixels`, 0x0d989ea0, source lines 247 to 250): the destination image's alignment field
