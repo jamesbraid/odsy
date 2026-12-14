@@ -40,7 +40,7 @@ The record is 16 KB, kernel-allocated and zeroed when the node is created (`odsy
 
 | Offset | Content as the kernel reads it | Reader |
 |---|---|---|
-| 128 | saved primitive word: type in bits 3:0 (0 to 10; 11 or more means none), counts in bits 5:4 and 7:6, further fields 23:11 | `gf_OdsyPcxSwap`, `odsyRestartContext` |
+| 128 | saved primitive word: type in bits 3:0 (0 to 10; 11 or more means none: the kernel's restart treats any type above 10 as 15, the type its own select words send, at `odsy_ctxsw.o` offset 0x4c98 of the 6.5.30m object), counts in bits 5:4 and 7:6, further fields 23:11 | `gf_OdsyPcxSwap`, `odsyRestartContext` |
 | 132 | vertex descriptor word 0 for `odsyRestoreVB`; selectors for the attribute slots | `odsyRestartContext` |
 | 140 + 8v | vertex descriptor for vertex v = 0 to 3 | `odsyRestoreVertex` |
 | 172 | pixel count of an interrupted programmed-I/O transfer | `odsyRestoreGfe`, `odsyRestartContext` |
