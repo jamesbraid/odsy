@@ -487,14 +487,14 @@ value above 0xff and a non-index source into an index window and reading both ba
 - **Fills and clears are drawn as primitives.** The kernel text port's filled box sends a begin word, four 2D vertices
   and an end word (`odsy_sboxfi`, 6.5.30m `odsy_tport.o`, **established**, `software/kernel/driver-functions.md`), so a
   full-screen text-port clear goes through the general raster path as one quad. The 6.5.7 standalone text port does the
-  same with the rectangle primitive (its filled-box routine, source file `odsy_tport.c`, **established**). The
+  same with the rectangle primitive (its filled-box routine, **established**). The
   kernel fill ioctl behind `glClear` (`gfP_OdsyClearBuffer`) sends a rectangle primitive (begin operand 10, state word
   `0x8f80a92f`) and the library's fallback sends quads ([measured.md](measured.md) clear section, **established**);
   whether the board fills a rectangle faster than a quad is **unknown**.
 - **Text-port scroll repaints.** The text port's table of operations has a block-move slot, and the Odyssey table leaves
-  it empty (6.5.7 `odsy_tport.c` dispatch table, **established**; the 6.5.30m `odsy_tport.o` has no block-move routine among
-  its 11, **established**). The standalone text-port code then marks every row dirty and redraws it (`htport.c` forward
-  scroll, **established**); the kernel's table in `odsy_tport.c` has no block-move entry either, so a kernel console scroll is
+  it empty (6.5.7 source, the Odyssey text-port dispatch table, **established**; the 6.5.30m `odsy_tport.o` has no block-move routine among
+  its 11, **established**). The standalone text-port code then marks every row dirty and redraws it (the standalone text-port forward
+  scroll, **established**); the kernel's table has no block-move entry either, so a kernel console scroll is
   **inferred** to repaint the same way. Either way it is box fills plus glyph draws, not a readback and write of the frame.
 - **X scroll and window moves use the board's own copy.** `odsyCopyWindow` reaches `odsyCopyRectBody`, which sends the
   short block `0x2031` with no primitive unless word 7 bit 27 is set (`software/xsgi/odyssey-so-reads.md`,
