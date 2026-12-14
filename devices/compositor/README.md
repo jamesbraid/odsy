@@ -31,18 +31,18 @@ Also searched as: compositor, CCX, CTX, CHIC, Stingray, STINGRAY, USB compositor
 | Item | Answer |
 | --- | --- |
 | register map | [CCX, CTX and CHIC register tables](compositor-registers.md#ccx-register-table-chip-address-bytes-0xaa--0xab) |
-| reset values | Unknown: the chips' reset values (the table defaults are what the diagnostic expects, see [what stays unknown](compositor-behaviour.md#what-stays-unknown)); would be settled by a read of the register set on a fitted board straight after power-on |
+| reset values | [compositor-registers.md](compositor-registers.md) (each register's default as the compositor test program expects it, a software expectation; write-only master and CCX reset registers `CHIC_MASTER_RESET` and `CHIC_CCX_RESET`); the chips' own reset values are unknown, and a read of the register set on a fitted board straight after power-on would settle them |
 | bring-up sequence | [probe and bring-up](compositor-behaviour.md#probe-and-bring-up) and [how the X module drives it](compositor-behaviour.md#how-the-x-module-drives-it) |
-| interrupts | Not applicable: every transfer polls the I2C port status and no shipped code handles an interrupt from the compositor (inferred, [what stays unknown](compositor-behaviour.md#what-stays-unknown)) |
+| interrupts | Not applicable: the user's guides name no interrupt and the driver reads none; every transfer polls the I2C port status ([what stays unknown](compositor-behaviour.md#what-stays-unknown)) |
 | DMA and descriptor formats | Not applicable: the compositor is reached by I2C register reads and writes, including the flash updater, which moves one word at a time through the CHIC registers |
-| byte order | Unknown: the byte order of the four register bytes the probe reads; would be settled by a bus trace of a fitted board returning a register of known value |
+| byte order | Unknown: the byte order of the four register bytes on the wire (the driver stores the first byte received as the least significant, [what stays unknown](compositor-behaviour.md#what-stays-unknown)); would be settled by a bus trace of a fitted board returning a register of known value |
 | error behaviour | [probe and bring-up](compositor-behaviour.md#probe-and-bring-up) (refused address byte, failed identification read) and [what real boards report](compositor-behaviour.md#what-real-boards-report) |
-| timing and ordering | [probe and bring-up](compositor-behaviour.md#probe-and-bring-up) (400 polls 100 microseconds apart) and the tile-window register order in [how the X module drives it](compositor-behaviour.md#how-the-x-module-drives-it) |
+| timing and ordering | [probe and bring-up](compositor-behaviour.md#probe-and-bring-up) (400 polls 100 microseconds apart), the tile-window register order in [how the X module drives it](compositor-behaviour.md#how-the-x-module-drives-it) and the swap-ready and genlock lines in [what the published user's guides say](compositor-behaviour.md#what-the-published-users-guides-say) |
 | revision differences | [revisions](compositor-behaviour.md#revisions) and the image versions in [compositor install files](../../software/firmware/compositor-files.md) |
 | software expectations | [how the X module drives it](compositor-behaviour.md#how-the-x-module-drives-it) and [what gfxinfo prints](compositor-behaviour.md#what-gfxinfo-prints) |
-| pixel formats and arithmetic | Unknown: how the compositor combines the pixel streams and what pixel formats it carries; would be settled by documentation of the CCX and CTX logic or a trace of a fitted board |
+| pixel formats and arithmetic | [what the published user's guides say](compositor-behaviour.md#what-the-published-users-guides-say) (DVI inputs, averaging, tiling, stereo, analog output); the bit-level arithmetic is unknown and a trace of a fitted board would settle it |
 | algorithms | [how the X module drives it](compositor-behaviour.md#how-the-x-module-drives-it) (the pixel-clock divider search) |
 | errata and driver workarounds | [probe and bring-up](compositor-behaviour.md#probe-and-bring-up) (the unreported failed data phase of the final four-byte read); no board erratum is known |
-| board wiring | [where it sits and how it is reached](compositor-behaviour.md#where-it-sits-and-how-it-is-reached) |
+| board wiring | [where it sits and how it is reached](compositor-behaviour.md#where-it-sits-and-how-it-is-reached) and [what the published user's guides say](compositor-behaviour.md#what-the-published-users-guides-say) (DVI, USB, swap-ready and genlock connectors) |
 
 Checklist: complete
