@@ -88,7 +88,13 @@
  * Reads are made only after odsy_poll_dfifo_level has seen the display
  * FIFO drain (level 0, 10, 14 or 15 depending on the caller); inferred
  * that a read does not wait for earlier FIFO writes on its own.
- */
+ * The published diagnostic reference (108-0314-003 p. 22) gives the read
+ * range 0x220000-0x23ffff and the write range from 0x400000 and shows
+ * 0x222580 reading and 0x402580 writing back-end register 0x2580, which
+ * counts one byte an address; the driver code above uses 8-byte slots
+ * (0x2580 reads at 0x232c00). unknown which unit the document's example
+ * means (a notation shortcut is likely); would be settled by a diagnostic
+ * transcript that shows a register read at its raw offset. */
 #define PBJ_READ_BASE              0x220000u /* established */
 #define PBJ_READ_ADDR(a)           (PBJ_READ_BASE + 8u * (a) + 4u)
 #define PBJ_ADDR_BITS              14

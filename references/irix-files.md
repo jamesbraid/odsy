@@ -209,3 +209,22 @@ Checked and left out. Reason in each case: the file has no VPro code.
 - Manual pages, release notes and Insight books that mention VPro: prose, not binaries; not read.
 
 Copy a file from a disc with `instigator extract --unpack --path <install path> <iso> <outdir>`; for several builds of one path, extract each disc to its own directory (the patch disc replaces files the base disc has).
+
+## Build identities that readings cite
+
+SHA-256 values of the IRIX 6.5.30 files that readings of the guest install name, so a reader can tell whether a copy is the same build. The first two rows were compared with a local 6.5.30 extraction (checked 2026-12-13); the other rows are values reported for an installed guest, and where the local extraction hashes differently the files may be a different patch level of the same release, so an address cited from one may not hold in the other. Which copy each reading in this repository used is not recorded in every case.
+
+| File | Size | SHA-256 | Same in the local extraction |
+|---|---|---|---|
+| `usr/cpu/firmware/IP30prom.bin` | 879,312 bytes | `ee4722ca6f9b821ffadf156346c4d69bf5be71fc4b911cee75e36a1f51a49972` | yes; embedded banners are SGI 6.5 Rev 4.9 and Rev 4.17, dated 20 January 2004 |
+| `usr/gfx/ucode/ODSY/buzz_xform.bin` | 33,528 bytes | `a0201d88cf23752cd35ac60c25f2c1b05cfab3253e5991db09006bd1b85b0375` | yes |
+| `/unix` (IP30 kernel) | 10,716,216 bytes | `3ac07f94bd514476851f2e0ca4f08ec5c862a3cb5302e7b7cc9fdd1133ec3507` | no; the local copy is the same length with a different hash |
+| `usr/gfx/arch/IP30ODSY32/libGLcore.so` (the N32 library named in the OpenGL readings) | not recorded | `f9b0e7a4f31cbea52a221b49094ba0db02c11d1a527a29f5a8edf8144470b41c` | no |
+| `usr/gfx/arch/IP30ODSY64/libGLcore.so` | not recorded | `30dc6c8e51d7b67b36dcfa5e6447ae3abe6e3ebe06082f15ddec763b1c387526` | no |
+| X server module `odyssey.so` used for the cursor and clip readings | not recorded | `9dd961a78aaa91cc3e2f28eaf55cc5d7464e01e6a02bc702aeb6555db94c529d` | no; `usr/lib/X11/dyDDX/odyssey.so` hashed `f49996d4ba3ee203eb752eb374d86605311ef943ae126fb770748b7828a743f0` in the same report |
+| `usr/gfx/arch/GENERIC/Xsgi` | not recorded | `68792b0377bde4be868d03618c34b0dbaa7696cb8b1b5fd9cf40bb09ebbc7166` | no |
+| `usr/lib/X11/dyDDX/glx.so` | not recorded | `ba330e08d1e52cb2d55fe3bdb2c4d23ae42b1e8295ea28341bdbcf504c1c7f2b` | no |
+| `usr/gfx/gfxinit` | not recorded | `add7430a5ae4cc7f5eda546d9288e9505a32a8cabdafa37dec7e85d903a9c4a` | no |
+| IP35 64-bit OpenGL example (`IP35ODSY64`) | same length as the IP30 one | `4e78f11a45b361840c3ee762c4746a7b3f39050c732fb649a7941b2723d70b2b` | not compared |
+
+The field diagnostics package that carries the ide-style board tests is IST 2.7 `field_diags_odyssey` (media part number 812-0640-011); two 211-file variants of it were hashed by the reporter and which variant matches a given kernel is **unknown**.

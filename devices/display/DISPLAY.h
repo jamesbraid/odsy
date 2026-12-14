@@ -36,6 +36,11 @@
 #define DFIFO_TYPE_CMAP            3   /* established as used */
 #define DFIFO_TYPE_DISPLAY         7   /* established as used */
 
+/* The general header form is (type << 28) | (address << 14) | 1 with the
+ * data in the low word. Constant colours are 12 bits a channel: the
+ * kernel widens an 8-bit value by repeating its top nibble,
+ * c12 = c8 << 4 | c8 >> 4 (software expectation, kernel code). The waits
+ * poll +0x106c bits 6:0 every 5 microseconds for at most 50 ms. */
 /* Colour map entry (type 3, ADDRESS = entry index): three 10-bit
  * channels, R in 29:20, G in 19:10, B in 9:0. The kernel widens 8-bit
  * input by repeating the top two bits: c10 = c8 << 2 | c8 >> 6.

@@ -58,7 +58,7 @@
 {"doc":"devices/pbj/README.md#display-address-registers-one-entry-each","grade":"understood","row":57,"section":"Display-address registers, one entry each","state":"Done"}
 {"doc":"devices/pbj/README.md#display-address-registers-one-entry-each","grade":"understood","row":58,"section":"Display-address registers, one entry each","state":"Done"}
 {"doc":"devices/pbj/README.md#display-address-registers-one-entry-each","grade":"located","row":59,"section":"Display-address registers, one entry each","state":"Partial"}
-{"doc":"devices/pbj/README.md#display-address-registers-one-entry-each","grade":"understood","row":60,"section":"Display-address registers, one entry each","state":"Done"}
+{"doc":"devices/display/DISPLAY.h:286","grade":"understood","row":60,"section":"4. Video timing generator addresses (display FIFO type 3)","state":"Done"}
 {"doc":"devices/pbj/README.md#display-address-registers-one-entry-each","grade":"understood","row":61,"section":"Display-address registers, one entry each","state":"Done"}
 {"doc":"devices/pbj/README.md#display-address-registers-one-entry-each","grade":"understood","row":62,"section":"Display-address registers, one entry each","state":"Done"}
 {"doc":"devices/pbj/README.md#display-address-registers-one-entry-each","grade":"understood","row":63,"section":"Display-address registers, one entry each","state":"Done"}
