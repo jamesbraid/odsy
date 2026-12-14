@@ -53045,7 +53045,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odysseyip30n32_m4o-ip30-n32-objects","grade":"named-only","row":53044,"section":"`ODYSSEY.IP30.N32_M4.O` (IP30 N32 objects)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odysseyip30n32_m4o-ip30-n32-objects","grade":"named-only","row":53045,"section":"`ODYSSEY.IP30.N32_M4.O` (IP30 N32 objects)","state":"To do"}
 {"doc":"devices/board/README.md#board-memory-and-board-configuration","grade":"named-only","row":53046,"section":"Board memory and board configuration","state":"To do"}
-{"doc":"devices/board/README.md#the-board-revision-word-at-board-0x04","grade":"named-only","row":53047,"section":"The board revision word at board +0x04","state":"To do"}
+{"doc":"devices/pbj/README.md#behaviour-checklist","grade":"located","row":53047,"section":"Behaviour checklist","state":"Partial"}
 {"doc":"devices/board/README.md#the-board-revision-word-at-board-0x04","grade":"named-only","row":53048,"section":"The board revision word at board +0x04","state":"To do"}
 {"doc":"devices/board/interrupts-fifo-reset.md#taking-the-board-back-after-a-crash-or-a-lost-manager","grade":"located","row":53049,"section":"Taking the board back after a crash or a lost manager","state":"Partial"}
 {"doc":"software/kernel/diag-messages.md#hardware-facing-messages","grade":"named-only","row":53050,"section":"Hardware-facing messages","state":"To do"}
@@ -53557,7 +53557,7 @@
 {"doc":"software/userland/readings/usr-bin-X11-xsetmon.md#readings-usrbinx11xsetmon","grade":"located","row":53556,"section":"Readings: `usr/bin/X11/xsetmon`","state":"Partial"}
 {"doc":"software/userland/vpro-tool-functions.md#dual-channel-confidence-test-usrsbinconfidencedualchannel","grade":"understood","row":53557,"section":"Dual-channel confidence test, `usr/sbin/Confidence/dualchannel`","state":"Done"}
 {"doc":"devices/board/README.md#board-memory-and-board-configuration","grade":"named-only","row":53558,"section":"Board memory and board configuration","state":"To do"}
-{"doc":"devices/board/README.md#the-board-revision-word-at-board-0x04","grade":"named-only","row":53559,"section":"The board revision word at board +0x04","state":"To do"}
+{"doc":"devices/pbj/README.md#behaviour-checklist","grade":"located","row":53559,"section":"Behaviour checklist","state":"Partial"}
 {"doc":"devices/board/README.md#the-board-revision-word-at-board-0x04","grade":"named-only","row":53560,"section":"The board revision word at board +0x04","state":"To do"}
 {"doc":"devices/board/interrupts-fifo-reset.md#taking-the-board-back-after-a-crash-or-a-lost-manager","grade":"located","row":53561,"section":"Taking the board back after a crash or a lost manager","state":"Partial"}
 {"doc":"software/kernel/diag-messages.md#hardware-facing-messages","grade":"named-only","row":53562,"section":"Hardware-facing messages","state":"To do"}

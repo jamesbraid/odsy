@@ -154,6 +154,28 @@ Full note, with grades and open questions: `questions/v12-nic.md` in https://git
 - **How the record becomes the label text.** The record is an IPMI-style board area (the OpenBSD `l1.c` decoder describes the layout). Its fields in order are manufacturer, product name, serial, part, one skipped byte, the first SGI field, two raw bytes and the third SGI field; the label is `Part:<part>;Name:<product name>;Serial:<serial>;Revision:<first SGI field>;Group:ff;...` with `:` and `;` in values replaced by `?` and `_` by `-` (not in Name). The area's bytes must sum to zero, and an area of version below 2 must end in 0xC1. A non-zero L1 status makes the routine free its buffer and add no label, so the later "NULL nic_info" alert is the unlabelled board, not a failure text. **established** (kudzu note on the IP35 graphics label; **inferred** that a real board puts its revision in the first SGI field).
 - **What a real V12 returns: unknown.** No byte of a V12's NIC ROM or L1 board record has been published. What is known: the board's name and part from `hinv -m`, for example `ODY128VERSIONB`, part 030-1611-001, revision C (the Name field is 14 characters); the one-wire family code 0x0B (IP35 also tries 0x09); the page layout above. A model needs a CRC-valid record built from those, and that is a model choice, not hardware evidence. Routes tried: the IRIX 6.5.7 standalone library and its diagnostic widget probe (no Odyssey NIC read), the IP30 PROM, both 6.5.30 kernels, the L1 firmware, the OpenBSD L1 code, every published `hinv -m` dump. **Would settle it:** a dump of the board's one-wire ROM and pages, or a published `serial all -v` style listing or L1 0x0006 reply for component 2 area 2 from a Tezro or Onyx 350.
 
+## What guest software does differently by board generation
+
+Disassembly of the IRIX 6.5.30 IP30 kernel, `gfxinit`/`gfxinfo`, `hinv` and the N32 `libGLcore`: **established** as software behaviour; the effect on a real board is **inferred**. Board kinds and their `gfxinfo` lines are in [board kinds seen by software](#board-kinds-seen-by-software-checked-against-the-recollection-leads).
+
+- **Memory is one pool.** All four boards keep commands, frame buffers and textures in one board SDRAM pool; none has separate texture memory. The V6 and V10 (32 MB) and V8 and V12 (128 MB) texture ceilings and the paging that follows a full small board are in [texture memory on each board kind](../texture/README.md#texture-memory-on-each-board-kind-and-paging). The 32 MB boards' two banks are **inferred**: `gfxinfo` prints the fixed line `Banks: 2, CAS latency: 3` and never reads the bank field, while the kernel's memory reset programs the controller from it either way.
+- **`gfxinit` loads one microcode image.** It loads the same `buzz_xform.bin` for BUZZ A and B.
+- **X server defaults.** The X server refuses `1280x1024_60*` formats at 16-byte frame-buffer depth on a BUZZ A.1 board and any configuration whose frame buffers exceed board memory ([formats the X module refuses](../display/README.md#formats-the-x-module-refuses-on-a-buzz-a1-board)). With no explicit format the V6 and V8 X servers start in `1280x720_72` and the V10 and V12 in `1280x1024_60`; that is **observed** only under an emulator model, where the A.1 refusal rather than memory decides it. A newsgroup post says most V6 systems shipped set up at 1280x720, and an owner's V6 ran `1280x1024_59`, which the refusal does not cover.
+- **Console timing.** The kernel's console default timing honours a 72 Hz request only on a BUZZ B board.
+- **GL fast paths by generation.** libGLcore chooses its defaults by generation: on BUZZ A the pixel-copy and related bits are off unless the minor number is at least 2 (A.1), the direct-DMA draw-pixels threshold is 10,000 bytes rather than 160,000, and further B-only bits stay off. Each has a `GL_ODY_*` environment override. `GL_MAX_TEXTURE_SIZE` is 512 on a board under 128 MB and 2048 otherwise. The renderer string is `VPRO/<letter>/<MB>`, for example `VPRO/A/32`.
+- **Upgrade requirements, published.** The VPro upgrade kit guide (007-4210-003, preface) requires Crossbow 1.4 for the V10 and V12, the `060-0035-00x` supply for every VPro board, IRIX 6.5.10, and PROM 4.0 (V6, V8) or 4.5 (V10, V12).
+- **Unverified rows.** No V8 `gfxinfo` is in the Library, so a V8's A.1 line, four banks and PB&J version 1 are **inferred** from its generation and size; a gfxinfo listing of a real V8 would settle them.
+
+## Workarounds the shipped software carries
+
+No published erratum list for the board has been found (**unknown**; a later issue of the diagnostic reference 108-0314-003 or a service bulletin would settle it). What the shipped software does around hardware limits, each documented where it is read:
+
+- **Pixel-clock refusal on a first-generation board.** The X module refuses pixel clocks from 109.0 to 194.0 MHz on a BUZZ A.1 board; the cause is not stated anywhere (**inferred** a hardware limit), see [board kinds seen by software](#board-kinds-seen-by-software-checked-against-the-recollection-leads).
+- **Credit shortfall.** The driver polls the credit count ten times, parks the writer behind a low-water interrupt and a 1500-tick timer if that fails, and tears the board down at the timer: [credit flow during the initialise ioctl](fifo-ports-and-credits.md#credit-flow-during-the-initialise-ioctl).
+- **Lost sync interrupt.** The DMA tag check also runs from every retrace interrupt, and assumes one more operation finished when the tag page was never written: [entry building, completion and failure](../dma/README.md#entry-building-completion-and-failure).
+- **Window outside credit accounting.** The VPro patch 4103 and 4104 libraries store through the `+0x120000` window, which the host's credit accounting does not cover: [which window each sender writes](fifo-ports-and-credits.md#which-window-each-sender-writes-what-differs-between-0x100000-and-0x110000).
+- **Unreported compositor read failure.** A failed data phase of the compositor probe's final read is not reported: [compositor behaviour](../compositor/compositor-behaviour.md#probe-and-bring-up).
+
 ## Used by
 
 - [The compositor probe and the gfxinfo compositor lines](../../software/kernel/compositor-probe.md)
@@ -173,3 +195,24 @@ Full note, with grades and open questions: `questions/v12-nic.md` in https://git
 - [buzz_ucode: the microcode array in the kernel driver](../../software/ucode/buzz_ucode.md)
 - [VPro tool functions, one entry each](../../software/userland/vpro-tool-functions.md)
 - [X module (`odyssey.so`) functions read in full, one entry each](../../software/xsgi/odyssey-so-reads.md)
+
+## Behaviour checklist
+
+| Item | Answer |
+| --- | --- |
+| register map | [system block 0x1000 to 0x10d4](board-registers.md#system-block-0x1000-to-0x10d4) and [crossbar widget header](board-registers.md#crossbar-widget-header-0x00-to-0x5c) |
+| reset values | [reset values of drawing state](interrupts-fifo-reset.md#reset-values-of-drawing-state) and [reset and initialisation](interrupts-fifo-reset.md#reset-and-initialisation) |
+| bring-up sequence | [the kernel's and the PROM's reset sequences](interrupts-fifo-reset.md#the-kernels-and-the-proms-reset-sequences) |
+| interrupts | [interrupts](interrupts-fifo-reset.md#interrupts) and [interrupt routing](widget-placement.md#interrupt-routing) |
+| DMA and descriptor formats | [kick, tag and address form](../dma/README.md#kick-tag-and-address-form) |
+| byte order | [byte lanes: what a little-endian CPU changes](fifo-ports-and-credits.md#byte-lanes-what-a-little-endian-cpu-changes) |
+| error behaviour | [full FIFO](interrupts-fifo-reset.md#full-fifo) and [a command cut short](interrupts-fifo-reset.md#a-command-cut-short) |
+| timing and ordering | [which completions the stock driver needs to arrive later than the write](interrupts-fifo-reset.md#which-completions-the-stock-driver-needs-to-arrive-later-than-the-write) and [credit flow during the initialise ioctl](fifo-ports-and-credits.md#credit-flow-during-the-initialise-ioctl) |
+| revision differences | [board kinds seen by software](#board-kinds-seen-by-software-checked-against-the-recollection-leads) and [what guest software does differently by board generation](#what-guest-software-does-differently-by-board-generation) |
+| software expectations | [what guest software does differently by board generation](#what-guest-software-does-differently-by-board-generation) and [published board facts](#published-board-facts-guides-datasheets-and-the-revision-003-diagnostic-reference) |
+| pixel formats and arithmetic | [what the memory is, what reaches it and how a pixel is stored](memory-layout.md#what-the-memory-is-what-reaches-it-and-how-a-pixel-is-stored) |
+| algorithms | [board NIC and the manufacturing name](#board-nic-and-the-manufacturing-name-v6-to-v12) (the NIC read and its checksum) and [the layout the configuration makes](memory-layout.md#the-layout-odsyconfigfb-makes-and-what-is-reserved) |
+| errata and driver workarounds | [workarounds the shipped software carries](#workarounds-the-shipped-software-carries) |
+| board wiring | [widget numbers in published captures](widget-placement.md#widget-numbers-in-published-captures) and [what else sits on the crossbar](widget-placement.md#what-else-sits-on-the-crossbar-in-the-same-captures) |
+
+Checklist: complete
