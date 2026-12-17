@@ -177,9 +177,13 @@ the read builder's call to the field-offset routine:
   with fields (3,2), unless the mode record's word at +84 equals 1: then it gives storage 0 layout 1,
   code 0, fields (0,0). A stencil read on a storage-0 description is refused (the stencil branch
   accepts storage 2 and 3 only). So a stencil read and a colour index read never carry the same header
-  on one window. What the word at +84 of the mode record is: **unknown** (the description routine
-  compares it with 1; the context-bind routine tests it for greater than 0 and then stores a 2
-  in the bind request).
+  on one window. What the word at +84 of the mode record is: **unknown**. What is **established**
+  (library `__glOdysseyDriverMakeCurrent` at 0x0d9d9d68 and the kernel's bind routine): the context holds two
+  copies of the 160-byte record, and the bind request carries a flag word of 2 per copy when that copy's +84
+  word is positive; the kernel stores that flag in the binding record, and with it set the record keeps only
+  the first buffer location and clears the others. So the word reads as a buffer-count or level field
+  (**inferred**), and a value of 1 plausibly marks a one-buffer index visual; the layout of the record
+  would settle it, and the X server's visual-creation routine that fills it was not read.
 - **No other word differs.** Word 0 (the sentinel), word 1 (box corner), word 2 (the window word the
   kernel returned at bind), word 3, the class field in bits 15:13 (1 for class 2, 0 for class 0),
   bit 12, bits 19:16, bit 28, bit 31, words 5 and 6 and word 7 come from the window, the box and the
@@ -252,7 +256,7 @@ word and a colour word with the same class and code come from different parts of
     +0x7b70 is set; otherwise the chain converts them on the host
     (`__glOdysseyImageChainAddOpAcceptSignedDataFromHost`).
     **Short answer.** The library reads no board register for this. Bit 7 comes from the kernel's board-variant word
-    (reply byte 80 of ioctl 0x66), so a V10 or V12 (variant B, hinv type B, printed B.0, B.1 or B.2) sets it and a V6 or V8
+    (reply byte 80 of ioctl 0x66), so a V10 or V12 (variant B, hinv type B, printed B.1 or B.2) sets it and a V6 or V8
     (variant A, A.1) leaves it clear. **established** for the decode and for the hinv names by variant (software), and
     corroborated by every published V10 and V12 `gfxinfo` print showing B (published-sources.md, section on hinv and gfxinfo
     captures). The rule the library relies on is GL's signed-to-normalised map, sent as scale 2 and bias 1/4096 in the
@@ -710,7 +714,7 @@ addresses. No vendor source was read for any item here.
   bit 17 (blend: cleared in one variant of the colour download step, which also sets TEXMODE4 bits 18 and 14) and, in the stencil steps, bit 15. The remaining
   stores restore saved copies. Bit 16 (depth test) and block 0x052 bit 24 (depth write) are left as the application set them.
 - **established.** The transfer branch tests block 0x004 against the mask `0x0013c010` (bits 20, 17, 16, 15, 14, 4: logic op, blend, depth test, stencil test, alpha test, polygon stipple) at 0xd9ba934 to 0xd9ba944 and takes a
-  0xd9bb598 when none is set, which tests the block 0x052 colour enables (bits 23:20) and rejoins at 0xd9ba94c (clears a local flag) or 0xd9ba954; what that flag selects was not traced. The colour burst is drawn as a primitive (`0x14400` operand 0xa and a ten-operand `0xcf80a92f` block).
+  0xd9bb598 when none is set, which tests the block 0x052 colour enables (bits 23:20) and rejoins at 0xd9ba94c (clears a local flag) or 0xd9ba954; what that flag selects is **inferred**, not traced to the end: it is a stack doubleword of the move routine, set once at entry from the two float words at context +744 and +748 compared with -1.0 (0xd9bb53c to 0xd9bb5a0), read again at 0xd9ba278 and 0xd9ba92c, so it most likely records a non-unit pixel zoom; reading the code after 0xd9ba954 and the zoom word writes would settle it. The colour burst is drawn as a primitive (`0x14400` operand 0xa and a ten-operand `0xcf80a92f` block).
 - **inferred.** A colour `glDrawPixels` through the transfer branch is therefore subject to the depth test the application enabled (bit 16), with the raster position's depth, and to the depth write enable. 
 - **established** that `RenderFunc_CopyColor` (0x0d990dd0) calls the copy routine with the transfer flag 0, so `glCopyPixels` of colour is the board's own block 0x031 copy and not a primitive. Whether that copy engine applies the depth test: **unknown**; the library sets no bit for it.
 
@@ -776,7 +780,7 @@ Release 6.5.30m, N32 `libGLcore.so` (`builds/6.5.30-media/usr/gfx/arch/IP30ODSY3
 - In feedback and select mode (the other branch of the 0x1c00 test) the library copies its own current colour (context +192, or +448 in colour-index mode) to the raster colour (+384) and the current texture coordinate (+224) to +288 at glRasterPos time (the raster-position module, the code after the zero blocks). The host path latches at glRasterPos time.
 - **established.** The raster position, its valid flag and the distance never come from the board (see `__glOdysseyDoGet` above), so this stream does not hand the board a transformed position. How the board forms a raster colour at all, in particular the lit colour with lighting on, is **unknown**.
 - The reply layout differs by kind. Kind 0 fills the shadow table's slots for index, colour, normal, texture coordinate and edge flag (offsets +0x900, +0x914, +0x928, +0x950, +0x978); kind 3 fills what the library reads at +0x928 (index), +0x93c (colour) and +0x950 (texture coordinate) (the state-query module 2520 to 2593: selector 3, record +40 or +60, then +80). That the +0x93c record is a stored value apart from the current-colour record at +0x914 is by inference from the two kinds using different slots.
-- **unknown.** Which microcode routine or hardware path answers the class-0 words `0x4c0 + n`. The id (0xc0 + n) is below 0x100, so by the dispatch rule in [`ucode/buzz_routines.md`](../../software/ucode/buzz_routines.md) ("How a command word reaches a routine") it names no routine entry. No routine in `buzz_xform.bin` or the kernel copy was found that writes to host memory, and [`ucode/buzz_isa.md`](../../software/ucode/buzz_isa.md) ("Why no operation can be named from the host side") had already recorded that the answering routine was not identified. The reply reaches the host through the write-back area at register 0x4014 and block 0x5a's tag word (`buzz/README.md` section 4). Whether the board copies a raster-colour slot written at glRasterPos time or the current colour when it processes the query is not visible in any host code. Routes tried: libGLcore sender and reader paths above, the routine map and listing, the kernel save and replay routines.
+- **unknown.** Which microcode routine or hardware path answers the class-0 words `0x4c0 + n`. The id (0xc0 + n) is below 0x100, so by the dispatch rule in [`ucode/buzz_routines.md`](../../software/ucode/buzz_routines.md) ("How a command word reaches a routine") it names no routine entry. No routine in `buzz_xform.bin` or the kernel copy was found that writes to host memory, and [`ucode/buzz_isa.md`](../../software/ucode/buzz_isa.md) ("Why no operation can be named from the host side") had already recorded that the answering routine was not identified. The reply reaches the host through the write-back area at register 0x4014 and block 0x25a's tag word (`buzz/README.md` section 4). Whether the board copies a raster-colour slot written at glRasterPos time or the current colour when it processes the query is not visible in any host code. Routes tried: libGLcore sender and reader paths above, the routine map and listing, the kernel save and replay routines.
 - **Result.** The board latches the colour at glRasterPos time: **inferred**, not established. For: the library never re-sends colour before the block and never forces the deferred query before a colour change, and its own feedback path latches at glRasterPos time. Against: nothing found. Which word in the block is the trigger (the `0x3cf8` to `0x3cfb` tail, which libGLcore sends only from this routine, is the one candidate) and the mechanism: **unknown**. Discriminating test: colour A, glRasterPos on the identity fast path, colour B, deferred query; the reply carries A. With a non-identity texture matrix the query follows the block at once and A and B readings agree.
 
 ## Related kernel and X module facts used above
@@ -1097,8 +1101,8 @@ Release IRIX 6.5.30m, IP30, N32 `libGLcore.so` (`root/builds/6.5.30-media/usr/gf
   12-bit far value in bits 11:0, first the x range and then the y range. For any other destination the decompilation shows the routine
   storing the destination box into the same two words, near and far in that layout, and passing the four 12-bit values to ioctl 0x6f64000d
   (**inferred**: the decompiler folds those branches). The far values are the last pixel, since the kernel's clip push adds one to a far
-  value (`kernel/driver-functions.md`, `odsyClipPush`). Which rectangle the scissor words hold when the scissor test is off was not read:
-  **unknown** (`ApplyScissor` takes a rectangle from the context at +0x743c, and where that rectangle starts out was not traced).
+  value (`kernel/driver-functions.md`, `odsyClipPush`). When the scissor test is off the scissor words hold the whole drawable:
+  **established** (`ApplyScissor` takes its rectangle from the context at +0x743c, and the library's clip-box routine, `__glComputeClipBox` at 0x0da9e770, is the only code that stores it: with the scissor enable (bit 14 of the enables word at +1792) clear it stores the window origin at +3660 and +3664 and the window size at +3700 and +3704; with it set, the scissor box at +2524 to +2536 clipped to the window, all zeros when the intersection is empty; byte +4848 selects whether the y range is counted from the top).
 - **`SetupDMAParams`** (`odsy_pmm.o`, 0x3934, 540 bytes), the paging header's size ladder, **established** (whole routine read). The memory object's
   bytes-a-texel byte at +17 is compared with 16, 8, 4 and 2 in that order. 2 gives pixel-size code 0, 4 gives 1 and 8 gives 2
   (branch targets 0x3b0c, 0x3b20 and 0x3b18); 16 logs the severity-4 message and also uses 2 (0x3b28). Any other value, 32 included, falls to the join at 0x3a34 with
@@ -1249,9 +1253,9 @@ to re-read them.
 
 ## Corrections (2026-11-10)
 
-An independent re-check of the copy-block and buffer-select text against the shipped libGLcore and kernel found three errors, all confirmed:
+An independent re-check of the copy-block and buffer-select text against the shipped libGLcore and kernel found three errors, all confirmed, and weakened one reading:
 
 - The copy block's front bit (operand 2 bit 31) was said to track the displayed buffer across a swap and to be recomputed from swap state. It is set only from the GL draw-buffer selection when the copy is built; the swap routine sends no copy words. The swap tracking evidence belongs to bit 31 of registers 0x608 and 0x609. Behaviour change: the copy's front bit does not follow swaps.
 - Copy operand 7 bits 23:19 were described as the nibble above the pixel-size code. Bits 23:20 are the destination's first field code and bits 19:16 one 4-bit size field. No buffer select there still holds. The 3-bit pixel-size pin for ordinary write headers (18:16) is unchanged; the copy sender writes a 4-bit field.
-- The destination base unit was graded established under a heading that covers the sender's fields; the 16-byte unit is inferred, and the memory manager's shift-left-by-5 word suggests 32 bytes. Left unreconciled.
+- The destination base unit was graded established under a heading that covers the sender's fields. It is **established** as 16 bytes by the memory manager, not by the sender: `odsy_mm_commit` shifts a 512-byte extent number left 5, which is the same quantity in 16-byte units (512 / 16 = 32), so the shift does not suggest 32 bytes ([measured.md section 4](measured.md#4-the-frame-buffer-the-driver-configures-traced-driver-in-iris), [board memory layout](../board/memory-layout.md)).
 - Weakened: the select-between-bases reading of the front bit, because the pixel-buffer attach path zeroes the second base when its flag bit 1 is set.

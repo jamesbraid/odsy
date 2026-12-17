@@ -1,7 +1,7 @@
 // @generated from devices/buzz/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 6c8e504d521789deb58c80760d38dc70ec310a8567766d7730ef8e1cca850a3b
+// input sha256 8b57a6bcb5e461b989405ef31e001ae37cbf3fb7bb607037822c358001297b31
 // VPro (Odyssey) "Buzz" graphics ASIC: command and image
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -987,7 +987,7 @@ pub mod texture_level_descriptor_0 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod addr { // bits 28:0, established
+    pub mod addr { // bits 28:0, inferred
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0x1fffffff;
         pub const fn get(v: u32) -> u32 {
@@ -1031,7 +1031,7 @@ pub mod texture_level_descriptor_1 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod pitch { // bits 11:0, established
+    pub mod pitch { // bits 11:0, inferred
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0xfff;
         pub const fn get(v: u32) -> u32 {
@@ -1220,6 +1220,7 @@ pub const CMD_STENCIL_CONTROL: u32 = 0x1041f; // established
 pub const CMD_STIPPLE_MODE: u32 = 0x1043f; // established
 pub const CMD_STIPPLE_ROWS_HI: u32 = 0x13c4e; // established
 pub const CMD_STIPPLE_ROWS_LO: u32 = 0x13c4f; // established
+pub const CMD_TAG_WRITEBACK: u32 = 0x10a5a; // established
 pub const CMD_WAIT: u32 = 0x10443; // established
 pub const CMD_WINDOW_DESC: u32 = 0x11017; // established
 pub const CMD_WINDOW_HEIGHT_STATE: u32 = 0x10456; // established

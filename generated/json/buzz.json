@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "6c8e504d521789deb58c80760d38dc70ec310a8567766d7730ef8e1cca850a3b",
+ "input_sha256": "8b57a6bcb5e461b989405ef31e001ae37cbf3fb7bb607037822c358001297b31",
  "schema": "defs-flat/1",
  "source": "devices/buzz/registers.toml",
  "profile": "public",
@@ -933,7 +933,7 @@
    "name": "TEXTURE_LEVEL_DESCRIPTOR_0.addr",
    "hi": 28,
    "lo": 0,
-   "grade": "established",
+   "grade": "inferred",
    "from": "odsy binary analysis of the shipped GL library and kernel command senders"
   },
   {
@@ -977,7 +977,7 @@
    "name": "TEXTURE_LEVEL_DESCRIPTOR_1.pitch",
    "hi": 11,
    "lo": 0,
-   "grade": "established",
+   "grade": "inferred",
    "from": "odsy binary analysis of the shipped GL library and kernel command senders"
   },
   {
@@ -1914,6 +1914,15 @@
    "kind": "constant",
    "name": "CMD_STIPPLE_ROWS_LO",
    "value": 80975,
+   "count": 1,
+   "grade": "established",
+   "from": "odsy binary analysis of the shipped GL library and kernel command senders"
+  },
+  {
+   "unit": "buzz",
+   "kind": "constant",
+   "name": "CMD_TAG_WRITEBACK",
+   "value": 68186,
    "count": 1,
    "grade": "established",
    "from": "odsy binary analysis of the shipped GL library and kernel command senders"

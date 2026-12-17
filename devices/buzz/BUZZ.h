@@ -62,7 +62,8 @@
 /*
  * Words with another top byte (0x22008001, 0x23008003, 0x8080c800,
  * 0xc580c406, 0xce80cc08, 0x90008116) are a second family seen in the
- * same streams. established as values: odsy_color and odsy_sboxfi
+ * same streams (the bit 23 rule below is for these words only; class-0
+ * and class-1 words always take COUNT operands). established as values: odsy_color and odsy_sboxfi
  * (odsy_tport.o), __glOdysseyValidateHardware. Their bits 13:10 match
  * the number of operands that follow whenever bit 23 is set
  * (0xce80cc08 + 3, 0xc580c406 + 1, 0x8080c800 + 2); words with bit 23
@@ -563,8 +564,9 @@
  * here with 32-bit stores, and in odsyInitCfifo also with 64-bit stores
  * (four doublewords after 0x00010854). established: odsy_tport.o (every
  * routine adds 0x110000 to the base), odsyInitCfifo (odsy_init.o).
- * How a 64-bit store splits into two words: inferred high word first,
- * from big-endian order; unknown on the board. */
+ * How a 64-bit store splits into two words: shipped software always puts
+ * the earlier stream word in the upper half (established, buzz/README.md
+ * section 12); that the board takes the upper half first is inferred. */
 #define ODSY_CFIFO_PORT            0x110000
 /* User mappings. gf_OdsyMapGfx (odsy_map.o) maps board windows into a
  * client in 16 KB pages, offsets relative to the client's mapping base:
@@ -592,7 +594,8 @@
  * operands. established: odsy_drawbitmap sends 0x00013c4e and
  * 0x00013c4f each followed by 16 words (offsets 0..60 and 64..124 of
  * its bitmap buffer). COUNT 1..7 are followed by exactly COUNT words
- * (section 1). Whether COUNT 8..14 also mean themselves: unknown. */
+ * (section 1). COUNT 8 means eight operands (established, README "COUNT 8
+ * to 14"); COUNT 9..14 appear only on block-form words and pixel bursts. */
 
 /* --- Ordering of posted writes ---------------------------------------
  * The kernel textport (ODSY_SET_GC) issues a MIPS sync after every FIFO
@@ -612,9 +615,9 @@
  *      stores of the routine. What block 0x054 does is unknown from the
  *      binaries read here; the operands look like the bounds of a range
  *      (inferred from the values alone, 0 to the top of a 256 MB space).
- *      A read of the microcode routine that block 0x054 reaches
- *      (software/ucode/buzz_routines.md) would settle it.
- *   2. five doubleword stores (high word first is inferred, big-endian):
+ *      No microcode routine reads it (buzz/README.md, "Reset: the fields
+ *      the binaries cannot settle"); a board capture would settle it.
+ *   2. five doubleword stores (upper half first, established, README section 12):
  *        0x000006b0_00000000  0x000006b1_00000100  0x000006b3_00005e50
  *        0x000006b2_00007dc0  0x000007b5_00000001
  *      (.lit8 offsets 0x30-0x48 of odsy_init.o, and 107 << 36 for the
@@ -650,18 +653,18 @@
  *      format and meaning in ucode/buzz_isa.md.
  *   6. 0x000007f0_3b9aca00         one more doubleword (value 10^9), the
  *                                  last FIFO store of the routine.
- *      established as a value and position. What register 0x7f0 does is
- *      unknown from the binaries read here (a hardware-sync timeout is
- *      one reading of 10^9; the name of flags bit 1 in the 6.5.30 print
- *      table and the board-side consumer would settle it).
+ *      established as a value and position. Software expectation (6.5.7
+ *      standalone driver): a hardware-sync timeout of 10^9 BUZZ clocks;
+ *      the board's clock rate and consumer are unknown (README section 14).
  * After that flow control is attached (HEART credit tnum written into
  * the flow configuration register, flow-off register written 0).
  *
- * Water marks: unknown. Which of 0x6b2 and 0x6b3 is the high mark and
- * which the low mark, and their units, are not shown by the binaries
- * read here. The CFIFO_HW and CFIFO_LW status bits (0x1064) and flags
- * (0x1014 bits 25 and 9) are named in this header; that they
- * compare against these registers is inferred from their names only.
+ * Water marks: software expectation for the roles (6.5.7 library names
+ * 0x6b2 the high mark, 0x6b3 the low mark); the 6.5.30 kernel tests only
+ * the low side (status bit 17, flag 9), so 0x6b2 rests on the name. Units
+ * are unknown (buzz/README.md, "Reset: the fields the binaries cannot
+ * settle"). The CFIFO_HW and CFIFO_LW status bits (0x1064) and flags
+ * (0x1014 bits 25 and 9) pair with them by use and name only (inferred).
  *
  * The host side has its own, fixed threshold. odsyHiwaterInterrupt
  * compares the HEART credit count for this board against
@@ -724,8 +727,8 @@
 
 /* --- DMA kick: odsy_DmaRegion_DoTransfer and odsyDMAOp (odsy_dma.o) ---
  * Pass 3. A host-memory transfer is started with two doubleword stores to
- * the command FIFO port, high word first (inferred, as for the other
- * doubleword writes):
+ * the command FIFO port, high word first (established as the store, README
+ * section 12):
  *     word A: 0x00000e01 or 0x00000e03 (high), PACK(phys >> 24) (low)
  *     word B: PACK(phys & 0xffffff) (high), 0 (low)
  *     PACK(x) = (x & 0x1ffff) | ((x & 0xfe0000) << 6)
@@ -758,7 +761,7 @@
  *     0x46 x2), and, if a completion tag is wanted, the class-1 word
  *     0x00010a5a with two operands: a record word (offset 5840) ORed with
  *     0x8000, and a tag of the form 0x5a00 | an 8-bit value.
- *     inferred: block 0x5a marks the end of the transfer and returns the
+ *     inferred: block 0x25a marks the end of the transfer and returns the
  *     tag through DMA_DONE_FLAG; not confirmed.
  *   - odsyDmaInterrupt (the DMA interrupt vector, separate from the flags
  *     vector) calls odsyDMAIrptWakeup; odsySsyncInterrupt calls
@@ -941,8 +944,8 @@
  * established; whether any other bit of +0x0c matters: unknown. */
 
 /* --- Context save and switch (odsy_ctxsw.o), pass 4 -------------------
- * established: gf_OdsyPcxSwap, gfP_OdsySaveHwShadow (IP30; IP35 not
- * diffed). A context is saved by one doubleword store to board +
+ * established: gf_OdsyPcxSwap, gfP_OdsySaveHwShadow (IP30; IP35 diffed,
+ * same board-visible protocol, buzz/README.md section 7). A context is saved by one doubleword store to board +
  * 0x118000: (7 << 40) | (slot << 16) | 1, slot 7 bits, where slot is
  * the incoming context's (pass 5) and 127 means none (the constant
  * 0x00000700_007f0001, a save without a switch). The driver zeroes the
@@ -969,10 +972,11 @@
  * operand (__glOdyGetFromHardware, n < 4). The field split is inferred
  * from the operand counts matching COUNT = 1. */
 #define BUZZ_CMD0(reg, count)      (((count) << 10) | (reg))
-/* Block 0x5a: two operands, a host location and a 16-bit tag. inferred:
+/* Block 0x25a (word 0x00010a5a, id in bits 9:0): two operands, a host
+ * location and a 16-bit tag whose high byte is 0x5a. inferred:
  * the board writes the tag to that location (libGLcore polls a mapped
  * halfword for it; buzz/README.md section 4). */
-#define BUZZ_REG_TAG_WRITEBACK     0x05a
+#define BUZZ_REG_TAG_WRITEBACK     0x25a
 
 /* --- Reset, memory and strap registers (pass 6) ----------------------
  * kernel/kernel.md, board/README.md. established as stores and loads in

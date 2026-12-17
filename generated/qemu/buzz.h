@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 6c8e504d521789deb58c80760d38dc70ec310a8567766d7730ef8e1cca850a3b */
+/* input sha256 8b57a6bcb5e461b989405ef31e001ae37cbf3fb7bb607037822c358001297b31 */
 /* VPro (Odyssey) "Buzz" graphics ASIC: command and image */
 /* Names are VPRO_BUZZ_*; name source: ours. */
 #ifndef HW_VPRO_BUZZ_REGS_H
@@ -133,14 +133,14 @@ FIELD(VPRO_BUZZ_SAMPLER, COLOUR_TABLE, 0, 1) /* established */
 
 #define VPRO_BUZZ_TEXTURE_LEVEL_DESCRIPTOR_0_WIDTH 32 /* unknown; word */
 FIELD(VPRO_BUZZ_TEXTURE_LEVEL_DESCRIPTOR_0, KEPT, 29, 3) /* unknown */
-FIELD(VPRO_BUZZ_TEXTURE_LEVEL_DESCRIPTOR_0, ADDR, 0, 29) /* established */
+FIELD(VPRO_BUZZ_TEXTURE_LEVEL_DESCRIPTOR_0, ADDR, 0, 29) /* inferred */
 
 #define VPRO_BUZZ_TEXTURE_LEVEL_DESCRIPTOR_1_WIDTH 32 /* established; word */
 FIELD(VPRO_BUZZ_TEXTURE_LEVEL_DESCRIPTOR_1, SIZE_CODE, 30, 2) /* established */
 FIELD(VPRO_BUZZ_TEXTURE_LEVEL_DESCRIPTOR_1, OFFSET_CODE, 26, 3) /* established */
 /* established */
 FIELD(VPRO_BUZZ_TEXTURE_LEVEL_DESCRIPTOR_1, FORMAT_INDEX, 20, 6)
-FIELD(VPRO_BUZZ_TEXTURE_LEVEL_DESCRIPTOR_1, PITCH, 0, 12) /* established */
+FIELD(VPRO_BUZZ_TEXTURE_LEVEL_DESCRIPTOR_1, PITCH, 0, 12) /* inferred */
 
 #define VPRO_BUZZ_TEXTURE_LEVEL_DESCRIPTOR_2_WIDTH 32 /* established; word */
 FIELD(VPRO_BUZZ_TEXTURE_LEVEL_DESCRIPTOR_2, BITS, 0, 12) /* established */
@@ -252,6 +252,7 @@ FIELD(VPRO_BUZZ_WRITE_HEADER, FORMAT, 0, 5) /* established */
 #define VPRO_BUZZ_CMD_STIPPLE_MODE 0x1043fu /* established */
 #define VPRO_BUZZ_CMD_STIPPLE_ROWS_HI 0x13c4eu /* established */
 #define VPRO_BUZZ_CMD_STIPPLE_ROWS_LO 0x13c4fu /* established */
+#define VPRO_BUZZ_CMD_TAG_WRITEBACK 0x10a5au /* established */
 #define VPRO_BUZZ_CMD_WAIT 0x10443u /* established */
 #define VPRO_BUZZ_CMD_WINDOW_DESC 0x11017u /* established */
 #define VPRO_BUZZ_CMD_WINDOW_HEIGHT_STATE 0x10456u /* established */

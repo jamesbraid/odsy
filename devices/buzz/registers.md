@@ -1,7 +1,7 @@
 <!-- generated from devices/buzz/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 6c8e504d521789deb58c80760d38dc70ec310a8567766d7730ef8e1cca850a3b -->
+<!-- input sha256 8b57a6bcb5e461b989405ef31e001ae37cbf3fb7bb607037822c358001297b31 -->
 
 # VPro (Odyssey) "Buzz" graphics ASIC: command and image
 
@@ -200,7 +200,7 @@ Texture level descriptor, word 0. formerly TEXLEVEL_W0.
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 31:29 | `kept` | unknown |  | odsy binary analysis of the shipped GL library and kernel command senders |  |
-| 28:0 | `addr` | established |  | odsy binary analysis of the shipped GL library and kernel command senders |  |
+| 28:0 | `addr` | inferred |  | odsy binary analysis of the shipped GL library and kernel command senders | written from the texture object's per-level value (established); that it is a board-memory address is inferred |
 
 ### Word `TEXTURE_LEVEL_DESCRIPTOR_1` (TexLevelW1)
 
@@ -211,7 +211,7 @@ Texture level descriptor, word 1. formerly TEXLEVEL_W1.
 | 31:30 | `size_code` | established |  | odsy binary analysis of the shipped GL library and kernel command senders |  |
 | 28:26 | `offset_code` | established |  | odsy binary analysis of the shipped GL library and kernel command senders |  |
 | 25:20 | `format_index` | established |  | odsy binary analysis of the shipped GL library and kernel command senders |  |
-| 11:0 | `pitch` | established |  | odsy binary analysis of the shipped GL library and kernel command senders |  |
+| 11:0 | `pitch` | inferred |  | odsy binary analysis of the shipped GL library and kernel command senders | the level's row in 16-texel units rounded up to even (established arithmetic); that it is a pitch in tiles is inferred |
 
 ### Word `TEXTURE_LEVEL_DESCRIPTOR_2` (TexLevelW2)
 
@@ -409,8 +409,9 @@ Write header type code (bits 8:5).
 | `CMD_STIPPLE_MODE` | 0x1043f | established | odsy binary analysis of the shipped GL library and kernel command senders | word; the operand's meaning is unknown |
 | `CMD_STIPPLE_ROWS_HI` | 0x13c4e | established | odsy binary analysis of the shipped GL library and kernel command senders | sixteen operands: rows 31 down to 16 of the 32 by 32 polygon stipple |
 | `CMD_STIPPLE_ROWS_LO` | 0x13c4f | established | odsy binary analysis of the shipped GL library and kernel command senders | sixteen operands: rows 15 down to 0 |
+| `CMD_TAG_WRITEBACK` | 0x10a5a | established | odsy binary analysis of the shipped GL library and kernel command senders | word (block 0x25a, count 2); two operands: a host location (the record word at 5840 ORed with 0x8000, or a halfword index) and a 16-bit tag, 0x5a00 or an 8-bit value for the DMA completion tag. That the board writes the tag to that location is inferred (the host-write fence, README section 14) |
 | `CMD_WAIT` | 0x10443 | established | odsy binary analysis of the shipped GL library and kernel command senders | one operand, role inferred |
-| `CMD_WINDOW_DESC` | 0x11017 | established | odsy binary analysis of the shipped GL library and kernel command senders | four operands, role inferred |
+| `CMD_WINDOW_DESC` | 0x11017 | established | odsy binary analysis of the shipped GL library and kernel command senders | four operands: the pixel mode (origin, stride, status, coarse-Z origin); the status fields are decoded in measured.md section 5, role inferred |
 | `CMD_WINDOW_HEIGHT_STATE` | 0x10456 | established | odsy binary analysis of the shipped GL library and kernel command senders | formerly CMD_BLK_056. one operand: bits 11:0 take the context window height (the library rewrites them when the window size changes and clears them for bitmap draws; role inferred), the other bits are unknown |
 | `CMD_WORD_1044C` | 0x1044c | established | odsy binary analysis of the shipped GL library and kernel command senders | formerly CMD_BLK_04C. one operand |
 | `CMD_WORD_10457` | 0x10457 | established | odsy binary analysis of the shipped GL library and kernel command senders | formerly CMD_BLK_057. one operand |

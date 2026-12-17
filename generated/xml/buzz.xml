@@ -2,7 +2,7 @@
 <!-- generated from devices/buzz/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 6c8e504d521789deb58c80760d38dc70ec310a8567766d7730ef8e1cca850a3b -->
+<!-- input sha256 8b57a6bcb5e461b989405ef31e001ae37cbf3fb7bb607037822c358001297b31 -->
 <genxml unit="buzz" prefix="BUZZ" title='VPro (Odyssey) "Buzz" graphics ASIC: command and image' from="odsy binary analysis of the shipped GL library and kernel command senders">
   <doc>Command opcodes and the image, copy, pixel-mode, texture-level and sampler words of the Odyssey geometry and pixel engine's command stream.</doc>
   <enum name="fieldfmt">
@@ -227,14 +227,14 @@ The read header's word 4, and the COPY source description. formerly HDR_W4.</doc
   <struct name="TEXTURE_LEVEL_DESCRIPTOR_0" size="4" grade="unknown" from="odsy binary analysis of the shipped GL library and kernel command senders">
     <doc>Texture level descriptor, word 0. formerly TEXLEVEL_W0.</doc>
     <field name="kept" start="29" size="3" type="uint" grade="unknown"/>
-    <field name="addr" start="0" size="29" type="uint" grade="established"/>
+    <field name="addr" start="0" size="29" type="uint" grade="inferred"/>
   </struct>
   <struct name="TEXTURE_LEVEL_DESCRIPTOR_1" size="4" grade="established" from="odsy binary analysis of the shipped GL library and kernel command senders">
     <doc>Texture level descriptor, word 1. formerly TEXLEVEL_W1.</doc>
     <field name="size_code" start="30" size="2" type="uint" grade="established"/>
     <field name="offset_code" start="26" size="3" type="uint" grade="established"/>
     <field name="format_index" start="20" size="6" type="uint" grade="established"/>
-    <field name="pitch" start="0" size="12" type="uint" grade="established"/>
+    <field name="pitch" start="0" size="12" type="uint" grade="inferred"/>
   </struct>
   <struct name="TEXTURE_LEVEL_DESCRIPTOR_2" size="4" grade="established" from="odsy binary analysis of the shipped GL library and kernel command senders">
     <doc>Texture level descriptor, word 2. formerly TEXLEVEL_W2.</doc>
@@ -355,6 +355,7 @@ The write header's word 7, and the COPY destination control. formerly HDR_W7.</d
   <constant name="CMD_STIPPLE_MODE" value="0x1043f" grade="established"/>
   <constant name="CMD_STIPPLE_ROWS_HI" value="0x13c4e" grade="established"/>
   <constant name="CMD_STIPPLE_ROWS_LO" value="0x13c4f" grade="established"/>
+  <constant name="CMD_TAG_WRITEBACK" value="0x10a5a" grade="established"/>
   <constant name="CMD_WAIT" value="0x10443" grade="established"/>
   <constant name="CMD_WINDOW_DESC" value="0x11017" grade="established"/>
   <constant name="CMD_WINDOW_HEIGHT_STATE" value="0x10456" grade="established"/>

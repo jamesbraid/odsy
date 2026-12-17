@@ -389,7 +389,7 @@ doc = "Texture level descriptor, word 0. formerly TEXLEVEL_W0."
 
 [words.TEXTURE_LEVEL_DESCRIPTOR_0.fields]
 kept = { bits = [31, 29], grade = "unknown" }
-addr = { bits = [28, 0], grade = "established" }
+addr = { bits = [28, 0], grade = "inferred", doc = "written from the texture object's per-level value (established); that it is a board-memory address is inferred" }
 
 [words.TEXTURE_LEVEL_DESCRIPTOR_1]
 name_source = "ours"
@@ -402,7 +402,7 @@ doc = "Texture level descriptor, word 1. formerly TEXLEVEL_W1."
 size_code = { bits = [31, 30], grade = "established" }
 offset_code = { bits = [28, 26], grade = "established" }
 format_index = { bits = [25, 20], grade = "established" }
-pitch = { bits = [11, 0], grade = "established" }
+pitch = { bits = [11, 0], grade = "inferred", doc = "the level's row in 16-texel units rounded up to even (established arithmetic); that it is a pitch in tiles is inferred" }
 
 [words.TEXTURE_LEVEL_DESCRIPTOR_2]
 name_source = "ours"
@@ -488,8 +488,9 @@ CMD_SCREEN_MASK = { value = 0x1204b, grade = "established", doc = "word; eight o
 CMD_STIPPLE_MODE = { value = 0x1043f, grade = "established", doc = "word; the operand's meaning is unknown" }
 CMD_STIPPLE_ROWS_HI = { value = 0x13c4e, grade = "established", doc = "sixteen operands: rows 31 down to 16 of the 32 by 32 polygon stipple" }
 CMD_STIPPLE_ROWS_LO = { value = 0x13c4f, grade = "established", doc = "sixteen operands: rows 15 down to 0" }
+CMD_TAG_WRITEBACK = { value = 0x10a5a, grade = "established", doc = "word (block 0x25a, count 2); two operands: a host location (the record word at 5840 ORed with 0x8000, or a halfword index) and a 16-bit tag, 0x5a00 or an 8-bit value for the DMA completion tag. That the board writes the tag to that location is inferred (the host-write fence, README section 14)" }
 CMD_WAIT = { value = 0x10443, grade = "established", doc = "one operand, role inferred" }
-CMD_WINDOW_DESC = { value = 0x11017, grade = "established", doc = "four operands, role inferred" }
+CMD_WINDOW_DESC = { value = 0x11017, grade = "established", doc = "four operands: the pixel mode (origin, stride, status, coarse-Z origin); the status fields are decoded in measured.md section 5, role inferred" }
 CMD_WRITE_MASKS = { value = 0x10452, grade = "established", doc = "one operand: index 11:0, stencil 19:12, RGBA enables 23:20, depth 24" }
 INIT_DELAY_US = { value = 0x7d0, grade = "established" }
 INIT_FIFO_BASE = { value = 0x6b000000000, grade = "established", doc = "formerly INIT_DW_6B0. value 0; role inferred as the command FIFO base (board/interrupts-fifo-reset.md)" }

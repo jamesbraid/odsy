@@ -17,6 +17,8 @@ its kind:
   software sent is established by this; what the emulator did with it is
   not evidence about the board.
 
+**Block numbers.** Where this chapter writes a four-digit hexadecimal for a block (0x452, 0x424, 0x1023, 0x2031, 0x203b, 0x3cf8), it quotes the low 16 bits of the command word: the count in bits 13:10 and the id in bits 9:0. The other pages name a block by the id alone, so 0x452 is block 0x052 (count 1), 0x424 block 0x024, 0x1023 block 0x023 (count 4), 0x2031 block 0x031 (count 8) and 0x203b block 0x03b. The run `0x3cf8` to `0x3cfb` (sixteen operands, so count 15) has ids 0x0f8 to 0x0fb on that reading, which no other page knows; the sixteen-operand blocks of that shape elsewhere are 0x028 to 0x02b (low halves 0x3c28 to 0x3c2b), so a mistyped 0x28 is the likely reading (**inferred**; a re-read of the recording settles it).
+
 The programs are in the IRIS repository under `test/gltest/` (`glprim`,
 `pixtest`, `glstate`, `blendtest`, `vprolimits.c`, `sigtex.c`).
 

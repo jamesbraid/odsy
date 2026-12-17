@@ -254,4 +254,4 @@ What may not transfer from the V10 measurements ([measured.md](measured.md)):
 | 8 | Dither | Low-intensity gradient into 8:8:8:8, 4:4:4:4 and 5:5:5:1 windows, GL_DITHER on and off | Per-pixel difference pattern | No frame sets bit 18 on a drawn primitive |
 | 9 | Antialiased line tail and ends | Width-1 lines at y = 9.6 and other fractions over a recorded background; an end on a pixel centre | 8-bit readback | The simulator curve and the V10 values disagree in the low-coverage tail |
 
-Tests 1, 5, 6 and 7 can share one harness in the 12-bit visual. Test 2 also answers whether the aliased-line "diamond exit" rule and the simulator's centre-sampling rule agree where an end lands on a centre. Each physical run needs James's agreement first (proposal naming the unknown, evidence tried, smallest test and precautions).
+Tests 1, 5, 6 and 7 can share one harness in the 12-bit visual. Test 2 also answers whether the aliased-line "diamond exit" rule and the simulator's centre-sampling rule agree where an end lands on a centre. Each physical run needs the machine owner's agreement first (proposal naming the unknown, evidence tried, smallest test and precautions).

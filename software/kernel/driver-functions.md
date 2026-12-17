@@ -1637,7 +1637,7 @@ Release IRIX 6.5.30m, `odyssey.a` members of the IP30 kernel build. Each entry s
   for each of the 32 slots whose bit is set in both the pending mask (+28568) and the armed mask (+28548)
   it reads a counter halfword (a table behind the pointer at record +880, indexed by the
   context slot at +244 of its object) and compares it with the slot's target count at +28592
-  (**inferred**: the table holds the block 0x5a tag write-back counter, see `display/README.md`, ioctl 1005; the
+  (**inferred**: the table holds the block 0x25a tag write-back counter, see `display/README.md`, ioctl 1005; the
   earlier "video line counter" reading is superseded). When
   the counter has reached the target, or the target is flagged above 0x8fff while the counter is below 4096, it clears the
   slot's armed bit and calls `odsySwapBuffer`. The lock is released at the end.
