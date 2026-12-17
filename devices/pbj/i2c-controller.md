@@ -7,7 +7,7 @@ Sources: the IP30 6.5.30m `odyssey.a` members `odsy_i2c.o` (every routine of the
 ## Access
 
 - **Write.** The driver keeps one 32-bit shadow word per port (board record +0x8614 port 0, +0x860c port 1) and pushes the whole word as a 64-bit display-FIFO store at board +0x400000: high word 0x30000001 | (display address << 14), low word the shadow. **Established** (`odsy_i2c_start`, `odsy_i2c_sendbyte` and the rest, same store sequence in all).
-- **Read.** A word load at board +0x220000 + 8 x address, the first word of the slot, not the second. Every read is preceded by a display-FIFO fill wait (level 13, 14 or 15, the routine's own constant) so queued writes land first. **Established**. Whether the second word of the slot also carries data: unknown.
+- **Read.** A word load at board +0x220000 + 8 x address, the first word of the slot, not the second. Every read is preceded by a display-FIFO fill wait (level 13, 14 or 15, the routine's own constant) so queued writes land first. **Established**. Whether the second word of the slot also carries data: **unknown**. All 17 loads of an I2C register in `odsy_i2c.o` (IP30 and IP35 alike) take the first word and none the second, and the standalone library's register-by-address read macro indexes the window at 8 bytes an address from its start, the same first word; every other register the kernels read from the window (0x2482, 0x2483, 0x26c0, 0x2701, the genlock words) is read at the second word. So each class works on a real board at one half, and no code reads one address at both. A read of one I2C status register at +4, or of 0x2701 at +0, would settle it.
 - A control read-back refreshes the shadow before a transfer; the driver never reads the control register to learn anything but its own last write.
 
 ## Control register (write)
@@ -17,12 +17,12 @@ Sources: the IP30 6.5.30m `odyssey.a` members `odsy_i2c.o` (every routine of the
 | 7:0 | data | address byte (7-bit address << 1, bit 0 set for a read) or data byte to send | established |
 | 8 | start | send a start condition with the byte; the driver clears it in the shadow straight after the push so it is not repeated | established |
 | 9 | xfer | a byte phase is in progress; set with the byte, cleared in the stop phase | established |
-| 10 | nack | set while the last byte of a read is being received, so the master refuses to acknowledge it | inferred from use |
+| 10 | nack | the acknowledge bit the master puts on the bus after a received byte (0 acknowledges, 1 refuses); set while the last byte of a read is being received. The IRIX 6.5.7 standalone library calls it the send-acknowledge field | established (that source) |
 | 11 | stop | send a stop condition | established |
 | 12 | send | the byte in bits 7:0 is sent as master (cleared for a receive) | established |
-| 13 | force_stop | forces the stop state; set by the slave-receive entry, cleared before ordinary pushes | inferred |
-| 14 | force_idle | forces the controller idle; pulsed at the start of a transfer and by the reset routine | inferred |
-| 17 | slave_en | slave-receive mode (`odsy_i2c_becomeSlaveRecv`) | inferred |
+| 13 | force_stop | forces the stop state; set by the slave-receive entry, cleared before ordinary pushes. The standalone library names it the force-stop bit | established (that source) for the name, inferred for the effect |
+| 14 | force_idle | forces the controller idle; pulsed at the start of a transfer and by the reset routine. The standalone library names it the force-idle bit | established (that source) for the name, inferred for the effect |
+| 17 | slave_en | slave-receive mode (`odsy_i2c_becomeSlaveRecv`); the standalone library names it the slave-mode enable | established (that source) |
 | 24:18 | slave_addr | the controller's own 7-bit address in slave mode | inferred |
 
 ## Status register (read)
@@ -32,9 +32,15 @@ Sources: the IP30 6.5.30m `odyssey.a` members `odsy_i2c.o` (every routine of the
 | 7:0 | rx_data | last received byte (stored by every receive routine) | established |
 | 8 | nack | acknowledge bit of the last byte sent; set means not acknowledged (`odsy_i2c_recv_ack` waits for it to equal the wanted value, the Denali write treats it set as a failure) | established |
 | 9 | done | byte transfer finished | established |
-| 13:10 | state | reads 0 or 10 when idle (`odsy_i2cReset` loops until it does); other values unknown | inferred |
-| 20, 21 | err_20, err_21 | the slave-receive routines return an error when either is set | inferred (which is clock and which data is a guess from the driver's comments) |
+| 13:10 | state | the controller's current state; reads 0 or 10 when idle (`odsy_i2cReset` loops until it does). Only those two values are ever tested; the encoding of the others is **unknown** (see Unknown) | established that the field is the current state (standalone library), inferred that 0 and 10 are the idle states |
+| 17:14 | next_state | the controller's next state, same encoding; no shipped code reads it | established for the field (standalone library's diagnostic print), unknown for the values |
+| 18 | sda_in | level of the data line | established (that print) |
+| 19 | scl_in | level of the clock line | established (that print) |
+| 20 | err_20 | clock error; the slave-receive routines and the single-byte receive return an error when it or bit 21 is set | established (standalone library's field name and print) |
+| 21 | err_21 | data error | established (same) |
 | 22 | busy | bus busy; set after a start, clear after a stop | established |
+| 23 | abnormal_stop | abnormal stop; no kernel routine tests it | established for the field (that print), unknown for its trigger |
+| 27:24, 31:28 | cur_slave, next_slave | current and next slave state; no kernel routine reads them | established for the fields (that print), unknown for the values |
 
 ## Clock divider
 
@@ -80,6 +86,6 @@ Any failure logs the register number and aborts with 1. What these registers do 
 
 - Reset values of both registers (no software reads them before writing).
 - The code-to-divisor table in hardware, and which clock field serves which port (see above).
-- State-field values other than 0 and 10; the meaning of status bits 20 and 21 beyond "error".
-- Whether any bit above 24 of the control word or below 22 of the status word beyond those listed is used.
+- State-field values other than 0 and 10, and the encodings of the next-state and slave-state fields. The idle values are all any shipped code tests. Routes tried: every state-field use in the two kernels' `odsy_i2c.o` (a single shift-and-mask in `odsy_i2cReset`, compared with 0 and 10), the IRIX 6.5.7 standalone library's I2C code (it prints the fields by name and number and never compares them), and the published diagnostic reference (it names only a timed-out wait for idle). A state read taken while a transfer is in flight would settle them.
+- Whether any bit above 24 of the control word is used.
 - Routes tried: every `odsy_i2c.o` routine (both builds), `odsy_ddc.o`, `odsy_denali.o`, `odsy_rainier.o`, `odsy_compositor.o` callers, the whole of `odyssey.so`'s two-wire calls (ioctl only), the shipped format rules and the published diagnostic reference. No shipped document names the controller or its register bits.

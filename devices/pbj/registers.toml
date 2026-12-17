@@ -76,12 +76,12 @@ space = "pbj_regs"
 data = { bits = [7, 0], grade = "established" }
 start = { bits = [8, 8], grade = "established" }
 xfer = { bits = [9, 9], grade = "established" }
-nack = { bits = [10, 10], grade = "inferred" }
+nack = { bits = [10, 10], grade = "established" }
 stop = { bits = [11, 11], grade = "established" }
 send = { bits = [12, 12], grade = "established" }
-force_stop = { bits = [13, 13], grade = "inferred" }
-force_idle = { bits = [14, 14], grade = "inferred" }
-slave_en = { bits = [17, 17], grade = "inferred" }
+force_stop = { bits = [13, 13], grade = "established" }
+force_idle = { bits = [14, 14], grade = "established" }
+slave_en = { bits = [17, 17], grade = "established" }
 slave_addr = { bits = [24, 18], grade = "inferred" }
 
 [registers.i2c_opt_data]
@@ -103,10 +103,16 @@ space = "pbj_regs"
 rx_data = { bits = [7, 0], grade = "established" }
 nack = { bits = [8, 8], grade = "established" }
 done = { bits = [9, 9], grade = "established" }
-state = { bits = [13, 10], grade = "inferred" }
-err_20 = { bits = [20, 20], grade = "inferred" }
-err_21 = { bits = [21, 21], grade = "inferred" }
+state = { bits = [13, 10], grade = "established" }
+next_state = { bits = [17, 14], grade = "established" }
+sda_in = { bits = [18, 18], grade = "established" }
+scl_in = { bits = [19, 19], grade = "established" }
+err_20 = { bits = [20, 20], grade = "established" }
+err_21 = { bits = [21, 21], grade = "established" }
 busy = { bits = [22, 22], grade = "established" }
+abnormal_stop = { bits = [23, 23], grade = "established" }
+cur_slave = { bits = [27, 24], grade = "established" }
+next_slave = { bits = [31, 28], grade = "established" }
 
 [registers.i2c_main_ctl]
 offset = 0x2780
@@ -131,12 +137,12 @@ space = "pbj_regs"
 data = { bits = [7, 0], grade = "established" }
 start = { bits = [8, 8], grade = "established" }
 xfer = { bits = [9, 9], grade = "established" }
-nack = { bits = [10, 10], grade = "inferred" }
+nack = { bits = [10, 10], grade = "established" }
 stop = { bits = [11, 11], grade = "established" }
 send = { bits = [12, 12], grade = "established" }
-force_stop = { bits = [13, 13], grade = "inferred" }
-force_idle = { bits = [14, 14], grade = "inferred" }
-slave_en = { bits = [17, 17], grade = "inferred" }
+force_stop = { bits = [13, 13], grade = "established" }
+force_idle = { bits = [14, 14], grade = "established" }
+slave_en = { bits = [17, 17], grade = "established" }
 slave_addr = { bits = [24, 18], grade = "inferred" }
 
 [registers.i2c_main_data]
@@ -158,10 +164,16 @@ space = "pbj_regs"
 rx_data = { bits = [7, 0], grade = "established" }
 nack = { bits = [8, 8], grade = "established" }
 done = { bits = [9, 9], grade = "established" }
-state = { bits = [13, 10], grade = "inferred" }
-err_20 = { bits = [20, 20], grade = "inferred" }
-err_21 = { bits = [21, 21], grade = "inferred" }
+state = { bits = [13, 10], grade = "established" }
+next_state = { bits = [17, 14], grade = "established" }
+sda_in = { bits = [18, 18], grade = "established" }
+scl_in = { bits = [19, 19], grade = "established" }
+err_20 = { bits = [20, 20], grade = "established" }
+err_21 = { bits = [21, 21], grade = "established" }
 busy = { bits = [22, 22], grade = "established" }
+abnormal_stop = { bits = [23, 23], grade = "established" }
+cur_slave = { bits = [27, 24], grade = "established" }
+next_slave = { bits = [31, 28], grade = "established" }
 
 [registers.fb_base_b]
 offset = 0x2800

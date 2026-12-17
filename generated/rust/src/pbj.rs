@@ -1,7 +1,7 @@
 // @generated from devices/pbj/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 90da6209592429874632902a432551c27ebb9ac68a7d014e5aa9f281bcfec54a
+// input sha256 193f95e0036989298b17b23ef702f0f6cad5ae4c57f564afda75820ccd1aae31
 // VPro (Odyssey) PB&J display back end (publish-safe subset)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -91,7 +91,7 @@ pub mod i2c_opt_ctl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod slave_en { // bits 17:17, inferred
+    pub mod slave_en { // bits 17:17, established
         pub const SHIFT: u32 = 17;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -101,7 +101,7 @@ pub mod i2c_opt_ctl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod force_idle { // bits 14:14, inferred
+    pub mod force_idle { // bits 14:14, established
         pub const SHIFT: u32 = 14;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -111,7 +111,7 @@ pub mod i2c_opt_ctl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod force_stop { // bits 13:13, inferred
+    pub mod force_stop { // bits 13:13, established
         pub const SHIFT: u32 = 13;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -141,7 +141,7 @@ pub mod i2c_opt_ctl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod nack { // bits 10:10, inferred
+    pub mod nack { // bits 10:10, established
         pub const SHIFT: u32 = 10;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -186,6 +186,36 @@ pub mod i2c_opt_ctl {
 pub mod i2c_opt_data {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x2741;
+    pub mod next_slave { // bits 31:28, established
+        pub const SHIFT: u32 = 28;
+        pub const MASK: u32 = 0xf;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod cur_slave { // bits 27:24, established
+        pub const SHIFT: u32 = 24;
+        pub const MASK: u32 = 0xf;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod abnormal_stop { // bits 23:23, established
+        pub const SHIFT: u32 = 23;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
     pub mod busy { // bits 22:22, established
         pub const SHIFT: u32 = 22;
         pub const MASK: u32 = 0x1;
@@ -196,7 +226,7 @@ pub mod i2c_opt_data {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod err_21 { // bits 21:21, inferred
+    pub mod err_21 { // bits 21:21, established
         pub const SHIFT: u32 = 21;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -206,7 +236,7 @@ pub mod i2c_opt_data {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod err_20 { // bits 20:20, inferred
+    pub mod err_20 { // bits 20:20, established
         pub const SHIFT: u32 = 20;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -216,7 +246,37 @@ pub mod i2c_opt_data {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod state { // bits 13:10, inferred
+    pub mod scl_in { // bits 19:19, established
+        pub const SHIFT: u32 = 19;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod sda_in { // bits 18:18, established
+        pub const SHIFT: u32 = 18;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod next_state { // bits 17:14, established
+        pub const SHIFT: u32 = 14;
+        pub const MASK: u32 = 0xf;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod state { // bits 13:10, established
         pub const SHIFT: u32 = 10;
         pub const MASK: u32 = 0xf;
         pub const fn get(v: u32) -> u32 {
@@ -271,7 +331,7 @@ pub mod i2c_main_ctl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod slave_en { // bits 17:17, inferred
+    pub mod slave_en { // bits 17:17, established
         pub const SHIFT: u32 = 17;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -281,7 +341,7 @@ pub mod i2c_main_ctl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod force_idle { // bits 14:14, inferred
+    pub mod force_idle { // bits 14:14, established
         pub const SHIFT: u32 = 14;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -291,7 +351,7 @@ pub mod i2c_main_ctl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod force_stop { // bits 13:13, inferred
+    pub mod force_stop { // bits 13:13, established
         pub const SHIFT: u32 = 13;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -321,7 +381,7 @@ pub mod i2c_main_ctl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod nack { // bits 10:10, inferred
+    pub mod nack { // bits 10:10, established
         pub const SHIFT: u32 = 10;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -366,6 +426,36 @@ pub mod i2c_main_ctl {
 pub mod i2c_main_data {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x2781;
+    pub mod next_slave { // bits 31:28, established
+        pub const SHIFT: u32 = 28;
+        pub const MASK: u32 = 0xf;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod cur_slave { // bits 27:24, established
+        pub const SHIFT: u32 = 24;
+        pub const MASK: u32 = 0xf;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod abnormal_stop { // bits 23:23, established
+        pub const SHIFT: u32 = 23;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
     pub mod busy { // bits 22:22, established
         pub const SHIFT: u32 = 22;
         pub const MASK: u32 = 0x1;
@@ -376,7 +466,7 @@ pub mod i2c_main_data {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod err_21 { // bits 21:21, inferred
+    pub mod err_21 { // bits 21:21, established
         pub const SHIFT: u32 = 21;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -386,7 +476,7 @@ pub mod i2c_main_data {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod err_20 { // bits 20:20, inferred
+    pub mod err_20 { // bits 20:20, established
         pub const SHIFT: u32 = 20;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -396,7 +486,37 @@ pub mod i2c_main_data {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod state { // bits 13:10, inferred
+    pub mod scl_in { // bits 19:19, established
+        pub const SHIFT: u32 = 19;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod sda_in { // bits 18:18, established
+        pub const SHIFT: u32 = 18;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod next_state { // bits 17:14, established
+        pub const SHIFT: u32 = 14;
+        pub const MASK: u32 = 0xf;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod state { // bits 13:10, established
         pub const SHIFT: u32 = 10;
         pub const MASK: u32 = 0xf;
         pub const fn get(v: u32) -> u32 {

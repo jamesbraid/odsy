@@ -1,7 +1,7 @@
 <!-- generated from devices/pbj/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 90da6209592429874632902a432551c27ebb9ac68a7d014e5aa9f281bcfec54a -->
+<!-- input sha256 193f95e0036989298b17b23ef702f0f6cad5ae4c57f564afda75820ccd1aae31 -->
 
 # VPro (Odyssey) PB&J display back end (publish-safe subset)
 
@@ -88,12 +88,12 @@ field clocks which port is not shown by the driver. Sequence: [i2c-controller.md
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 24:18 | `slave_addr` | inferred |  | odsy binary analysis of the shipped display driver |  |
-| 17 | `slave_en` | inferred |  | odsy binary analysis of the shipped display driver |  |
-| 14 | `force_idle` | inferred |  | odsy binary analysis of the shipped display driver |  |
-| 13 | `force_stop` | inferred |  | odsy binary analysis of the shipped display driver |  |
+| 17 | `slave_en` | established |  | odsy binary analysis of the shipped display driver |  |
+| 14 | `force_idle` | established |  | odsy binary analysis of the shipped display driver |  |
+| 13 | `force_stop` | established |  | odsy binary analysis of the shipped display driver |  |
 | 12 | `send` | established |  | odsy binary analysis of the shipped display driver |  |
 | 11 | `stop` | established |  | odsy binary analysis of the shipped display driver |  |
-| 10 | `nack` | inferred |  | odsy binary analysis of the shipped display driver |  |
+| 10 | `nack` | established |  | odsy binary analysis of the shipped display driver |  |
 | 9 | `xfer` | established |  | odsy binary analysis of the shipped display driver |  |
 | 8 | `start` | established |  | odsy binary analysis of the shipped display driver |  |
 | 7:0 | `data` | established |  | odsy binary analysis of the shipped display driver |  |
@@ -110,10 +110,16 @@ controller is idle. Low byte: the byte last received. Sequence:
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
+| 31:28 | `next_slave` | established |  | odsy binary analysis of the shipped display driver |  |
+| 27:24 | `cur_slave` | established |  | odsy binary analysis of the shipped display driver |  |
+| 23 | `abnormal_stop` | established |  | odsy binary analysis of the shipped display driver |  |
 | 22 | `busy` | established |  | odsy binary analysis of the shipped display driver |  |
-| 21 | `err_21` | inferred |  | odsy binary analysis of the shipped display driver |  |
-| 20 | `err_20` | inferred |  | odsy binary analysis of the shipped display driver |  |
-| 13:10 | `state` | inferred |  | odsy binary analysis of the shipped display driver |  |
+| 21 | `err_21` | established |  | odsy binary analysis of the shipped display driver |  |
+| 20 | `err_20` | established |  | odsy binary analysis of the shipped display driver |  |
+| 19 | `scl_in` | established |  | odsy binary analysis of the shipped display driver |  |
+| 18 | `sda_in` | established |  | odsy binary analysis of the shipped display driver |  |
+| 17:14 | `next_state` | established |  | odsy binary analysis of the shipped display driver |  |
+| 13:10 | `state` | established |  | odsy binary analysis of the shipped display driver |  |
 | 9 | `done` | established |  | odsy binary analysis of the shipped display driver |  |
 | 8 | `nack` | established |  | odsy binary analysis of the shipped display driver |  |
 | 7:0 | `rx_data` | established |  | odsy binary analysis of the shipped display driver |  |
@@ -135,12 +141,12 @@ field clocks which port is not shown by the driver. Sequence: [i2c-controller.md
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 24:18 | `slave_addr` | inferred |  | odsy binary analysis of the shipped display driver |  |
-| 17 | `slave_en` | inferred |  | odsy binary analysis of the shipped display driver |  |
-| 14 | `force_idle` | inferred |  | odsy binary analysis of the shipped display driver |  |
-| 13 | `force_stop` | inferred |  | odsy binary analysis of the shipped display driver |  |
+| 17 | `slave_en` | established |  | odsy binary analysis of the shipped display driver |  |
+| 14 | `force_idle` | established |  | odsy binary analysis of the shipped display driver |  |
+| 13 | `force_stop` | established |  | odsy binary analysis of the shipped display driver |  |
 | 12 | `send` | established |  | odsy binary analysis of the shipped display driver |  |
 | 11 | `stop` | established |  | odsy binary analysis of the shipped display driver |  |
-| 10 | `nack` | inferred |  | odsy binary analysis of the shipped display driver |  |
+| 10 | `nack` | established |  | odsy binary analysis of the shipped display driver |  |
 | 9 | `xfer` | established |  | odsy binary analysis of the shipped display driver |  |
 | 8 | `start` | established |  | odsy binary analysis of the shipped display driver |  |
 | 7:0 | `data` | established |  | odsy binary analysis of the shipped display driver |  |
@@ -157,10 +163,16 @@ controller is idle. Low byte: the byte last received. Sequence:
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
+| 31:28 | `next_slave` | established |  | odsy binary analysis of the shipped display driver |  |
+| 27:24 | `cur_slave` | established |  | odsy binary analysis of the shipped display driver |  |
+| 23 | `abnormal_stop` | established |  | odsy binary analysis of the shipped display driver |  |
 | 22 | `busy` | established |  | odsy binary analysis of the shipped display driver |  |
-| 21 | `err_21` | inferred |  | odsy binary analysis of the shipped display driver |  |
-| 20 | `err_20` | inferred |  | odsy binary analysis of the shipped display driver |  |
-| 13:10 | `state` | inferred |  | odsy binary analysis of the shipped display driver |  |
+| 21 | `err_21` | established |  | odsy binary analysis of the shipped display driver |  |
+| 20 | `err_20` | established |  | odsy binary analysis of the shipped display driver |  |
+| 19 | `scl_in` | established |  | odsy binary analysis of the shipped display driver |  |
+| 18 | `sda_in` | established |  | odsy binary analysis of the shipped display driver |  |
+| 17:14 | `next_state` | established |  | odsy binary analysis of the shipped display driver |  |
+| 13:10 | `state` | established |  | odsy binary analysis of the shipped display driver |  |
 | 9 | `done` | established |  | odsy binary analysis of the shipped display driver |  |
 | 8 | `nack` | established |  | odsy binary analysis of the shipped display driver |  |
 | 7:0 | `rx_data` | established |  | odsy binary analysis of the shipped display driver |  |

@@ -2,7 +2,7 @@
 <!-- generated from devices/pbj/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 90da6209592429874632902a432551c27ebb9ac68a7d014e5aa9f281bcfec54a -->
+<!-- input sha256 193f95e0036989298b17b23ef702f0f6cad5ae4c57f564afda75820ccd1aae31 -->
 <genxml unit="pbj" prefix="PBJ" title="VPro (Odyssey) PB&amp;J display back end (publish-safe subset)" from="odsy binary analysis of the shipped display driver">
   <doc>Host-interface, I2C and scanout-buffer registers of the Odyssey board, and the header word that frames a display FIFO write.</doc>
   <space name="pbj_regs" unit="reg"/>
@@ -58,12 +58,12 @@ condition. The clock rate is not here: the timing load puts a three-bit
 divider code in each of two clock-select fields of `hif_ctl`; which
 field clocks which port is not shown by the driver. Sequence: [i2c-controller.md](i2c-controller.md).</doc>
     <field name="slave_addr" start="18" size="7" type="uint" grade="inferred"/>
-    <field name="slave_en" start="17" size="1" type="uint" grade="inferred"/>
-    <field name="force_idle" start="14" size="1" type="uint" grade="inferred"/>
-    <field name="force_stop" start="13" size="1" type="uint" grade="inferred"/>
+    <field name="slave_en" start="17" size="1" type="uint" grade="established"/>
+    <field name="force_idle" start="14" size="1" type="uint" grade="established"/>
+    <field name="force_stop" start="13" size="1" type="uint" grade="established"/>
     <field name="send" start="12" size="1" type="uint" grade="established"/>
     <field name="stop" start="11" size="1" type="uint" grade="established"/>
-    <field name="nack" start="10" size="1" type="uint" grade="inferred"/>
+    <field name="nack" start="10" size="1" type="uint" grade="established"/>
     <field name="xfer" start="9" size="1" type="uint" grade="established"/>
     <field name="start" start="8" size="1" type="uint" grade="established"/>
     <field name="data" start="0" size="8" type="uint" grade="established"/>
@@ -76,10 +76,16 @@ bit of the last byte sent (set: not acknowledged), bit 22 is the bus
 busy flag and bits 13:10 are a state field that reads 0 or 10 when the
 controller is idle. Low byte: the byte last received. Sequence:
 [i2c-controller.md](i2c-controller.md).</doc>
+    <field name="next_slave" start="28" size="4" type="uint" grade="established"/>
+    <field name="cur_slave" start="24" size="4" type="uint" grade="established"/>
+    <field name="abnormal_stop" start="23" size="1" type="uint" grade="established"/>
     <field name="busy" start="22" size="1" type="uint" grade="established"/>
-    <field name="err_21" start="21" size="1" type="uint" grade="inferred"/>
-    <field name="err_20" start="20" size="1" type="uint" grade="inferred"/>
-    <field name="state" start="10" size="4" type="uint" grade="inferred"/>
+    <field name="err_21" start="21" size="1" type="uint" grade="established"/>
+    <field name="err_20" start="20" size="1" type="uint" grade="established"/>
+    <field name="scl_in" start="19" size="1" type="uint" grade="established"/>
+    <field name="sda_in" start="18" size="1" type="uint" grade="established"/>
+    <field name="next_state" start="14" size="4" type="uint" grade="established"/>
+    <field name="state" start="10" size="4" type="uint" grade="established"/>
     <field name="done" start="9" size="1" type="uint" grade="established"/>
     <field name="nack" start="8" size="1" type="uint" grade="established"/>
     <field name="rx_data" start="0" size="8" type="uint" grade="established"/>
@@ -97,12 +103,12 @@ condition. The clock rate is not here: the timing load puts a three-bit
 divider code in each of two clock-select fields of `hif_ctl`; which
 field clocks which port is not shown by the driver. Sequence: [i2c-controller.md](i2c-controller.md).</doc>
     <field name="slave_addr" start="18" size="7" type="uint" grade="inferred"/>
-    <field name="slave_en" start="17" size="1" type="uint" grade="inferred"/>
-    <field name="force_idle" start="14" size="1" type="uint" grade="inferred"/>
-    <field name="force_stop" start="13" size="1" type="uint" grade="inferred"/>
+    <field name="slave_en" start="17" size="1" type="uint" grade="established"/>
+    <field name="force_idle" start="14" size="1" type="uint" grade="established"/>
+    <field name="force_stop" start="13" size="1" type="uint" grade="established"/>
     <field name="send" start="12" size="1" type="uint" grade="established"/>
     <field name="stop" start="11" size="1" type="uint" grade="established"/>
-    <field name="nack" start="10" size="1" type="uint" grade="inferred"/>
+    <field name="nack" start="10" size="1" type="uint" grade="established"/>
     <field name="xfer" start="9" size="1" type="uint" grade="established"/>
     <field name="start" start="8" size="1" type="uint" grade="established"/>
     <field name="data" start="0" size="8" type="uint" grade="established"/>
@@ -115,10 +121,16 @@ bit of the last byte sent (set: not acknowledged), bit 22 is the bus
 busy flag and bits 13:10 are a state field that reads 0 or 10 when the
 controller is idle. Low byte: the byte last received. Sequence:
 [i2c-controller.md](i2c-controller.md).</doc>
+    <field name="next_slave" start="28" size="4" type="uint" grade="established"/>
+    <field name="cur_slave" start="24" size="4" type="uint" grade="established"/>
+    <field name="abnormal_stop" start="23" size="1" type="uint" grade="established"/>
     <field name="busy" start="22" size="1" type="uint" grade="established"/>
-    <field name="err_21" start="21" size="1" type="uint" grade="inferred"/>
-    <field name="err_20" start="20" size="1" type="uint" grade="inferred"/>
-    <field name="state" start="10" size="4" type="uint" grade="inferred"/>
+    <field name="err_21" start="21" size="1" type="uint" grade="established"/>
+    <field name="err_20" start="20" size="1" type="uint" grade="established"/>
+    <field name="scl_in" start="19" size="1" type="uint" grade="established"/>
+    <field name="sda_in" start="18" size="1" type="uint" grade="established"/>
+    <field name="next_state" start="14" size="4" type="uint" grade="established"/>
+    <field name="state" start="10" size="4" type="uint" grade="established"/>
     <field name="done" start="9" size="1" type="uint" grade="established"/>
     <field name="nack" start="8" size="1" type="uint" grade="established"/>
     <field name="rx_data" start="0" size="8" type="uint" grade="established"/>

@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 90da6209592429874632902a432551c27ebb9ac68a7d014e5aa9f281bcfec54a */
+/* input sha256 193f95e0036989298b17b23ef702f0f6cad5ae4c57f564afda75820ccd1aae31 */
 /* VPro (Odyssey) PB&J display back end (publish-safe subset) */
 #ifndef PBJ_GEN_H
 #define PBJ_GEN_H
@@ -74,13 +74,13 @@
 #define PBJ_I2C_OPT_CTL_SLAVE_ADDR_SHIFT             18 /* inferred */
 #define PBJ_I2C_OPT_CTL_SLAVE_ADDR_MASK              0x7fu
 #define PBJ_I2C_OPT_CTL_SLAVE_ADDR_INPLACE (PBJ_I2C_OPT_CTL_SLAVE_ADDR_MASK << PBJ_I2C_OPT_CTL_SLAVE_ADDR_SHIFT)
-#define PBJ_I2C_OPT_CTL_SLAVE_EN_SHIFT               17 /* inferred */
+#define PBJ_I2C_OPT_CTL_SLAVE_EN_SHIFT               17 /* established */
 #define PBJ_I2C_OPT_CTL_SLAVE_EN_MASK                0x1u
 #define PBJ_I2C_OPT_CTL_SLAVE_EN_INPLACE (PBJ_I2C_OPT_CTL_SLAVE_EN_MASK << PBJ_I2C_OPT_CTL_SLAVE_EN_SHIFT)
-#define PBJ_I2C_OPT_CTL_FORCE_IDLE_SHIFT             14 /* inferred */
+#define PBJ_I2C_OPT_CTL_FORCE_IDLE_SHIFT             14 /* established */
 #define PBJ_I2C_OPT_CTL_FORCE_IDLE_MASK              0x1u
 #define PBJ_I2C_OPT_CTL_FORCE_IDLE_INPLACE (PBJ_I2C_OPT_CTL_FORCE_IDLE_MASK << PBJ_I2C_OPT_CTL_FORCE_IDLE_SHIFT)
-#define PBJ_I2C_OPT_CTL_FORCE_STOP_SHIFT             13 /* inferred */
+#define PBJ_I2C_OPT_CTL_FORCE_STOP_SHIFT             13 /* established */
 #define PBJ_I2C_OPT_CTL_FORCE_STOP_MASK              0x1u
 #define PBJ_I2C_OPT_CTL_FORCE_STOP_INPLACE (PBJ_I2C_OPT_CTL_FORCE_STOP_MASK << PBJ_I2C_OPT_CTL_FORCE_STOP_SHIFT)
 #define PBJ_I2C_OPT_CTL_SEND_SHIFT                   12 /* established */
@@ -89,7 +89,7 @@
 #define PBJ_I2C_OPT_CTL_STOP_SHIFT                   11 /* established */
 #define PBJ_I2C_OPT_CTL_STOP_MASK                    0x1u
 #define PBJ_I2C_OPT_CTL_STOP_INPLACE (PBJ_I2C_OPT_CTL_STOP_MASK << PBJ_I2C_OPT_CTL_STOP_SHIFT)
-#define PBJ_I2C_OPT_CTL_NACK_SHIFT                   10 /* inferred */
+#define PBJ_I2C_OPT_CTL_NACK_SHIFT                   10 /* established */
 #define PBJ_I2C_OPT_CTL_NACK_MASK                    0x1u
 #define PBJ_I2C_OPT_CTL_NACK_INPLACE (PBJ_I2C_OPT_CTL_NACK_MASK << PBJ_I2C_OPT_CTL_NACK_SHIFT)
 #define PBJ_I2C_OPT_CTL_XFER_SHIFT                   9 /* established */
@@ -114,16 +114,34 @@
 /* i2c_opt_data: r32, space pbj_regs, reset unknown; odsy binary analysis of the
  * shipped display driver */
 #define PBJ_I2C_OPT_DATA_OFFSET                      0x2741u /* established */
+#define PBJ_I2C_OPT_DATA_NEXT_SLAVE_SHIFT            28 /* established */
+#define PBJ_I2C_OPT_DATA_NEXT_SLAVE_MASK             0xfu
+#define PBJ_I2C_OPT_DATA_NEXT_SLAVE_INPLACE (PBJ_I2C_OPT_DATA_NEXT_SLAVE_MASK << PBJ_I2C_OPT_DATA_NEXT_SLAVE_SHIFT)
+#define PBJ_I2C_OPT_DATA_CUR_SLAVE_SHIFT             24 /* established */
+#define PBJ_I2C_OPT_DATA_CUR_SLAVE_MASK              0xfu
+#define PBJ_I2C_OPT_DATA_CUR_SLAVE_INPLACE (PBJ_I2C_OPT_DATA_CUR_SLAVE_MASK << PBJ_I2C_OPT_DATA_CUR_SLAVE_SHIFT)
+#define PBJ_I2C_OPT_DATA_ABNORMAL_STOP_SHIFT         23 /* established */
+#define PBJ_I2C_OPT_DATA_ABNORMAL_STOP_MASK          0x1u
+#define PBJ_I2C_OPT_DATA_ABNORMAL_STOP_INPLACE (PBJ_I2C_OPT_DATA_ABNORMAL_STOP_MASK << PBJ_I2C_OPT_DATA_ABNORMAL_STOP_SHIFT)
 #define PBJ_I2C_OPT_DATA_BUSY_SHIFT                  22 /* established */
 #define PBJ_I2C_OPT_DATA_BUSY_MASK                   0x1u
 #define PBJ_I2C_OPT_DATA_BUSY_INPLACE (PBJ_I2C_OPT_DATA_BUSY_MASK << PBJ_I2C_OPT_DATA_BUSY_SHIFT)
-#define PBJ_I2C_OPT_DATA_ERR_21_SHIFT                21 /* inferred */
+#define PBJ_I2C_OPT_DATA_ERR_21_SHIFT                21 /* established */
 #define PBJ_I2C_OPT_DATA_ERR_21_MASK                 0x1u
 #define PBJ_I2C_OPT_DATA_ERR_21_INPLACE (PBJ_I2C_OPT_DATA_ERR_21_MASK << PBJ_I2C_OPT_DATA_ERR_21_SHIFT)
-#define PBJ_I2C_OPT_DATA_ERR_20_SHIFT                20 /* inferred */
+#define PBJ_I2C_OPT_DATA_ERR_20_SHIFT                20 /* established */
 #define PBJ_I2C_OPT_DATA_ERR_20_MASK                 0x1u
 #define PBJ_I2C_OPT_DATA_ERR_20_INPLACE (PBJ_I2C_OPT_DATA_ERR_20_MASK << PBJ_I2C_OPT_DATA_ERR_20_SHIFT)
-#define PBJ_I2C_OPT_DATA_STATE_SHIFT                 10 /* inferred */
+#define PBJ_I2C_OPT_DATA_SCL_IN_SHIFT                19 /* established */
+#define PBJ_I2C_OPT_DATA_SCL_IN_MASK                 0x1u
+#define PBJ_I2C_OPT_DATA_SCL_IN_INPLACE (PBJ_I2C_OPT_DATA_SCL_IN_MASK << PBJ_I2C_OPT_DATA_SCL_IN_SHIFT)
+#define PBJ_I2C_OPT_DATA_SDA_IN_SHIFT                18 /* established */
+#define PBJ_I2C_OPT_DATA_SDA_IN_MASK                 0x1u
+#define PBJ_I2C_OPT_DATA_SDA_IN_INPLACE (PBJ_I2C_OPT_DATA_SDA_IN_MASK << PBJ_I2C_OPT_DATA_SDA_IN_SHIFT)
+#define PBJ_I2C_OPT_DATA_NEXT_STATE_SHIFT            14 /* established */
+#define PBJ_I2C_OPT_DATA_NEXT_STATE_MASK             0xfu
+#define PBJ_I2C_OPT_DATA_NEXT_STATE_INPLACE (PBJ_I2C_OPT_DATA_NEXT_STATE_MASK << PBJ_I2C_OPT_DATA_NEXT_STATE_SHIFT)
+#define PBJ_I2C_OPT_DATA_STATE_SHIFT                 10 /* established */
 #define PBJ_I2C_OPT_DATA_STATE_MASK                  0xfu
 #define PBJ_I2C_OPT_DATA_STATE_INPLACE (PBJ_I2C_OPT_DATA_STATE_MASK << PBJ_I2C_OPT_DATA_STATE_SHIFT)
 #define PBJ_I2C_OPT_DATA_DONE_SHIFT                  9 /* established */
@@ -156,13 +174,13 @@
 #define PBJ_I2C_MAIN_CTL_SLAVE_ADDR_SHIFT            18 /* inferred */
 #define PBJ_I2C_MAIN_CTL_SLAVE_ADDR_MASK             0x7fu
 #define PBJ_I2C_MAIN_CTL_SLAVE_ADDR_INPLACE (PBJ_I2C_MAIN_CTL_SLAVE_ADDR_MASK << PBJ_I2C_MAIN_CTL_SLAVE_ADDR_SHIFT)
-#define PBJ_I2C_MAIN_CTL_SLAVE_EN_SHIFT              17 /* inferred */
+#define PBJ_I2C_MAIN_CTL_SLAVE_EN_SHIFT              17 /* established */
 #define PBJ_I2C_MAIN_CTL_SLAVE_EN_MASK               0x1u
 #define PBJ_I2C_MAIN_CTL_SLAVE_EN_INPLACE (PBJ_I2C_MAIN_CTL_SLAVE_EN_MASK << PBJ_I2C_MAIN_CTL_SLAVE_EN_SHIFT)
-#define PBJ_I2C_MAIN_CTL_FORCE_IDLE_SHIFT            14 /* inferred */
+#define PBJ_I2C_MAIN_CTL_FORCE_IDLE_SHIFT            14 /* established */
 #define PBJ_I2C_MAIN_CTL_FORCE_IDLE_MASK             0x1u
 #define PBJ_I2C_MAIN_CTL_FORCE_IDLE_INPLACE (PBJ_I2C_MAIN_CTL_FORCE_IDLE_MASK << PBJ_I2C_MAIN_CTL_FORCE_IDLE_SHIFT)
-#define PBJ_I2C_MAIN_CTL_FORCE_STOP_SHIFT            13 /* inferred */
+#define PBJ_I2C_MAIN_CTL_FORCE_STOP_SHIFT            13 /* established */
 #define PBJ_I2C_MAIN_CTL_FORCE_STOP_MASK             0x1u
 #define PBJ_I2C_MAIN_CTL_FORCE_STOP_INPLACE (PBJ_I2C_MAIN_CTL_FORCE_STOP_MASK << PBJ_I2C_MAIN_CTL_FORCE_STOP_SHIFT)
 #define PBJ_I2C_MAIN_CTL_SEND_SHIFT                  12 /* established */
@@ -171,7 +189,7 @@
 #define PBJ_I2C_MAIN_CTL_STOP_SHIFT                  11 /* established */
 #define PBJ_I2C_MAIN_CTL_STOP_MASK                   0x1u
 #define PBJ_I2C_MAIN_CTL_STOP_INPLACE (PBJ_I2C_MAIN_CTL_STOP_MASK << PBJ_I2C_MAIN_CTL_STOP_SHIFT)
-#define PBJ_I2C_MAIN_CTL_NACK_SHIFT                  10 /* inferred */
+#define PBJ_I2C_MAIN_CTL_NACK_SHIFT                  10 /* established */
 #define PBJ_I2C_MAIN_CTL_NACK_MASK                   0x1u
 #define PBJ_I2C_MAIN_CTL_NACK_INPLACE (PBJ_I2C_MAIN_CTL_NACK_MASK << PBJ_I2C_MAIN_CTL_NACK_SHIFT)
 #define PBJ_I2C_MAIN_CTL_XFER_SHIFT                  9 /* established */
@@ -196,16 +214,34 @@
 /* i2c_main_data: r32, space pbj_regs, reset unknown; odsy binary analysis of
  * the shipped display driver */
 #define PBJ_I2C_MAIN_DATA_OFFSET                     0x2781u /* established */
+#define PBJ_I2C_MAIN_DATA_NEXT_SLAVE_SHIFT           28 /* established */
+#define PBJ_I2C_MAIN_DATA_NEXT_SLAVE_MASK            0xfu
+#define PBJ_I2C_MAIN_DATA_NEXT_SLAVE_INPLACE (PBJ_I2C_MAIN_DATA_NEXT_SLAVE_MASK << PBJ_I2C_MAIN_DATA_NEXT_SLAVE_SHIFT)
+#define PBJ_I2C_MAIN_DATA_CUR_SLAVE_SHIFT            24 /* established */
+#define PBJ_I2C_MAIN_DATA_CUR_SLAVE_MASK             0xfu
+#define PBJ_I2C_MAIN_DATA_CUR_SLAVE_INPLACE (PBJ_I2C_MAIN_DATA_CUR_SLAVE_MASK << PBJ_I2C_MAIN_DATA_CUR_SLAVE_SHIFT)
+#define PBJ_I2C_MAIN_DATA_ABNORMAL_STOP_SHIFT        23 /* established */
+#define PBJ_I2C_MAIN_DATA_ABNORMAL_STOP_MASK         0x1u
+#define PBJ_I2C_MAIN_DATA_ABNORMAL_STOP_INPLACE (PBJ_I2C_MAIN_DATA_ABNORMAL_STOP_MASK << PBJ_I2C_MAIN_DATA_ABNORMAL_STOP_SHIFT)
 #define PBJ_I2C_MAIN_DATA_BUSY_SHIFT                 22 /* established */
 #define PBJ_I2C_MAIN_DATA_BUSY_MASK                  0x1u
 #define PBJ_I2C_MAIN_DATA_BUSY_INPLACE (PBJ_I2C_MAIN_DATA_BUSY_MASK << PBJ_I2C_MAIN_DATA_BUSY_SHIFT)
-#define PBJ_I2C_MAIN_DATA_ERR_21_SHIFT               21 /* inferred */
+#define PBJ_I2C_MAIN_DATA_ERR_21_SHIFT               21 /* established */
 #define PBJ_I2C_MAIN_DATA_ERR_21_MASK                0x1u
 #define PBJ_I2C_MAIN_DATA_ERR_21_INPLACE (PBJ_I2C_MAIN_DATA_ERR_21_MASK << PBJ_I2C_MAIN_DATA_ERR_21_SHIFT)
-#define PBJ_I2C_MAIN_DATA_ERR_20_SHIFT               20 /* inferred */
+#define PBJ_I2C_MAIN_DATA_ERR_20_SHIFT               20 /* established */
 #define PBJ_I2C_MAIN_DATA_ERR_20_MASK                0x1u
 #define PBJ_I2C_MAIN_DATA_ERR_20_INPLACE (PBJ_I2C_MAIN_DATA_ERR_20_MASK << PBJ_I2C_MAIN_DATA_ERR_20_SHIFT)
-#define PBJ_I2C_MAIN_DATA_STATE_SHIFT                10 /* inferred */
+#define PBJ_I2C_MAIN_DATA_SCL_IN_SHIFT               19 /* established */
+#define PBJ_I2C_MAIN_DATA_SCL_IN_MASK                0x1u
+#define PBJ_I2C_MAIN_DATA_SCL_IN_INPLACE (PBJ_I2C_MAIN_DATA_SCL_IN_MASK << PBJ_I2C_MAIN_DATA_SCL_IN_SHIFT)
+#define PBJ_I2C_MAIN_DATA_SDA_IN_SHIFT               18 /* established */
+#define PBJ_I2C_MAIN_DATA_SDA_IN_MASK                0x1u
+#define PBJ_I2C_MAIN_DATA_SDA_IN_INPLACE (PBJ_I2C_MAIN_DATA_SDA_IN_MASK << PBJ_I2C_MAIN_DATA_SDA_IN_SHIFT)
+#define PBJ_I2C_MAIN_DATA_NEXT_STATE_SHIFT           14 /* established */
+#define PBJ_I2C_MAIN_DATA_NEXT_STATE_MASK            0xfu
+#define PBJ_I2C_MAIN_DATA_NEXT_STATE_INPLACE (PBJ_I2C_MAIN_DATA_NEXT_STATE_MASK << PBJ_I2C_MAIN_DATA_NEXT_STATE_SHIFT)
+#define PBJ_I2C_MAIN_DATA_STATE_SHIFT                10 /* established */
 #define PBJ_I2C_MAIN_DATA_STATE_MASK                 0xfu
 #define PBJ_I2C_MAIN_DATA_STATE_INPLACE (PBJ_I2C_MAIN_DATA_STATE_MASK << PBJ_I2C_MAIN_DATA_STATE_SHIFT)
 #define PBJ_I2C_MAIN_DATA_DONE_SHIFT                 9 /* established */
