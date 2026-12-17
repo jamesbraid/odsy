@@ -1436,7 +1436,7 @@ binds = [
 group = "board"
 label = "fifo levels"
 doc = "devices/board/board-registers.md"
-regex = 'bits (\d+):(\d+) are the display FIFO level in doublewords \(\*\*established\*\*[^)]*\) and bits (\d+):(\d+) a command-side level'
+regex = 'bits (\d+):(\d+) are the display FIFO level \(the field is \*\*established\*\*.*?\)\) and bits (\d+):(\d+) a command-side level'
 binds = [
   ["F", "STRAP.display_level", 1, 2],
   ["F", "STRAP.command_level", 3, 4],
