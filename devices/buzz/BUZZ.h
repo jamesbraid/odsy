@@ -901,9 +901,9 @@
  * Then, if the raw flags (before the enable mask) intersect
  * 0x39f02587, the handler calls odsy_teardown (the board is shut down);
  * otherwise it clears the pending bits. The teardown set is bits 29,
- * 28, 27, 24-20, 13, 10, 8, 7, 2, 1, 0: every logged bit except the two
- * ECC-correctable bits, CLOCK_STOPPED, XTALK_STALL, HOST_FLAG, DMA_DONE
- * and CFIFO HW. Note the test uses the raw flags: a set flag that is not
+ * 28, 27, 24-20, 13, 10, 8, 7, 2, 1, 0: every logged bit except the
+ * correctable-ECC bit 4 (bit 3 only qualifies its message), CLOCK_STOPPED,
+ * XTALK_STALL, HOST_FLAG, DMA_DONE and CFIFO HW. Note the test uses the raw flags: a set flag that is not
  * enabled still tears the board down when any other interrupt arrives.
  * established as code; the practical reading is inferred.
  *
