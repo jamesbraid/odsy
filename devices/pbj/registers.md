@@ -1,7 +1,7 @@
 <!-- generated from devices/pbj/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 193f95e0036989298b17b23ef702f0f6cad5ae4c57f564afda75820ccd1aae31 -->
+<!-- input sha256 07475fa6f6cbfa15836beb214bd9cb71903205a2ea81911e0f0feb3ffec18db0 -->
 
 # VPro (Odyssey) PB&J display back end (publish-safe subset)
 
@@ -33,7 +33,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `scan_width` | 0x2802 | w | 32 |  | pbj_regs | unknown | inferred | odsy binary analysis of the shipped display driver |
 | `scan_height` | 0x2803 | w | 32 |  | pbj_regs | unknown | inferred | odsy binary analysis of the shipped display driver |
 | `scan_cfg_a` | 0x2804 | w | 32 |  | pbj_regs | unknown | established | odsy binary analysis of the shipped display driver |
-| `scan_cfg_b` | 0x2805 | w | 32 |  | pbj_regs | unknown | unknown | odsy binary analysis of the shipped display driver |
+| `scan_cfg_b` | 0x2805 | w | 32 |  | pbj_regs | unknown | inferred | odsy binary analysis of the shipped display driver |
 | `scan_cfg_c` | 0x2806 | w | 32 |  | pbj_regs | unknown | established | odsy binary analysis of the shipped display driver |
 | `fb_pitch` | 0x2807 | w | 32 |  | pbj_regs | unknown | inferred | odsy binary analysis of the shipped display driver |
 | `fb_depth` | 0x2809 | w | 32 |  | pbj_regs | unknown | inferred | odsy binary analysis of the shipped display driver |
@@ -126,7 +126,7 @@ controller is idle. Low byte: the byte last received. Sequence:
 
 ### Register `i2c_main_ctl`
 
-Two-wire master control, mainion port (port 1; the first of the port's two
+Two-wire master control, main port (port 0; the first of the port's two
 registers, the second is the status word). The driver keeps a shadow
 word, changes bits in it and writes the whole word to the display FIFO
 as a type-3 header for this register plus the shadow; it reads the register
@@ -153,7 +153,7 @@ field clocks which port is not shown by the driver. Sequence: [i2c-controller.md
 
 ### Register `i2c_main_data`
 
-Two-wire master status, mainion port. Read only through the window; the
+Two-wire master status, main port. Read only through the window; the
 driver copies it into a shadow word and tests bits of the shadow. Bit 9
 (transfer done) is polled after every byte, bit 8 holds the acknowledge
 bit of the last byte sent (set: not acknowledged), bit 22 is the bus
@@ -203,18 +203,23 @@ same caveat).
 
 ### Register `scan_cfg_a`
 
-Written from the low two bits of a timing load value by the timing load.
-Meaning unknown.
+Written from bits 1:0 of timing word 200 by the timing load. The display
+page reads it as the interlace mode (inferred from the order of the
+standalone library's writes); what the board does with it is unknown.
 
 ### Register `scan_cfg_b`
 
-Listed among the addresses the kernel writes; no read of the source of
-its value was completed. Meaning unknown.
+Written by the timing load with the board record's second-channel flag
+(1 when bit 4 of timing word 200 is set and the dual-channel option is
+fitted, else 0; display README, step 8 of the order of one mode set).
+Established as the source; the display page reads it as dual-head mode
+(inferred); what the board does with it is unknown.
 
 ### Register `scan_cfg_c`
 
-Written from one flag bit of a timing load value by the timing load (the
-same flag as the colour-map unit configuration). Meaning unknown.
+Written from bit 5 of timing word 200 by the timing load (the same flag
+the colour-map unit configuration takes). The display page reads it as field-sequential mode
+(inferred); what the board does with it is unknown.
 
 ### Register `fb_pitch`
 
@@ -234,8 +239,10 @@ is inferred.
 
 ### Register `dcb_ctl`
 
-Back-end interface configuration. The timing load stores a 3-bit timing
-load value here; its role is unknown (the field name is a placeholder).
+Back-end interface configuration. The timing load stores bits 2:0 of
+timing word 208 (the format file's display-bus clock speed) here; read as
+a clock divider code (inferred), 8 x 2^n by the format compiler's rule
+(i2c-controller.md). The field name is a placeholder.
 Start-up first writes 0 five times, which may
 be a reset or a flush of this register's function (unknown). Nothing
 reads it back.
@@ -259,10 +266,11 @@ it pairs any two consecutive words into one doubleword wherever a header
 falls, so a decoder must treat the stream as a run of 32-bit words and
 not as aligned pairs. established.
 
-The FIFO holds 24 doublewords (the driver waits until the level is at or
-below 24 minus the entries it needs). The level is a 7-bit field of a
-graphics-ASIC register. established. How deep the hardware really is:
-unknown.
+The driver waits until the level is at or below 24 minus the entries it
+needs, which reads as a 24-doubleword FIFO (inferred; no binary names the
+depth). The level is a 7-bit field of a graphics-ASIC register.
+established. How deep the hardware really is: unknown (the board page's
+display-FIFO fill-wait entry says what would settle it).
 
 Type. Only 3 and 7 are ever sent. Type 7 is used for the display-mode
 words, the cursor control word, X server colour-map loads and the cursor

@@ -1,7 +1,7 @@
 // @generated from devices/pbj/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 193f95e0036989298b17b23ef702f0f6cad5ae4c57f564afda75820ccd1aae31
+// input sha256 07475fa6f6cbfa15836beb214bd9cb71903205a2ea81911e0f0feb3ffec18db0
 // VPro (Odyssey) PB&J display back end (publish-safe subset)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -317,7 +317,7 @@ pub mod i2c_opt_data {
         }
     }
 }
-/// Two-wire master control, mainion port (port 1; the first of the port's two registers, the second is the status word). The driver keeps a shadow word,  (established)
+/// Two-wire master control, main port (port 0; the first of the port's two registers, the second is the status word). The driver keeps a shadow word, cha (established)
 pub mod i2c_main_ctl {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x2780;
@@ -422,7 +422,7 @@ pub mod i2c_main_ctl {
         }
     }
 }
-/// Two-wire master status, mainion port. Read only through the window; the driver copies it into a shadow word and tests bits of the shadow. Bit 9 (trans (established)
+/// Two-wire master status, main port. Read only through the window; the driver copies it into a shadow word and tests bits of the shadow. Bit 9 (transfer (established)
 pub mod i2c_main_data {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x2781;
@@ -577,17 +577,17 @@ pub mod scan_height {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x2803;
 }
-/// Written from the low two bits of a timing load value by the timing load. Meaning unknown. (established)
+/// Written from bits 1:0 of timing word 200 by the timing load. The display page reads it as the interlace mode (inferred from the order of the standalon (established)
 pub mod scan_cfg_a {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x2804;
 }
-/// Listed among the addresses the kernel writes; no read of the source of its value was completed. Meaning unknown. (unknown)
+/// Written by the timing load with the board record's second-channel flag (1 when bit 4 of timing word 200 is set and the dual-channel option is fitted,  (inferred)
 pub mod scan_cfg_b {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x2805;
 }
-/// Written from one flag bit of a timing load value by the timing load (the same flag as the colour-map unit configuration). Meaning unknown. (established)
+/// Written from bit 5 of timing word 200 by the timing load (the same flag the colour-map unit configuration takes). The display page reads it as field-s (established)
 pub mod scan_cfg_c {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x2806;
@@ -640,7 +640,7 @@ pub mod fb_depth {
         }
     }
 }
-/// Back-end interface configuration. The timing load stores a 3-bit timing load value here; its role is unknown (the field name is a placeholder). Start- (inferred)
+/// Back-end interface configuration. The timing load stores bits 2:0 of timing word 208 (the format file's display-bus clock speed) here; read as a clock (inferred)
 pub mod dcb_ctl {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x2b00;

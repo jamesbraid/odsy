@@ -40,13 +40,14 @@
  * part the kernel calls the DBE (odsyInitDBE sets it up, and the BUZZ
  * flags register names a DBE_OFLOW interrupt). Not proved: no string
  * links the name "PB&J" to "DBE"; the link is that the PB&J version is
- * a DBE-space register. What PB&J stands for: unknown.
+ * a DBE-space register. established (published): PB&J stands for
+ * "pixel blaster and jammer" (108-0314-003 glossary; README.md).
  *
  * Everything the host does to PB&J goes through BUZZ's PIO window
  * (board base + 0x400000 for writes, + 0x220000 for reads; the BUZZ
- * register FIFO_LEVELS 0x106c reports the display FIFO level). How BUZZ
- * and PB&J are connected on the board, and how pixels reach PB&J:
- * unknown.
+ * register FIFO_LEVELS 0x106c reports the display FIFO level). The
+ * published diagnostic reference names an 8-bit bidirectional display
+ * control bus between them (README.md); how pixels reach PB&J: unknown.
  */
 
 /* ===================================================================
@@ -54,12 +55,13 @@
  * ===================================================================
  * Addresses are 14 bits (0x0000-0x3fff), one 32-bit register each.
  *
- * Depth: the display FIFO is inferred to hold 24 doublewords. The
+ * Depth: the display FIFO is inferred to hold 24 doublewords from the
+ * driver's wait arithmetic (board/board-registers.md, "The 0x106c readers");
+ * no binary names the depth, so the hardware's is unknown. The
  * 6.5.30 kernel objects pass odsy_poll_dfifo_level the constants 1, 7, 10
  * to 15 (taken from the immediate loaded before each call); calls whose
  * level is a variable were not counted. No level above 15 is passed, so
- * the kernel never relies on a deeper FIFO. What the level counts (free
- * entries below 24, or the fill) and the FIFO depth are unknown from the
+ * the kernel never relies on a deeper FIFO. The depth is unknown from the
  * binaries alone; a read of the body of odsy_poll_dfifo_level would
  * settle the sense of the level.
  *
