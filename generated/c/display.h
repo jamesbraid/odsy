@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 5c69aca2887cc8fbd2aa2b774f542d08764a2b14675cd84a3848729cdbf00265 */
+/* input sha256 1748901b64a24074c9b5beae12774576ab327673f94211a0df5af75459383c1f */
 /* VPro (Odyssey) display registers (publish-safe subset) */
 #ifndef DISPLAY_GEN_H
 #define DISPLAY_GEN_H
@@ -559,7 +559,10 @@
  * synchronised) FIFO writes. Ids below 32 are the window ids that double-
  * buffer; bit 30 of the caller's mode is a software buffer flag the kernel
  * strips before the write. For ids below 32 the colour-map group is bits
- * 8:4, for ids from 32 up it is bits 7:3. Bits 12:9 are a four-bit display
+ * 8:4, for ids from 32 up it is bits 7:3, and bit 0 of an overlay-range word
+ * reads as the overlay enable (inferred from the one guest
+ * program that writes them, where it is set; no board read shows it). Bits 12:9
+ * are a four-bit display
  * format: 0xc, 0xb, 0xa, 0x9 and 0x6 are RGB at 4, 5, 8, 10 and 12 bits a
  * channel, 0xf and 0x8 are 8-bit colour index and 0xe, 0x3 and 0x7 12-bit
  * colour index. The codes are established as values and their mapping to

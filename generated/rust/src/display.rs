@@ -1,7 +1,7 @@
 // @generated from devices/display/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 5c69aca2887cc8fbd2aa2b774f542d08764a2b14675cd84a3848729cdbf00265
+// input sha256 1748901b64a24074c9b5beae12774576ab327673f94211a0df5af75459383c1f
 // VPro (Odyssey) display registers (publish-safe subset)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

@@ -120,7 +120,7 @@ Release IRIX 6.5.30m, IP30 kernel objects. The offset starting each row is a dis
 | timing and ordering | [PBJ.h](PBJ.h) section 2 (a read waits for queued writes; type 7 words apply at the next vertical blank, inferred) and [i2c-controller.md](i2c-controller.md#access) |
 | revision differences | [version register on real boards](#version-register-on-real-boards) |
 | software expectations | [PBJ.h](PBJ.h) section 3, the address map as the kernel uses it, and [the back-end address ranges](#the-back-end-address-ranges-as-index-ranges) |
-| pixel formats and arithmetic | [colour output chain and the default gamma](../display/README.md#colour-output-chain-and-the-default-gamma-pass-13) (display-mode pixel-format fields, colour maps and the DAC path that PB&J drives) |
+| pixel formats and arithmetic | [colour output chain and the default gamma](../display/README.md#colour-output-chain-and-the-default-gamma) (display-mode pixel-format fields, colour maps and the DAC path that PB&J drives) |
 | algorithms | [genlock clock values](#genlock-clock-values) and [i2c-controller.md](i2c-controller.md#clock-divider) |
 | errata and driver workarounds | Unknown: any chip erratum or driver workaround for PB&J; no shipped code or published note names one; would be settled by the board revision notes of the diagnostic reference 108-0314-003 or a later issue |
 | board wiring | [how the chip was identified](#how-the-chip-was-identified) and [what the vendor documents say about PB&J](#what-the-vendor-documents-say-about-pbj) (the 8-bit display control bus, DAC and option-board outputs); the I2C devices hung off it are in [i2c-controller.md](i2c-controller.md) |

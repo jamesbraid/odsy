@@ -285,7 +285,7 @@
 #define VTG_CTRL2              0x2483 /* struct word 36 */
 /* Not video timing: 0x2580 is the cursor position word and 0x2581 the
  * control word the cursor request rewrites (devices/display/README.md, cursor
- * section, pass 6; gf_OdsyPositionCursor, gfP_OdsyBRDMGRcursor).
+ * section; gf_OdsyPositionCursor, gfP_OdsyBRDMGRcursor).
  * established as the writers; the board meaning of 0x2581's bits is
  * unknown. Position data: (x - x0) << 16 | (y - y0) & 0xffff. */
 #define CURSOR_POS             0x2580 /* type 3 or 7 by control bit 2 */
