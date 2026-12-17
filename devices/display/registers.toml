@@ -507,10 +507,12 @@ offset = 0x2900
 access = "w"
 width = 32
 grade = "established"
-count = 37
+count = 40
 doc = """
-Display-mode table: one mode word per display id, ids 0 to 36 seen in
-the shipped tables (the upper bound is unknown). Type-7 (retrace-
+Display-mode table: one mode word per display id. The kernel's start-up
+writes 40 words, ids 0 to 39 (32 main, 8 overlay); the X module's tables
+carry ids 0 to 23 and 32 to 36, and a guest program wrote id 37, so the
+upper bound beyond 39 is unknown. Type-7 (retrace-
 synchronised) FIFO writes. Ids below 32 are the window ids that double-
 buffer; bit 30 of the caller's mode is a software buffer flag the kernel
 strips before the write. For ids below 32 the colour-map group is bits

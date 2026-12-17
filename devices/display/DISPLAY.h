@@ -56,6 +56,7 @@
  * kernel strips it before the write and instead toggles the id's bit in
  * a driver mask, writing the id's bit to base + 0x10c4 or base + 0x10cc.
  * Ids below 32 only take that path. established: gf_OdsySetDisplayMode.
+ * The kernel's start-up writes ids 0-39: 32 main, 8 overlay (established).
  * inferred: 0x10c4/0x10cc select front/back buffer per id. The kernel
  * waits for the display FIFO level to fall to 15 or less first. */
 #define DISPLAY_MODE_ADDR(id)      (0x2900 + (id))

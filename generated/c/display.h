@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 d72a44a77fe94e2e98365265374a3eff2688138a35d63f139fe22865f430fe1b */
+/* input sha256 5c69aca2887cc8fbd2aa2b774f542d08764a2b14675cd84a3848729cdbf00265 */
 /* VPro (Odyssey) display registers (publish-safe subset) */
 #ifndef DISPLAY_GEN_H
 #define DISPLAY_GEN_H
@@ -552,8 +552,10 @@
 #define DISPLAY_GENLOCK_STATUS_VALID_INPLACE (DISPLAY_GENLOCK_STATUS_VALID_MASK << DISPLAY_GENLOCK_STATUS_VALID_SHIFT)
 
 /*
- * Display-mode table: one mode word per display id, ids 0 to 36 seen in
- * the shipped tables (the upper bound is unknown). Type-7 (retrace-
+ * Display-mode table: one mode word per display id. The kernel's start-up
+ * writes 40 words, ids 0 to 39 (32 main, 8 overlay); the X module's tables
+ * carry ids 0 to 23 and 32 to 36, and a guest program wrote id 37, so the
+ * upper bound beyond 39 is unknown. Type-7 (retrace-
  * synchronised) FIFO writes. Ids below 32 are the window ids that double-
  * buffer; bit 30 of the caller's mode is a software buffer flag the kernel
  * strips before the write. For ids below 32 the colour-map group is bits
@@ -572,7 +574,7 @@
 /* mode_table: w32, space display_regs, reset unknown; odsy binary analysis of
  * the shipped display driver */
 #define DISPLAY_MODE_TABLE_OFFSET                    0x2900u /* established */
-#define DISPLAY_MODE_TABLE_COUNT                     37
+#define DISPLAY_MODE_TABLE_COUNT                     40
 #define DISPLAY_MODE_TABLE_STRIDE                    1
 #define DISPLAY_MODE_TABLE_TOP_SHIFT                 25 /* unknown */
 #define DISPLAY_MODE_TABLE_TOP_MASK                  0x7fu

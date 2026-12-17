@@ -1,7 +1,7 @@
 <!-- generated from devices/display/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 d72a44a77fe94e2e98365265374a3eff2688138a35d63f139fe22865f430fe1b -->
+<!-- input sha256 5c69aca2887cc8fbd2aa2b774f542d08764a2b14675cd84a3848729cdbf00265 -->
 
 # VPro (Odyssey) display registers (publish-safe subset)
 
@@ -51,7 +51,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `gen_clocking` | 0x27cb | w | 32 |  | display_regs | unknown | established | odsy binary analysis of the shipped display driver |
 | `genlock_ctl` | 0x27cc | rw | 32 |  | display_regs | unknown | established | odsy binary analysis of the shipped display driver |
 | `genlock_status` | 0x27cd | r | 32 |  | display_regs | unknown | inferred | odsy binary analysis of the shipped display driver |
-| `mode_table` | 0x2900 | w | 32 | 37 | display_regs | unknown | established | odsy binary analysis of the shipped display driver |
+| `mode_table` | 0x2900 | w | 32 | 40 | display_regs | unknown | established | odsy binary analysis of the shipped display driver |
 | `cmap_unit_ctl` | 0x2929 | w | 32 |  | display_regs | unknown | inferred | odsy binary analysis of the shipped display driver |
 | `cmap_override` | 0x292a | w | 32 | 3 | display_regs | unknown | inferred | odsy binary analysis of the shipped display driver |
 
@@ -428,8 +428,10 @@ so the name valid is a guess.
 
 ### Register `mode_table`
 
-Display-mode table: one mode word per display id, ids 0 to 36 seen in
-the shipped tables (the upper bound is unknown). Type-7 (retrace-
+Display-mode table: one mode word per display id. The kernel's start-up
+writes 40 words, ids 0 to 39 (32 main, 8 overlay); the X module's tables
+carry ids 0 to 23 and 32 to 36, and a guest program wrote id 37, so the
+upper bound beyond 39 is unknown. Type-7 (retrace-
 synchronised) FIFO writes. Ids below 32 are the window ids that double-
 buffer; bit 30 of the caller's mode is a software buffer flag the kernel
 strips before the write. For ids below 32 the colour-map group is bits
@@ -445,7 +447,7 @@ published driver sets two bits among 31:25 (bits 31 and 28) in the one
 word it writes to all entries; no shipped mode word has either set and
 what they do is unknown.
 
-Array of 37 registers, stride 1.
+Array of 40 registers, stride 1.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

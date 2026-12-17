@@ -637,7 +637,7 @@ binds = [
 group = "display"
 label = "display-mode table length"
 doc = "devices/display/DISPLAY.h"
-regex = 'ids (\d+)-(\d+) follow in\s+\*? ?both'
+regex = 'start-up writes ids (\d+)-(\d+):'
 binds = [
   ["CDEC", "DISPLAY.mode_table", 2, 1],
 ]

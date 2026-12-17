@@ -1,7 +1,7 @@
 // @generated from devices/display/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 d72a44a77fe94e2e98365265374a3eff2688138a35d63f139fe22865f430fe1b
+// input sha256 5c69aca2887cc8fbd2aa2b774f542d08764a2b14675cd84a3848729cdbf00265
 // VPro (Odyssey) display registers (publish-safe subset)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -864,11 +864,11 @@ pub mod genlock_status {
         }
     }
 }
-/// Display-mode table: one mode word per display id, ids 0 to 36 seen in the shipped tables (the upper bound is unknown). Type-7 (retrace- synchronised)  (established)
+/// Display-mode table: one mode word per display id. The kernel's start-up writes 40 words, ids 0 to 39 (32 main, 8 overlay); the X module's tables carry (established)
 pub mod mode_table {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x2900;
-    pub const COUNT: u32 = 37;
+    pub const COUNT: u32 = 40;
     pub const STRIDE: u64 = 1;
     pub mod top { // bits 31:25, unknown
         pub const SHIFT: u32 = 25;
