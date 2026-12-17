@@ -265,13 +265,11 @@
  *            multiple of four first;
  *   0x2802 = 0, 0x2803 = 0;
  *   0x2807 = width in 16-pixel tiles, rounded up to even;
- *   0x2809 = pixel size code: 2 for 8 bits, 3 for 16, 4 for 32.
+ *   0x2809 = depth code: 2, 3 or 4 for 8, 16 or 32 bytes a pixel.
  * inferred: 0x2800/0x2801 are the scanout base addresses of the two
  * buffers and 0x2807/0x2809 the scanout pitch and depth. 0x2802 and
- * 0x2803 also receive timing words 176 and 180 (1280 and 1024 in the
- * built-in timings, and 2 * word 176 on one path) from
- * odsyLoadTimingTable, so their reading as active size in DISPLAY.h is
- * weaker than it looked: a pan offset is equally consistent. unknown.
+ * 0x2803 are the scan-out width and height (DISPLAY.h, inferred from
+ * the library's names and the structure words that feed them).
  *
  * Blanking (odsyBlankScreen, mode 2, no dual-channel option): 0x26c0 |= 1,
  * 0x2482 &= ~0x20, 0x2483 &= ~0x23. Unblanking restores 0x2483 |= 0x23.

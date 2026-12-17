@@ -62,7 +62,7 @@ Open problems, most important first. Take these in order.
 
 1. **Texture filter precision and texel paths.** Arithmetic precision of each texture filter, and every path a texel takes from memory to the pixel (formats, wrap, mip selection, borders). Start from libGLcore texture state setup and the kernel driver's texture memory handling.
 2. **Command-FIFO formats for the textport and posted writes.** Layout of words accepted through the textport and through posted writes: packing, ordering, completion and flow control.
-3. **Narrow 12/15-bit visual scanout.** Confirm or refute the reading of the display-mode word's visual-format field (bits 11:9) that selects the narrow 12- and 15-bit visuals, from the X module and the kernel driver.
+3. **Narrow 12/15-bit visual scanout.** Confirm or refute the reading of the display-mode word's format code (bits 12:9, 0x6 is the 12-bit format) that selects the narrow 12- and 15-bit visuals, from the X module and the kernel driver.
 
 ## Blocks
 
