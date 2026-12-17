@@ -83,13 +83,13 @@ Done is a role written, graded and cited; Partial is located but not yet explain
 |---|---:|---:|---:|---:|---:|---:|
 | binaries | 276 | 2 | 6 | 268 | 97.1 | - |
 | functions | 49751 | 12744 | 30242 | 6765 | 13.6 | 106592 (19934) |
-| mmio | 67 | 2 | 7 | 58 | 86.6 | - |
+| mmio | 67 | 2 | 8 | 57 | 85.1 | - |
 | tokens | 271 | 3 | 2 | 266 | 98.2 | - |
 | ioctls | 92 | 0 | 0 | 92 | 100.0 | - |
 | ucode | 247 | 0 | 0 | 247 | 100.0 | - |
 | spec-registers | 0 | 0 | 0 | 0 | 0.0 | - |
 
-Checklist key `937bdcc5a84d` (276 files in scope); cross-workspace check: crime c7dde701b41d, kona 4f7b988ce39e.
+Checklist key `184384c96dcc` (276 files in scope); cross-workspace check: crime c7dde701b41d, kona 4f7b988ce39e.
 <!-- re-status:end -->
 
 ## License

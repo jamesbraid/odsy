@@ -1,7 +1,7 @@
 # generated from devices/ and formats/ by defs-gen - do not edit, change the source
 # SPDX-License-Identifier: BSD-3-Clause
 # defs-gen 5
-# input sha256 1a9f0a37d835fe47debd81aea438f8948c6e07b31f517516e92acffdb9f26ba5
+# input sha256 ec928f67d8033de1959c1a39a99ae9eaa581d421e621e0ddad67ae3b0c872026
 [package]
 name = "odsy-defs"
 version = "0.1.0"

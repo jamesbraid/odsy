@@ -1,7 +1,7 @@
 // @generated from devices/display/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 4cc29ae5ce9f42cc9b5a6f5020f55ac0a52f4dace414858d2758b1deb2a71c60
+// input sha256 d72a44a77fe94e2e98365265374a3eff2688138a35d63f139fe22865f430fe1b
 // VPro (Odyssey) display registers (publish-safe subset)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -220,7 +220,7 @@ pub mod cursor_image_a {
     pub const COUNT: u32 = 128;
     pub const STRIDE: u64 = 1;
 }
-/// Cursor position word: the cursor x minus the hotspot x in the high half and y minus the hotspot y in the low half. The kernel sends it as a display-FI (established)
+/// Cursor position word: the cursor x minus the hotspot x in the high half and y minus the hotspot y in the low half (read as signed 16-bit values: infer (established)
 pub mod cursor_pos {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x2580;
@@ -880,18 +880,8 @@ pub mod mode_table {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod bit24 { // bits 24:24, unknown
-        pub const SHIFT: u32 = 24;
-        pub const MASK: u32 = 0x1;
-        pub const fn get(v: u32) -> u32 {
-            (v >> SHIFT) & MASK
-        }
-        pub const fn set(v: u32, x: u32) -> u32 {
-            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
-        }
-    }
-    pub mod layout { // bits 23:12, unknown
-        pub const SHIFT: u32 = 12;
+    pub mod layout { // bits 24:13, inferred
+        pub const SHIFT: u32 = 13;
         pub const MASK: u32 = 0xfff;
         pub const fn get(v: u32) -> u32 {
             (v >> SHIFT) & MASK
@@ -900,47 +890,67 @@ pub mod mode_table {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod pixel_format { // bits 11:9, inferred
+    pub mod pixel_format { // bits 12:9, inferred
         pub const SHIFT: u32 = 9;
-        pub const MASK: u32 = 0x7;
+        pub const MASK: u32 = 0xf;
         pub const fn get(v: u32) -> u32 {
             (v >> SHIFT) & MASK
         }
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
-        pub const RGB10: u32 = 1; // inferred
-        pub const RGB8: u32 = 2; // inferred
-        pub const RGB5: u32 = 3; // inferred
-        pub const RGB4: u32 = 4; // inferred
-        pub const RGB10_ALT: u32 = 6; // inferred
+        pub const CI12_B: u32 = 3; // inferred
+        pub const RGB12: u32 = 6; // inferred
+        pub const CI12_C: u32 = 7; // inferred
+        pub const CI8_B: u32 = 8; // inferred
+        pub const RGB10: u32 = 9; // inferred
+        pub const RGB8: u32 = 10; // inferred
+        pub const RGB5: u32 = 11; // inferred
+        pub const RGB4: u32 = 12; // inferred
+        pub const CI12_A: u32 = 14; // inferred
+        pub const CI8_A: u32 = 15; // inferred
         #[derive(Debug, Clone, Copy, PartialEq, Eq)]
         pub enum Value {
+            Ci12B,
+            Rgb12,
+            Ci12C,
+            Ci8B,
             Rgb10,
             Rgb8,
             Rgb5,
             Rgb4,
-            Rgb10Alt,
+            Ci12A,
+            Ci8A,
             Other(u32),
         }
         impl Value {
             pub const fn from_raw(v: u32) -> Self {
                 match v {
-                    1 => Self::Rgb10,
-                    2 => Self::Rgb8,
-                    3 => Self::Rgb5,
-                    4 => Self::Rgb4,
-                    6 => Self::Rgb10Alt,
+                    3 => Self::Ci12B,
+                    6 => Self::Rgb12,
+                    7 => Self::Ci12C,
+                    8 => Self::Ci8B,
+                    9 => Self::Rgb10,
+                    10 => Self::Rgb8,
+                    11 => Self::Rgb5,
+                    12 => Self::Rgb4,
+                    14 => Self::Ci12A,
+                    15 => Self::Ci8A,
                     _ => Self::Other(v),
                 }
             }
             pub const fn raw(self) -> u32 {
                 match self {
-                    Self::Rgb10 => 1,
-                    Self::Rgb8 => 2,
-                    Self::Rgb5 => 3,
-                    Self::Rgb4 => 4,
-                    Self::Rgb10Alt => 6,
+                    Self::Ci12B => 3,
+                    Self::Rgb12 => 6,
+                    Self::Ci12C => 7,
+                    Self::Ci8B => 8,
+                    Self::Rgb10 => 9,
+                    Self::Rgb8 => 10,
+                    Self::Rgb5 => 11,
+                    Self::Rgb4 => 12,
+                    Self::Ci12A => 14,
+                    Self::Ci8A => 15,
                     Self::Other(v) => v,
                 }
             }
@@ -1008,32 +1018,32 @@ mod tests {
     fn mode_table_4b59a6() {
         assert_eq!(mode_table::low_code::get(0x4b59a6), 6);
         assert_eq!(mode_table::cmap_group::get(0x4b59a6), 26);
-        assert_eq!(mode_table::pixel_format::get(0x4b59a6), 4);
-        assert_eq!(mode_table::layout::get(0x4b59a6), 1205);
+        assert_eq!(mode_table::pixel_format::get(0x4b59a6), 12);
+        assert_eq!(mode_table::layout::get(0x4b59a6), 602);
     }
 
     #[test]
     fn mode_table_4b5f00() {
         assert_eq!(mode_table::low_code::get(0x4b5f00), 0);
         assert_eq!(mode_table::cmap_group::get(0x4b5f00), 16);
-        assert_eq!(mode_table::pixel_format::get(0x4b5f00), 7);
-        assert_eq!(mode_table::layout::get(0x4b5f00), 1205);
+        assert_eq!(mode_table::pixel_format::get(0x4b5f00), 15);
+        assert_eq!(mode_table::layout::get(0x4b5f00), 602);
     }
 
     #[test]
     fn mode_table_5213a6() {
         assert_eq!(mode_table::low_code::get(0x5213a6), 6);
         assert_eq!(mode_table::cmap_group::get(0x5213a6), 26);
-        assert_eq!(mode_table::pixel_format::get(0x5213a6), 1);
-        assert_eq!(mode_table::layout::get(0x5213a6), 1313);
+        assert_eq!(mode_table::pixel_format::get(0x5213a6), 9);
+        assert_eq!(mode_table::layout::get(0x5213a6), 656);
     }
 
     #[test]
     fn mode_table_521590() {
         assert_eq!(mode_table::low_code::get(0x521590), 0);
         assert_eq!(mode_table::cmap_group::get(0x521590), 25);
-        assert_eq!(mode_table::pixel_format::get(0x521590), 2);
-        assert_eq!(mode_table::layout::get(0x521590), 1313);
+        assert_eq!(mode_table::pixel_format::get(0x521590), 10);
+        assert_eq!(mode_table::layout::get(0x521590), 656);
     }
 
     #[test]
@@ -1041,14 +1051,14 @@ mod tests {
         assert_eq!(mode_table::low_code::get(0x600da6), 6);
         assert_eq!(mode_table::cmap_group::get(0x600da6), 26);
         assert_eq!(mode_table::pixel_format::get(0x600da6), 6);
-        assert_eq!(mode_table::layout::get(0x600da6), 1536);
+        assert_eq!(mode_table::layout::get(0x600da6), 768);
     }
 
     #[test]
     fn mode_table_9659a7() {
         assert_eq!(mode_table::low_code::get(0x9659a7), 7);
         assert_eq!(mode_table::cmap_group::get(0x9659a7), 26);
-        assert_eq!(mode_table::pixel_format::get(0x9659a7), 4);
-        assert_eq!(mode_table::layout::get(0x9659a7), 2405);
+        assert_eq!(mode_table::pixel_format::get(0x9659a7), 12);
+        assert_eq!(mode_table::layout::get(0x9659a7), 1202);
     }
 }

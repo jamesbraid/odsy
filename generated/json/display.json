@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "4cc29ae5ce9f42cc9b5a6f5020f55ac0a52f4dace414858d2758b1deb2a71c60",
+ "input_sha256": "d72a44a77fe94e2e98365265374a3eff2688138a35d63f139fe22865f430fe1b",
  "schema": "defs-flat/1",
  "source": "devices/display/registers.toml",
  "profile": "public",
@@ -1068,26 +1068,17 @@
   {
    "unit": "display",
    "kind": "field",
-   "name": "mode_table.bit24",
-   "hi": 24,
-   "lo": 24,
-   "grade": "unknown",
-   "from": "odsy binary analysis of the shipped display driver"
-  },
-  {
-   "unit": "display",
-   "kind": "field",
    "name": "mode_table.layout",
-   "hi": 23,
-   "lo": 12,
-   "grade": "unknown",
+   "hi": 24,
+   "lo": 13,
+   "grade": "inferred",
    "from": "odsy binary analysis of the shipped display driver"
   },
   {
    "unit": "display",
    "kind": "field",
    "name": "mode_table.pixel_format",
-   "hi": 11,
+   "hi": 12,
    "lo": 9,
    "grade": "inferred",
    "from": "odsy binary analysis of the shipped display driver"
@@ -1095,23 +1086,7 @@
   {
    "unit": "display",
    "kind": "enum_value",
-   "name": "mode_table.pixel_format.rgb10",
-   "value": 1,
-   "grade": "inferred",
-   "from": "odsy binary analysis of the shipped display driver"
-  },
-  {
-   "unit": "display",
-   "kind": "enum_value",
-   "name": "mode_table.pixel_format.rgb8",
-   "value": 2,
-   "grade": "inferred",
-   "from": "odsy binary analysis of the shipped display driver"
-  },
-  {
-   "unit": "display",
-   "kind": "enum_value",
-   "name": "mode_table.pixel_format.rgb5",
+   "name": "mode_table.pixel_format.ci12_b",
    "value": 3,
    "grade": "inferred",
    "from": "odsy binary analysis of the shipped display driver"
@@ -1119,16 +1094,72 @@
   {
    "unit": "display",
    "kind": "enum_value",
-   "name": "mode_table.pixel_format.rgb4",
-   "value": 4,
+   "name": "mode_table.pixel_format.rgb12",
+   "value": 6,
    "grade": "inferred",
    "from": "odsy binary analysis of the shipped display driver"
   },
   {
    "unit": "display",
    "kind": "enum_value",
-   "name": "mode_table.pixel_format.rgb10_alt",
-   "value": 6,
+   "name": "mode_table.pixel_format.ci12_c",
+   "value": 7,
+   "grade": "inferred",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "mode_table.pixel_format.ci8_b",
+   "value": 8,
+   "grade": "inferred",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "mode_table.pixel_format.rgb10",
+   "value": 9,
+   "grade": "inferred",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "mode_table.pixel_format.rgb8",
+   "value": 10,
+   "grade": "inferred",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "mode_table.pixel_format.rgb5",
+   "value": 11,
+   "grade": "inferred",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "mode_table.pixel_format.rgb4",
+   "value": 12,
+   "grade": "inferred",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "mode_table.pixel_format.ci12_a",
+   "value": 14,
+   "grade": "inferred",
+   "from": "odsy binary analysis of the shipped display driver"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "mode_table.pixel_format.ci8_a",
+   "value": 15,
    "grade": "inferred",
    "from": "odsy binary analysis of the shipped display driver"
   },

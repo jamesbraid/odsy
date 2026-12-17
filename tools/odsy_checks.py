@@ -81,7 +81,7 @@ def check_prose_vectors(rep, header, vecs):
 
 MODE_ROW_RE = re.compile(
     r'^\s*\*\s+(\d+)\s+(\d)\s+(0x[0-9a-f]+|-)\s+(0x[0-9a-f]+|-)\s+'
-    r'(0x[0-9a-f]+)(?:/([0-9a-f]+))?\s+(\d)\s+(0x[0-9a-f]+)\s+(\d)\s*$', re.M)
+    r'(0x[0-9a-f]+)(?:/([0-9a-f]+))?\s+(0x[0-9a-f]+)\s+(0x[0-9a-f]+)\s+(\d)\s*$', re.M)
 
 
 def check_vector_prose(rep, header, vecs):
@@ -93,7 +93,7 @@ def check_vector_prose(rep, header, vecs):
         a, b = m.group(3), m.group(4)
         lay_a = int(m.group(5), 16)
         lay_b = int('0x' + m.group(6), 16) if m.group(6) else lay_a
-        rec = dict(layout=lay_a, pixel_format=int(m.group(7)),
+        rec = dict(layout=lay_a, pixel_format=int(m.group(7), 16),
                    cmap_group=int(m.group(8), 16), low_code=int(m.group(9)))
         if a != '-':
             rows[int(a, 16)] = rec

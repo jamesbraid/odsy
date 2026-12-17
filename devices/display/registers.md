@@ -1,7 +1,7 @@
 <!-- generated from devices/display/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 4cc29ae5ce9f42cc9b5a6f5020f55ac0a52f4dace414858d2758b1deb2a71c60 -->
+<!-- input sha256 d72a44a77fe94e2e98365265374a3eff2688138a35d63f139fe22865f430fe1b -->
 
 # VPro (Odyssey) display registers (publish-safe subset)
 
@@ -157,17 +157,18 @@ unknown.
 
 Cursor image block A, 128 words. A 32 by 32 cursor at 4 bits a pixel is
 512 bytes, which is this block. Each pixel indexes the cursor colour
-table; index 15 has no entry and inverts the pixel under the cursor. The
-stored image is the bitmap with its two middle nibble columns swapped
-and mirrored. The shipped driver names this block the glyph plane and
-block B the alpha plane.
+table; index 15 has no entry and what it shows is unknown. Pixel i of a
+row, from the left, is nibble i mod 8 of word i div 8, from bit 0; a
+hex dump of the words looks mirrored. The shipped driver names this
+block the glyph plane and block B the alpha plane.
 
 Array of 128 registers, stride 1.
 
 ### Register `cursor_pos`
 
 Cursor position word: the cursor x minus the hotspot x in the high half
-and y minus the hotspot y in the low half. The kernel sends it as a
+and y minus the hotspot y in the low half (read as signed 16-bit values:
+inferred). The kernel sends it as a
 display-FIFO record of type 3 when bit 2 of the cursor control word is
 clear and type 7 when it is set (display.md, cursor). Whether a type 7
 update takes effect at once or at the next frame is unknown.
@@ -192,6 +193,8 @@ so the grades are the reading's own:
 - Bit 2: set only for the X module's built-in crosshair cursor, and then the
   kernel tags its position records with header bit 30 (usage established;
   that it selects a hardware crosshair is inferred).
+- Bit 3: no shipped writer sets it and the kernel's timing load clears it
+  (meaning unknown; field-sequential enable is a name guess).
 - Bit 4: set when one X screen spans two display channels. Hardware meaning
   unknown.
 - Bit 5: marks the cursor on the second display channel (meaning inferred).
@@ -430,10 +433,13 @@ the shipped tables (the upper bound is unknown). Type-7 (retrace-
 synchronised) FIFO writes. Ids below 32 are the window ids that double-
 buffer; bit 30 of the caller's mode is a software buffer flag the kernel
 strips before the write. For ids below 32 the colour-map group is bits
-8:4, for ids from 32 up it is bits 7:3. Every colour-index mode seen has
-pixel_format 0, 3, 6 or 7 (not a channel width); across the TrueColor
-modes the codes below are established as values and their mapping to
-depth is inferred from which visual each table row serves. Colour-map
+8:4, for ids from 32 up it is bits 7:3. Bits 12:9 are a four-bit display
+format: 0xc, 0xb, 0xa, 0x9 and 0x6 are RGB at 4, 5, 8, 10 and 12 bits a
+channel, 0xf and 0x8 are 8-bit colour index and 0xe, 0x3 and 0x7 12-bit
+colour index. The codes are established as values and their mapping to
+width is inferred from which visual each table row serves. Bits 24:13
+are four 3-bit groups placing the colour in the board pixel (inferred).
+Colour-map
 group 26 appears on every TrueColor mode and is read as the gamma map. A
 published driver sets two bits among 31:25 (bits 31 and 28) in the one
 word it writes to all entries; no shipped mode word has either set and
@@ -444,9 +450,8 @@ Array of 37 registers, stride 1.
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 31:25 | `top` | unknown |  | odsy binary analysis of the shipped display driver |  |
-| 24 | `bit24` | unknown |  | odsy binary analysis of the shipped display driver |  |
-| 23:12 | `layout` | unknown |  | odsy binary analysis of the shipped display driver |  |
-| 11:9 | `pixel_format` | inferred | rgb10=1, rgb8=2, rgb5=3, rgb4=4, rgb10_alt=6 | odsy binary analysis of the shipped display driver |  |
+| 24:13 | `layout` | inferred |  | odsy binary analysis of the shipped display driver |  |
+| 12:9 | `pixel_format` | inferred | ci12_b=3, rgb12=6, ci12_c=7, ci8_b=8, rgb10=9, rgb8=10, rgb5=11, rgb4=12, ci12_a=14, ci8_a=15 | odsy binary analysis of the shipped display driver |  |
 | 8:4 | `cmap_group` | established | gamma=26 | odsy binary analysis of the shipped display driver |  |
 | 3:0 | `low_code` | unknown |  | odsy binary analysis of the shipped display driver |  |
 
@@ -471,9 +476,9 @@ A vector is a value recorded from a source. An example only shows the layout.
 |---|---|---|---|
 | `cmap` | 0x3ff80000 | example | r=1023, g=512, b=0, top=0 |
 | `cursor_pos` | 0x640032 | example | x=100, y=50 |
-| `mode_table` | 0x4b59a6 | vector | low_code=6, cmap_group=26, pixel_format=4, layout=1205 |
-| `mode_table` | 0x4b5f00 | vector | low_code=0, cmap_group=16, pixel_format=7, layout=1205 |
-| `mode_table` | 0x5213a6 | vector | low_code=6, cmap_group=26, pixel_format=1, layout=1313 |
-| `mode_table` | 0x521590 | vector | low_code=0, cmap_group=25, pixel_format=2, layout=1313 |
-| `mode_table` | 0x600da6 | vector | low_code=6, cmap_group=26, pixel_format=6, layout=1536 |
-| `mode_table` | 0x9659a7 | vector | low_code=7, cmap_group=26, pixel_format=4, layout=2405 |
+| `mode_table` | 0x4b59a6 | vector | low_code=6, cmap_group=26, pixel_format=12, layout=602 |
+| `mode_table` | 0x4b5f00 | vector | low_code=0, cmap_group=16, pixel_format=15, layout=602 |
+| `mode_table` | 0x5213a6 | vector | low_code=6, cmap_group=26, pixel_format=9, layout=656 |
+| `mode_table` | 0x521590 | vector | low_code=0, cmap_group=25, pixel_format=10, layout=656 |
+| `mode_table` | 0x600da6 | vector | low_code=6, cmap_group=26, pixel_format=6, layout=768 |
+| `mode_table` | 0x9659a7 | vector | low_code=7, cmap_group=26, pixel_format=12, layout=1202 |

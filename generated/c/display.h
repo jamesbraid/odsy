@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 4cc29ae5ce9f42cc9b5a6f5020f55ac0a52f4dace414858d2758b1deb2a71c60 */
+/* input sha256 d72a44a77fe94e2e98365265374a3eff2688138a35d63f139fe22865f430fe1b */
 /* VPro (Odyssey) display registers (publish-safe subset) */
 #ifndef DISPLAY_GEN_H
 #define DISPLAY_GEN_H
@@ -145,10 +145,10 @@
 /*
  * Cursor image block A, 128 words. A 32 by 32 cursor at 4 bits a pixel is
  * 512 bytes, which is this block. Each pixel indexes the cursor colour
- * table; index 15 has no entry and inverts the pixel under the cursor. The
- * stored image is the bitmap with its two middle nibble columns swapped
- * and mirrored. The shipped driver names this block the glyph plane and
- * block B the alpha plane.
+ * table; index 15 has no entry and what it shows is unknown. Pixel i of a
+ * row, from the left, is nibble i mod 8 of word i div 8, from bit 0; a
+ * hex dump of the words looks mirrored. The shipped driver names this
+ * block the glyph plane and block B the alpha plane.
  */
 /* cursor_image_a: w32, space display_regs, reset unknown; odsy binary analysis
  * of the shipped display driver */
@@ -158,7 +158,8 @@
 
 /*
  * Cursor position word: the cursor x minus the hotspot x in the high half
- * and y minus the hotspot y in the low half. The kernel sends it as a
+ * and y minus the hotspot y in the low half (read as signed 16-bit values:
+ * inferred). The kernel sends it as a
  * display-FIFO record of type 3 when bit 2 of the cursor control word is
  * clear and type 7 when it is set (display.md, cursor). Whether a type 7
  * update takes effect at once or at the next frame is unknown.
@@ -187,6 +188,8 @@
  * - Bit 2: set only for the X module's built-in crosshair cursor, and then the
  *   kernel tags its position records with header bit 30 (usage established;
  *   that it selects a hardware crosshair is inferred).
+ * - Bit 3: no shipped writer sets it and the kernel's timing load clears it
+ *   (meaning unknown; field-sequential enable is a name guess).
  * - Bit 4: set when one X screen spans two display channels. Hardware meaning
  *   unknown.
  * - Bit 5: marks the cursor on the second display channel (meaning inferred).
@@ -554,10 +557,13 @@
  * synchronised) FIFO writes. Ids below 32 are the window ids that double-
  * buffer; bit 30 of the caller's mode is a software buffer flag the kernel
  * strips before the write. For ids below 32 the colour-map group is bits
- * 8:4, for ids from 32 up it is bits 7:3. Every colour-index mode seen has
- * pixel_format 0, 3, 6 or 7 (not a channel width); across the TrueColor
- * modes the codes below are established as values and their mapping to
- * depth is inferred from which visual each table row serves. Colour-map
+ * 8:4, for ids from 32 up it is bits 7:3. Bits 12:9 are a four-bit display
+ * format: 0xc, 0xb, 0xa, 0x9 and 0x6 are RGB at 4, 5, 8, 10 and 12 bits a
+ * channel, 0xf and 0x8 are 8-bit colour index and 0xe, 0x3 and 0x7 12-bit
+ * colour index. The codes are established as values and their mapping to
+ * width is inferred from which visual each table row serves. Bits 24:13
+ * are four 3-bit groups placing the colour in the board pixel (inferred).
+ * Colour-map
  * group 26 appears on every TrueColor mode and is read as the gamma map. A
  * published driver sets two bits among 31:25 (bits 31 and 28) in the one
  * word it writes to all entries; no shipped mode word has either set and
@@ -571,20 +577,22 @@
 #define DISPLAY_MODE_TABLE_TOP_SHIFT                 25 /* unknown */
 #define DISPLAY_MODE_TABLE_TOP_MASK                  0x7fu
 #define DISPLAY_MODE_TABLE_TOP_INPLACE (DISPLAY_MODE_TABLE_TOP_MASK << DISPLAY_MODE_TABLE_TOP_SHIFT)
-#define DISPLAY_MODE_TABLE_BIT24_SHIFT               24 /* unknown */
-#define DISPLAY_MODE_TABLE_BIT24_MASK                0x1u
-#define DISPLAY_MODE_TABLE_BIT24_INPLACE (DISPLAY_MODE_TABLE_BIT24_MASK << DISPLAY_MODE_TABLE_BIT24_SHIFT)
-#define DISPLAY_MODE_TABLE_LAYOUT_SHIFT              12 /* unknown */
+#define DISPLAY_MODE_TABLE_LAYOUT_SHIFT              13 /* inferred */
 #define DISPLAY_MODE_TABLE_LAYOUT_MASK               0xfffu
 #define DISPLAY_MODE_TABLE_LAYOUT_INPLACE (DISPLAY_MODE_TABLE_LAYOUT_MASK << DISPLAY_MODE_TABLE_LAYOUT_SHIFT)
 #define DISPLAY_MODE_TABLE_PIXEL_FORMAT_SHIFT        9 /* inferred */
-#define DISPLAY_MODE_TABLE_PIXEL_FORMAT_MASK         0x7u
+#define DISPLAY_MODE_TABLE_PIXEL_FORMAT_MASK         0xfu
 #define DISPLAY_MODE_TABLE_PIXEL_FORMAT_INPLACE (DISPLAY_MODE_TABLE_PIXEL_FORMAT_MASK << DISPLAY_MODE_TABLE_PIXEL_FORMAT_SHIFT)
-#define DISPLAY_MODE_TABLE_PIXEL_FORMAT_RGB10        1 /* inferred */
-#define DISPLAY_MODE_TABLE_PIXEL_FORMAT_RGB8         2 /* inferred */
-#define DISPLAY_MODE_TABLE_PIXEL_FORMAT_RGB5         3 /* inferred */
-#define DISPLAY_MODE_TABLE_PIXEL_FORMAT_RGB4         4 /* inferred */
-#define DISPLAY_MODE_TABLE_PIXEL_FORMAT_RGB10_ALT    6 /* inferred */
+#define DISPLAY_MODE_TABLE_PIXEL_FORMAT_CI12_B       3 /* inferred */
+#define DISPLAY_MODE_TABLE_PIXEL_FORMAT_RGB12        6 /* inferred */
+#define DISPLAY_MODE_TABLE_PIXEL_FORMAT_CI12_C       7 /* inferred */
+#define DISPLAY_MODE_TABLE_PIXEL_FORMAT_CI8_B        8 /* inferred */
+#define DISPLAY_MODE_TABLE_PIXEL_FORMAT_RGB10        9 /* inferred */
+#define DISPLAY_MODE_TABLE_PIXEL_FORMAT_RGB8         10 /* inferred */
+#define DISPLAY_MODE_TABLE_PIXEL_FORMAT_RGB5         11 /* inferred */
+#define DISPLAY_MODE_TABLE_PIXEL_FORMAT_RGB4         12 /* inferred */
+#define DISPLAY_MODE_TABLE_PIXEL_FORMAT_CI12_A       14 /* inferred */
+#define DISPLAY_MODE_TABLE_PIXEL_FORMAT_CI8_A        15 /* inferred */
 #define DISPLAY_MODE_TABLE_CMAP_GROUP_SHIFT          4 /* established */
 #define DISPLAY_MODE_TABLE_CMAP_GROUP_MASK           0x1fu
 #define DISPLAY_MODE_TABLE_CMAP_GROUP_INPLACE (DISPLAY_MODE_TABLE_CMAP_GROUP_MASK << DISPLAY_MODE_TABLE_CMAP_GROUP_SHIFT)

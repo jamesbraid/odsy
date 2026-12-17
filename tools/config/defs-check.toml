@@ -546,7 +546,7 @@ binds = [
 group = "display"
 label = "cursor control bit assignment"
 doc = "devices/display/README.md"
-regex = 'dual head bit (\d+), second enable bit (\d+), cross-hair bit (\d+), unnamed bit (\d+), enable bit (\d+)'
+regex = 'dual head bit (\d+), field-sequential enable bit (\d+), cross-hair bit (\d+), unnamed bit (\d+), enable bit (\d+)'
 binds = [
   ["F", "DISPLAY.cursor_ctl.dual_head", 1],
   ["F", "DISPLAY.cursor_ctl.field_seq", 2],
@@ -646,7 +646,7 @@ binds = [
 group = "display"
 label = "mode word columns"
 doc = "devices/display/DISPLAY.h"
-regex = 'B mode\s+bits (\d+):(\d+)\s+(\d+):(\d+)\s+(\d+):(\d+)\s+(\d+):(\d+)'
+regex = 'B mode\s+(\d+):(\d+)\s+(\d+):(\d+)\s+(\d+):(\d+)\s+(\d+):(\d+)'
 binds = [
   ["F", "DISPLAY.mode_table.layout", 1, 2],
   ["F", "DISPLAY.mode_table.pixel_format", 3, 4],
@@ -667,13 +667,13 @@ binds = [
 group = "display"
 label = "pixel format codes"
 doc = "devices/display/DISPLAY.h"
-regex = 'MODE_FMT_RGB10\s+(\d+).*?MODE_FMT_RGB8\s+(\d+).*?MODE_FMT_RGB5\s+(\d+).*?MODE_FMT_RGB4\s+(\d+).*?MODE_FMT_RGB10_ALT\s+(\d+)'
+regex = 'MODE_FMT_RGB10\s+(\d+).*?MODE_FMT_RGB8\s+(\d+).*?MODE_FMT_RGB5\s+(\d+).*?MODE_FMT_RGB4\s+(\d+).*?MODE_FMT_RGB12\s+(\d+)'
 binds = [
   ["EN", "DISPLAY.mode_table.pixel_format", "rgb10", 1],
   ["EN", "DISPLAY.mode_table.pixel_format", "rgb8", 2],
   ["EN", "DISPLAY.mode_table.pixel_format", "rgb5", 3],
   ["EN", "DISPLAY.mode_table.pixel_format", "rgb4", 4],
-  ["EN", "DISPLAY.mode_table.pixel_format", "rgb10_alt", 5],
+  ["EN", "DISPLAY.mode_table.pixel_format", "rgb12", 5],
 ]
 
 [[claims]]
