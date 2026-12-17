@@ -215,7 +215,7 @@ BOARD_INTR_DEST_HI = { value = 0x34, grade = "established" }
 BOARD_INTR_DEST_LO = { value = 0x3c, grade = "established" }
 BOARD_INTR_HEADER = { value = 0x105c, grade = "inferred" }
 BOARD_INTR_VECTOR = { value = 0x1054, grade = "established" }
-BOARD_LEVELS_STRAPS = { value = 0x106c, grade = "established" }
+BOARD_LEVELS_STRAPS = { value = 0x106c, grade = "established", doc = "offset and loads read from code; FIFO levels in bits 15:0, strap byte in bits 31:24; the hardware name of the register is unknown" }
 BOARD_MASTER_ID_A = { value = 0x4014, grade = "established" }
 BOARD_MASTER_ID_B = { value = 0x4044, grade = "established" }
 BOARD_REQ_TIMEOUT = { value = 0x2c, grade = "established" }
@@ -225,7 +225,7 @@ BOARD_SCAN_ADDR_HI = { value = 0x109c, grade = "established", doc = "label only"
 BOARD_SCAN_ADDR_LO = { value = 0x10a4, grade = "established", doc = "label only" }
 BOARD_SCAN_CONFIG = { value = 0x108c, grade = "established", doc = "label only" }
 BOARD_SCAN_GO = { value = 0x10ac, grade = "established", doc = "label only" }
-BOARD_SDRAM_CONFIG = { value = 0x1004, grade = "established" }
+BOARD_SDRAM_CONFIG = { value = 0x1004, grade = "established", doc = "offset and the reset routine stores read from code; the SDRAM-controller role is inferred" }
 BOARD_SHADOW_ADDR_HI = { value = 0x4034, grade = "established" }
 BOARD_SHADOW_ADDR_LO = { value = 0x403c, grade = "established" }
 BOARD_STARTUP_PROBE_POS = { value = 0x201594, grade = "established" }

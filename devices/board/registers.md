@@ -1,7 +1,7 @@
 <!-- generated from devices/board/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 159ae9b1d5693f21a3c1569bc4bdc2005b705af1e4ec1c56b7a6c77c01dd805f -->
+<!-- input sha256 1d2ef51800c5e2aab4031c7c48fc005d9be51ca8fba99aa901d0072567d86d79 -->
 
 # VPro (Odyssey) graphics board: widget identity, board
 
@@ -148,7 +148,7 @@ One interrupt header group (ten bits, held in a 16-bit view), as the kernel buil
 | `BOARD_INTR_DEST_LO` | 0x3c | established | odsy binary analysis of the shipped kernel board routines |  |
 | `BOARD_INTR_HEADER` | 0x105c | inferred | odsy binary analysis of the shipped kernel board routines |  |
 | `BOARD_INTR_VECTOR` | 0x1054 | established | odsy binary analysis of the shipped kernel board routines |  |
-| `BOARD_LEVELS_STRAPS` | 0x106c | established | odsy binary analysis of the shipped kernel board routines |  |
+| `BOARD_LEVELS_STRAPS` | 0x106c | established | odsy binary analysis of the shipped kernel board routines | offset and loads read from code; FIFO levels in bits 15:0, strap byte in bits 31:24; the hardware name of the register is unknown |
 | `BOARD_MASTER_ID_A` | 0x4014 | established | odsy binary analysis of the shipped kernel board routines |  |
 | `BOARD_MASTER_ID_B` | 0x4044 | established | odsy binary analysis of the shipped kernel board routines |  |
 | `BOARD_REQ_TIMEOUT` | 0x2c | established | odsy binary analysis of the shipped kernel board routines |  |
@@ -158,7 +158,7 @@ One interrupt header group (ten bits, held in a 16-bit view), as the kernel buil
 | `BOARD_SCAN_ADDR_LO` | 0x10a4 | established | odsy binary analysis of the shipped kernel board routines | label only |
 | `BOARD_SCAN_CONFIG` | 0x108c | established | odsy binary analysis of the shipped kernel board routines | label only |
 | `BOARD_SCAN_GO` | 0x10ac | established | odsy binary analysis of the shipped kernel board routines | label only |
-| `BOARD_SDRAM_CONFIG` | 0x1004 | established | odsy binary analysis of the shipped kernel board routines |  |
+| `BOARD_SDRAM_CONFIG` | 0x1004 | established | odsy binary analysis of the shipped kernel board routines | offset and the reset routine stores read from code; the SDRAM-controller role is inferred |
 | `BOARD_SHADOW_ADDR_HI` | 0x4034 | established | odsy binary analysis of the shipped kernel board routines |  |
 | `BOARD_SHADOW_ADDR_LO` | 0x403c | established | odsy binary analysis of the shipped kernel board routines |  |
 | `BOARD_STARTUP_PROBE_POS` | 0x201594 | established | odsy binary analysis of the shipped kernel board routines |  |
