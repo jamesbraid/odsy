@@ -300,6 +300,15 @@ dimension from the 1D, 2D and 3D enables) and line 753 (texture generation on).
   texture generation (`ody_program.s`, line 1139). **established** from the fields of records 40 to 50: record 40 carries only `d0` 1 (bit 44, a fire of the operand already latched), 41 to 45 are idle, the end mark 1 is at 46, 47 to 49 are idle
   and word field 5 is the only output, at record 50 (`s1` 0x80, no `d2` code); nothing else in the routine is set. The delay slots are 47 to 50. **inferred:** it issues no product of its own and fires the product the clip routine before it latched (plane A), outputting that result as word 5,
   the place 12 and 26 also give plane A's result, because the texture-generation routines appended after it (51 to 123) produce the texture coordinates.
+- **`278`** (routine; file offset 0xd08 of `buzz_xform.bin`; records 278 to 302 identical in the kernel copy). **established** that the clip push selects it: `odsyClipPush` (`odsy_clip.o`) sends `0x31008140`, `0x9000bda2`, then the bare state word `0x90008116` ([devices/buzz/words.md](../../devices/buzz/words.md)). That opcode 0x116 names this record is **inferred** ([devices/buzz/README.md](../../devices/buzz/README.md), the 0x116 row). **inferred**: a parameter-memory dump of the words the push wrote just before.
+  **established** from the fields: it reads parameter words `ma` 0x140 to 0x14f in records 278 to 293 and 0x1f5 and 0x1f6 in 294 and 295,
+  one a record; from 279 to 296 each record is a lane-mode read of R16 (`a` 1, `r2` 0x10, `r1` alternating 0 and 1), and port P writes R16 (`rb` 0x10, `b` 0) lane x in 280, 282 and every even record to 296 and lane y in the odd records 281 to 297 (`ln` 4 and 5),
+  from the word read two records before. Scalar code 8 (`d1` 8) is set in 280 to 297. The output word field counts 0 to 11 in 286 to 297 (`s1` 0x80, no `d2` code, no header record), then 12 at 298 (the end mark 2, `s1` 0x80), 13 and 14 at 299 and 300
+  (which also carry port V writes of R16, `mc` 0x20, `bx` 4 and 5, `b` 1), 15 at 301 and word field 0 with colour bit 0 set (0x0009) and the last-word bit at 302: that is word 16, so the routine names seventeen words, 0 to 16 (`ucode/buzz_isa.md`, pass 16).
+  The delay slots are 299 to 302. No record sets `ln` 6 or 7, `d0`, `mc` store flags or the colour operation other than 302's.
+  **inferred** that it is a parameter dump, by the pass 13 rules: the output stage takes the scalar result four records before each word record, so word k of 0 to 15 (records 286 to 301) takes the code 8 result at 282 + k, which is parameter word 0x140 + k read at 278 + k, and passes it unchanged;
+  word 16 (302) has no scalar result four records before, and parameter words 0x1f5 and 0x1f6, read at 294 and 295, reach R16 but no later record reads them. The stream carries no `d2` code, so the pairing of word and parameter rests on that timing rule alone.
+  It computes nothing.
 
 ### Lighting routines
 
@@ -1098,23 +1107,14 @@ routine (611 to 656) and a normal transform (694 or 668); otherwise 768 or 920.
 Searched for each number below, in every N32 `usr/gfx/arch/IP30ODSY/libGLcore.so` from IRIX
 6.5.8 to 6.5.29 and on the Octane2 VPro Patches disc (extracted with `instigator extract`), and
 in the 6.5.30m X module and kernel objects: as an `li` or `ori` immediate, as a sequencer word of
-registers 0x20 to 0x3f, and in the program table of each release. None names them. All six sit
+registers 0x20 to 0x3f, and in the program table of each release. None names them. All five sit
 at the same record numbers in every shipped image from 6.5.8 on, so no release's numbering hides
-them. Routine 303, the copy routine, is the only entry in this stretch any host code selects.
+them. Of the entries in this stretch, host code selects 278 (see Clipping routines) and 303, the copy routine.
 
 - **`605`** (routine; file offset 0x1c5c of `buzz_xform.bin`), **established**: a single idle record, the
   fifth slot after end mark 600, that runs straight into entry 606 (sequencer list entry named by
   `AddProgram`). **inferred:** it is the alignment gap before 606, not a routine of its own;
   entering at 605 would cost one idle cycle and then run 606. It is an idle record: a null step that only delays 606 by one cycle.
-- **`278`** (routine; file offset 0xd08 of `buzz_xform.bin`; records 278 to 302 identical in the kernel copy), **inferred**: a parameter-memory dump that no host code in any release searched selects.
-  **established** from the fields: it reads parameter words `ma` 0x140 to 0x14f in records 278 to 293 and 0x1f5 and 0x1f6 in 294 and 295,
-  one a record; from 279 to 296 each record is a lane-mode read of R16 (`a` 1, `r2` 0x10, `r1` alternating 0 and 1), and port P writes R16 (`rb` 0x10, `b` 0) lane x in 280, 282 and every even record to 296 and lane y in the odd records 281 to 297 (`ln` 4 and 5),
-  from the word read two records before. Scalar code 8 (`d1` 8) is set in 280 to 297. The output word field counts 0 to 11 in 286 to 297 (`s1` 0x80, no `d2` code, no header record), then 12 at 298 (the end mark 2, `s1` 0x80), 13 and 14 at 299 and 300
-  (which also carry port V writes of R16, `mc` 0x20, `bx` 4 and 5, `b` 1), 15 at 301 and word field 0 with colour bit 0 set (0x0009) and the last-word bit at 302: that is word 16, so the routine names seventeen words, 0 to 16 (`ucode/buzz_isa.md`, pass 16).
-  The delay slots are 299 to 302. No record sets `ln` 6 or 7, `d0`, `mc` store flags or the colour operation other than 302's.
-  **inferred** that it is a parameter dump, by the pass 13 rules: the output stage takes the scalar result four records before each word record, so word k of 0 to 15 (records 286 to 301) takes the code 8 result at 282 + k, which is parameter word 0x140 + k read at 278 + k, and passes it unchanged;
-  word 16 (302) has no scalar result four records before, and parameter words 0x1f5 and 0x1f6, read at 294 and 295, reach R16 but no later record reads them. The stream carries no `d2` code, so the pairing of word and parameter rests on that timing rule alone.
-  It computes nothing, and no host code selects it (the search above) or writes parameter words 0x140 to 0x14f.
 - **`525`** (routine; file offset 0x189c of `buzz_xform.bin`), **inferred**: a complete
   single-vertex program for position only, which no host code selects (search above). Its inputs are
   the position slot and R0 to R4. It computes the five products of routine 214 (525 to 529), writes
