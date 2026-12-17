@@ -42,8 +42,8 @@ I2C_CONTROL_LINK5 = { value = 0x56, grade = "established", doc = "established (d
 I2C_PORT_ENUM = { value = 0x57, grade = "established", doc = "established (read-only)" }
 I2C_STATUS_LINK4 = { value = 0x58, grade = "established", doc = "established (direction inferred: read-only)" }
 I2C_STATUS_LINK5 = { value = 0x59, grade = "established", doc = "established (direction inferred: read-only)" }
-NIC_0 = { value = 0x5a, grade = "established", doc = "established (direction inferred: read-only), default 0x4b484837" }
-NIC_1 = { value = 0x5b, grade = "established", doc = "established (direction inferred: read-only), default 0x3639" }
+NIC_0 = { value = 0x5a, grade = "established", doc = "established (direction unknown: code 2 reads as read-only, but the X module writes 0x5a), default 0x4b484837" }
+NIC_1 = { value = 0x5b, grade = "established", doc = "established (direction unknown: code 2 reads as read-only, but the X module writes 0x5a), default 0x3639" }
 TILE_F0_X = { value = 0x23, grade = "established", doc = "established (direction inferred: write-only)" }
 TILE_F0_Y = { value = 0x27, grade = "established", doc = "established (direction inferred: write-only)" }
 TILE_F1_X = { value = 0x24, grade = "established", doc = "established (direction inferred: write-only)" }
@@ -89,3 +89,9 @@ VTC_VBLANK_EDGE1 = { value = 0x13, grade = "established", doc = "established (di
 VTC_VID_CNT = { value = 0x0, grade = "established", doc = "established (direction inferred: write-only)" }
 VTC_VSYNC_EDGE0 = { value = 0x17, grade = "established", doc = "established (direction inferred: write-only)" }
 VTC_VSYNC_EDGE1 = { value = 0x18, grade = "established", doc = "established (direction inferred: write-only)" }
+PFD_CONTROL = { value = 0x40, grade = "established", doc = "established (written by the X module's genlock set-up; the test program's table has code 0)" }
+PFD_HI_PATTERN_LO = { value = 0x41, grade = "established", doc = "established (written by the X module's genlock set-up; the test program's table has code 0)" }
+PFD_HI_PATTERN_HI = { value = 0x42, grade = "established", doc = "established (written by the X module's genlock set-up; the test program's table has code 0)" }
+PFD_LO_PATTERN_LO = { value = 0x43, grade = "established", doc = "established (written by the X module's genlock set-up; the test program's table has code 0)" }
+PFD_LO_PATTERN_HI = { value = 0x44, grade = "established", doc = "established (written by the X module's genlock set-up; the test program's table has code 0)" }
+VERTICAL_RESET_CONTROL = { value = 0x50, grade = "established", doc = "established (written by the X module's genlock set-up; the test program's table has code 0)" }

@@ -1,7 +1,7 @@
 // @generated from devices/compositor/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 364b06b75330451af26cae6306529c31ba32067eaced8ef57ffff0fe505d492a
+// input sha256 1dc2ce19d1d3936342583abecec383a4d2510a415d7cde34b7b6901289bc1bd8
 // VPro (Odyssey) compositor chip: register numbers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -45,6 +45,11 @@ pub const I2C_STATUS_LINK4: u32 = 0x58; // established
 pub const I2C_STATUS_LINK5: u32 = 0x59; // established
 pub const NIC_0: u32 = 0x5a; // established
 pub const NIC_1: u32 = 0x5b; // established
+pub const PFD_CONTROL: u32 = 0x40; // established
+pub const PFD_HI_PATTERN_HI: u32 = 0x42; // established
+pub const PFD_HI_PATTERN_LO: u32 = 0x41; // established
+pub const PFD_LO_PATTERN_HI: u32 = 0x44; // established
+pub const PFD_LO_PATTERN_LO: u32 = 0x43; // established
 pub const TILE_F0_X: u32 = 0x23; // established
 pub const TILE_F0_Y: u32 = 0x27; // established
 pub const TILE_F1_X: u32 = 0x24; // established
@@ -55,6 +60,7 @@ pub const TILE_F3_X: u32 = 0x26; // established
 pub const TILE_F3_Y: u32 = 0x2a; // established
 pub const TILE_TILE_SPARE0: u32 = 0x2b; // established
 pub const TILE_TILE_SPARE1: u32 = 0x2c; // established
+pub const VERTICAL_RESET_CONTROL: u32 = 0x50; // established
 pub const VTC_ACT_VID_EDGE0: u32 = 0x10; // established
 pub const VTC_ACT_VID_EDGE1: u32 = 0x11; // established
 pub const VTC_CBLANK_EDGE0: u32 = 0xc; // established

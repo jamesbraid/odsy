@@ -1,7 +1,7 @@
 <!-- generated from devices/compositor/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 364b06b75330451af26cae6306529c31ba32067eaced8ef57ffff0fe505d492a -->
+<!-- input sha256 1dc2ce19d1d3936342583abecec383a4d2510a415d7cde34b7b6901289bc1bd8 -->
 
 # VPro (Odyssey) compositor chip: register numbers
 
@@ -50,8 +50,13 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `I2C_PORT_ENUM` | 0x57 | established | odsy analysis of the compositor diagnostic table in the shipped tools | established (read-only) |
 | `I2C_STATUS_LINK4` | 0x58 | established | odsy analysis of the compositor diagnostic table in the shipped tools | established (direction inferred: read-only) |
 | `I2C_STATUS_LINK5` | 0x59 | established | odsy analysis of the compositor diagnostic table in the shipped tools | established (direction inferred: read-only) |
-| `NIC_0` | 0x5a | established | odsy analysis of the compositor diagnostic table in the shipped tools | established (direction inferred: read-only), default 0x4b484837 |
-| `NIC_1` | 0x5b | established | odsy analysis of the compositor diagnostic table in the shipped tools | established (direction inferred: read-only), default 0x3639 |
+| `NIC_0` | 0x5a | established | odsy analysis of the compositor diagnostic table in the shipped tools | established (direction unknown: code 2 reads as read-only, but the X module writes 0x5a), default 0x4b484837 |
+| `NIC_1` | 0x5b | established | odsy analysis of the compositor diagnostic table in the shipped tools | established (direction unknown: code 2 reads as read-only, but the X module writes 0x5a), default 0x3639 |
+| `PFD_CONTROL` | 0x40 | established | odsy analysis of the compositor diagnostic table in the shipped tools | established (written by the X module's genlock set-up; the test program's table has code 0) |
+| `PFD_HI_PATTERN_HI` | 0x42 | established | odsy analysis of the compositor diagnostic table in the shipped tools | established (written by the X module's genlock set-up; the test program's table has code 0) |
+| `PFD_HI_PATTERN_LO` | 0x41 | established | odsy analysis of the compositor diagnostic table in the shipped tools | established (written by the X module's genlock set-up; the test program's table has code 0) |
+| `PFD_LO_PATTERN_HI` | 0x44 | established | odsy analysis of the compositor diagnostic table in the shipped tools | established (written by the X module's genlock set-up; the test program's table has code 0) |
+| `PFD_LO_PATTERN_LO` | 0x43 | established | odsy analysis of the compositor diagnostic table in the shipped tools | established (written by the X module's genlock set-up; the test program's table has code 0) |
 | `TILE_F0_X` | 0x23 | established | odsy analysis of the compositor diagnostic table in the shipped tools | established (direction inferred: write-only) |
 | `TILE_F0_Y` | 0x27 | established | odsy analysis of the compositor diagnostic table in the shipped tools | established (direction inferred: write-only) |
 | `TILE_F1_X` | 0x24 | established | odsy analysis of the compositor diagnostic table in the shipped tools | established (direction inferred: write-only) |
@@ -62,6 +67,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `TILE_F3_Y` | 0x2a | established | odsy analysis of the compositor diagnostic table in the shipped tools | established (direction inferred: write-only) |
 | `TILE_TILE_SPARE0` | 0x2b | established | odsy analysis of the compositor diagnostic table in the shipped tools | established (direction inferred: write-only) |
 | `TILE_TILE_SPARE1` | 0x2c | established | odsy analysis of the compositor diagnostic table in the shipped tools | established (direction inferred: write-only) |
+| `VERTICAL_RESET_CONTROL` | 0x50 | established | odsy analysis of the compositor diagnostic table in the shipped tools | established (written by the X module's genlock set-up; the test program's table has code 0) |
 | `VTC_ACT_VID_EDGE0` | 0x10 | established | odsy analysis of the compositor diagnostic table in the shipped tools | established (direction inferred: write-only) |
 | `VTC_ACT_VID_EDGE1` | 0x11 | established | odsy analysis of the compositor diagnostic table in the shipped tools | established (direction inferred: write-only) |
 | `VTC_CBLANK_EDGE0` | 0xc | established | odsy analysis of the compositor diagnostic table in the shipped tools | established (direction inferred: write-only) |

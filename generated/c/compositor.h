@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 364b06b75330451af26cae6306529c31ba32067eaced8ef57ffff0fe505d492a */
+/* input sha256 1dc2ce19d1d3936342583abecec383a4d2510a415d7cde34b7b6901289bc1bd8 */
 /* VPro (Odyssey) compositor chip: register numbers */
 #ifndef CCX_GEN_H
 #define CCX_GEN_H
@@ -48,6 +48,11 @@
 #define CCX_I2C_STATUS_LINK5                         0x59u /* established */
 #define CCX_NIC_0                                    0x5au /* established */
 #define CCX_NIC_1                                    0x5bu /* established */
+#define CCX_PFD_CONTROL                              0x40u /* established */
+#define CCX_PFD_HI_PATTERN_HI                        0x42u /* established */
+#define CCX_PFD_HI_PATTERN_LO                        0x41u /* established */
+#define CCX_PFD_LO_PATTERN_HI                        0x44u /* established */
+#define CCX_PFD_LO_PATTERN_LO                        0x43u /* established */
 #define CCX_TILE_F0_X                                0x23u /* established */
 #define CCX_TILE_F0_Y                                0x27u /* established */
 #define CCX_TILE_F1_X                                0x24u /* established */
@@ -58,6 +63,7 @@
 #define CCX_TILE_F3_Y                                0x2au /* established */
 #define CCX_TILE_TILE_SPARE0                         0x2bu /* established */
 #define CCX_TILE_TILE_SPARE1                         0x2cu /* established */
+#define CCX_VERTICAL_RESET_CONTROL                   0x50u /* established */
 #define CCX_VTC_ACT_VID_EDGE0                        0x10u /* established */
 #define CCX_VTC_ACT_VID_EDGE1                        0x11u /* established */
 #define CCX_VTC_CBLANK_EDGE0                         0xcu /* established */

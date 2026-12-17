@@ -2,7 +2,7 @@
 <!-- generated from devices/compositor/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 364b06b75330451af26cae6306529c31ba32067eaced8ef57ffff0fe505d492a -->
+<!-- input sha256 1dc2ce19d1d3936342583abecec383a4d2510a415d7cde34b7b6901289bc1bd8 -->
 <genxml unit="compositor" prefix="CCX" title="VPro (Odyssey) compositor chip: register numbers" from="odsy analysis of the compositor diagnostic table in the shipped tools">
   <constant name="ATPG_FIRST_PIXEL" value="0x5c" grade="established"/>
   <constant name="ATPG_OP_MODE" value="0x5d" grade="established"/>
@@ -42,6 +42,11 @@
   <constant name="I2C_STATUS_LINK5" value="0x59" grade="established"/>
   <constant name="NIC_0" value="0x5a" grade="established"/>
   <constant name="NIC_1" value="0x5b" grade="established"/>
+  <constant name="PFD_CONTROL" value="0x40" grade="established"/>
+  <constant name="PFD_HI_PATTERN_HI" value="0x42" grade="established"/>
+  <constant name="PFD_HI_PATTERN_LO" value="0x41" grade="established"/>
+  <constant name="PFD_LO_PATTERN_HI" value="0x44" grade="established"/>
+  <constant name="PFD_LO_PATTERN_LO" value="0x43" grade="established"/>
   <constant name="TILE_F0_X" value="0x23" grade="established"/>
   <constant name="TILE_F0_Y" value="0x27" grade="established"/>
   <constant name="TILE_F1_X" value="0x24" grade="established"/>
@@ -52,6 +57,7 @@
   <constant name="TILE_F3_Y" value="0x2a" grade="established"/>
   <constant name="TILE_TILE_SPARE0" value="0x2b" grade="established"/>
   <constant name="TILE_TILE_SPARE1" value="0x2c" grade="established"/>
+  <constant name="VERTICAL_RESET_CONTROL" value="0x50" grade="established"/>
   <constant name="VTC_ACT_VID_EDGE0" value="0x10" grade="established"/>
   <constant name="VTC_ACT_VID_EDGE1" value="0x11" grade="established"/>
   <constant name="VTC_CBLANK_EDGE0" value="0xc" grade="established"/>
