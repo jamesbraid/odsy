@@ -41,7 +41,7 @@ Tier 1, local reads:
 7. 24-bit accumulation and 12-bit visuals: done (display notes, "Which visuals a board offers"); the second scaled copy has no reader in `Xsgi` or the module and is labelled unknown (2026-11-11).
 9. Frame-buffer start address: trace the attach-path stores, then run `odsyConfigFb` under the shim.
 10. Pbuffer size cap: size code done (depth index of the pixel-format record); run the 1280 x 1024 request under the shim.
-11. Board attach order: crossbar enumeration in `kernel.o` and the X module's board scan.
+11. Board attach order: kernel side done (`devices/board/README.md`, "Board numbering"); the X module's board scan remains.
 12. Image path header codes: the 80-byte request builder of `odsyDrawImageDMA`.
 13. Display-mode bits 31:25: route 1 done for 6.5.8 and 6.5.14 (no release assigns them); only published output and the silicon test remain.
 15. Line-table encoding: event operands and the stereo and interlaced line types; the split and the frame rate are done (display notes).

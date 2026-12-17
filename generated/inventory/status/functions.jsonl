@@ -53047,7 +53047,7 @@
 {"doc":"devices/board/README.md#board-memory-and-board-configuration","grade":"named-only","row":53046,"section":"Board memory and board configuration","state":"To do"}
 {"doc":"devices/pbj/README.md#behaviour-checklist","grade":"located","row":53047,"section":"Behaviour checklist","state":"Partial"}
 {"doc":"devices/board/README.md#the-board-revision-word-at-board-0x04","grade":"named-only","row":53048,"section":"The board revision word at board +0x04","state":"To do"}
-{"doc":"devices/board/interrupts-fifo-reset.md#taking-the-board-back-after-a-crash-or-a-lost-manager","grade":"located","row":53049,"section":"Taking the board back after a crash or a lost manager","state":"Partial"}
+{"doc":"devices/board/README.md#how-the-ip35-prom-labels-the-strap-fields","grade":"located","row":53049,"section":"How the IP35 PROM labels the strap fields","state":"Partial"}
 {"doc":"software/kernel/diag-messages.md#hardware-facing-messages","grade":"named-only","row":53050,"section":"Hardware-facing messages","state":"To do"}
 {"doc":"devices/board/interrupts-fifo-reset.md#taking-the-board-back-after-a-crash-or-a-lost-manager","grade":"located","row":53051,"section":"Taking the board back after a crash or a lost manager","state":"Partial"}
 {"doc":"software/kernel/driver-functions.md#kernel-driver-functions-one-entry-each","grade":"named-only","row":53052,"section":"Kernel driver functions, one entry each","state":"To do"}
@@ -53559,7 +53559,7 @@
 {"doc":"devices/board/README.md#board-memory-and-board-configuration","grade":"named-only","row":53558,"section":"Board memory and board configuration","state":"To do"}
 {"doc":"devices/pbj/README.md#behaviour-checklist","grade":"located","row":53559,"section":"Behaviour checklist","state":"Partial"}
 {"doc":"devices/board/README.md#the-board-revision-word-at-board-0x04","grade":"named-only","row":53560,"section":"The board revision word at board +0x04","state":"To do"}
-{"doc":"devices/board/interrupts-fifo-reset.md#taking-the-board-back-after-a-crash-or-a-lost-manager","grade":"located","row":53561,"section":"Taking the board back after a crash or a lost manager","state":"Partial"}
+{"doc":"devices/board/README.md#how-the-ip35-prom-labels-the-strap-fields","grade":"located","row":53561,"section":"How the IP35 PROM labels the strap fields","state":"Partial"}
 {"doc":"software/kernel/diag-messages.md#hardware-facing-messages","grade":"named-only","row":53562,"section":"Hardware-facing messages","state":"To do"}
 {"doc":"devices/board/interrupts-fifo-reset.md#taking-the-board-back-after-a-crash-or-a-lost-manager","grade":"located","row":53563,"section":"Taking the board back after a crash or a lost manager","state":"Partial"}
 {"doc":"software/kernel/driver-functions.md#kernel-driver-functions-one-entry-each","grade":"named-only","row":53564,"section":"Kernel driver functions, one entry each","state":"To do"}
