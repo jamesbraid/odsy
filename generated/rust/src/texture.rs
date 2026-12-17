@@ -1,13 +1,13 @@
 // @generated from devices/texture/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 c1096d49d79c23ac53714ba33c3073d45114e771ac64fa6cf435b63df5e3ba7e
+// input sha256 ccd0a8fef9a48edc7978be419ffee5166825fab89e018cddf70a89838476cf71
 // VPro (Odyssey) "Buzz" texture state: environment,
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
 #![cfg_attr(rustfmt, rustfmt_skip)]
 
-/// Texture class (the "class" columns above): the component set the environment sees, a 3-bit value stored in the sampler word bits 25:23 (generated/c/bu (established)
+/// Texture class (the "Class" column of the format table in texture-formats.md): the component set the environment sees, a 3-bit value stored in the samp (established)
 pub mod class {
     pub const WIDTH: u32 = 32;
     pub mod value { // bits 2:0, established
@@ -539,7 +539,7 @@ pub mod mode_w0 {
         }
     }
 }
-/// detail_level is the detail level as a positive count, min(-level, 15): the field is five bits wide but the library never sends more than 15. detail_mo (unknown)
+/// Operands 1, 2 and 3 (S, T, R). established as widths and as the values written. max_clamp bits 16:0, whole texels: trunc(2^n * clamp), n the level siz (unknown)
 pub mod mode_w1 {
     pub const WIDTH: u32 = 32;
     pub mod top { // bits 31:24, unknown
@@ -749,7 +749,7 @@ pub mod mode_w6 {
         }
     }
 }
-/// Code 3 is never sent (the allocator's table does accept element sizes of 16 and 32 bytes, codes 3 and 4, but no format row uses them). Offset code (le (established)
+/// Offset code (level descriptor word 1 bits 28:26, generated/c/buzz.h TEXTURE_LEVEL_DESCRIPTOR_1.offset_code). Two writers: the on-board mipmap builder  (established)
 pub mod offcode {
     pub const WIDTH: u32 = 32;
     pub mod value { // bits 2:0, established

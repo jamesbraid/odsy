@@ -1,7 +1,7 @@
 """generated from devices/texture/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 c1096d49d79c23ac53714ba33c3073d45114e771ac64fa6cf435b63df5e3ba7e
+input sha256 ccd0a8fef9a48edc7978be419ffee5166825fab89e018cddf70a89838476cf71
 VPro (Odyssey) "Buzz" texture state: environment,"""
 
 UNIT = 'texture'

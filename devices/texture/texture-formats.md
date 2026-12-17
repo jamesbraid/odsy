@@ -232,7 +232,7 @@ No table in libGLcore, the kernel driver or the X module maps an index to a boar
 
 ## Source codes for textures kept at 12 bits a component
 
-Software expectation, observed from a model guest probe that uploaded distinct values for every internal format, source format and type (IRIX 6.5.30 libGLcore), and from one demo photograph; no board image settles it.
+Software expectation, seen in a model guest probe that uploaded distinct values for every internal format, source format and type (IRIX 6.5.30 libGLcore), and from one demo photograph; no board image settles it.
 
 - The library sends 12-bit textures, the default internal formats included, with source codes in the `0x6_` row: `0x62` luminance, `0x68` luminance then alpha, `0x69` R, G, B, `0x6b` R, G, B, A and `0x6c` A, B, G, R (the GL_ABGR_EXT source). The code names the components in the source's own order. The 8-bit GL_ABGR_EXT source is `0x4c`, bytes A, B, G, R, the same code the X server sends. 8-bit luminance sources use `0x42` and `0x48`.
 - In a DMA header, word 7 bits 18:16 then give one byte or one big-endian 16-bit word to a component.

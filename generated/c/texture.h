@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 c1096d49d79c23ac53714ba33c3073d45114e771ac64fa6cf435b63df5e3ba7e */
+/* input sha256 ccd0a8fef9a48edc7978be419ffee5166825fab89e018cddf70a89838476cf71 */
 /* VPro (Odyssey) "Buzz" texture state: environment, */
 #ifndef TEX_GEN_H
 #define TEX_GEN_H
@@ -11,7 +11,8 @@
 
 
 /*
- * Texture class (the "class" columns above): the component set the
+ * Texture class (the "Class" column of the format table in texture-formats.md):
+ * the component set the
  * environment sees, a 3-bit value stored in the sampler word bits 25:23
  * (generated/c/buzz.h SAMPLER.activation, which that file leaves as an
  * unexplained 3-bit value; this file gives its source). The library
@@ -82,9 +83,9 @@
  *
  * Words 1 and 2 are the environment colour, four unsigned 12-bit
  * channels. The conversion from a float x is the same as for the border
- * colour (section 3): 0 for x <= 0, otherwise trunc(x * 4096) clamped to
+ * colour (MODE_W5): 0 for x <= 0, otherwise trunc(x * 4096) clamped to
  * 4095. established as the width and conversion. The channel order is
- * inferred: the notes say the words are packed like the border colour
+ * inferred: texture-state.md says the words are packed like the border colour
  * (red high, green low in word 1; blue high, alpha low in word 2) and do
  * not read the order out of the store separately. Bits 31:24 of each
  * word: unknown (the setter's stores of the colour never name them).
@@ -141,7 +142,7 @@
  * The write coverage of the level descriptor words (the bits the library
  * writes in word 1 are the format index 25:20, size code 31:30, pitch
  * 11:0 and, from two internal paths only, the offset code 28:26) is
- * in generated/c/buzz.h and the offset code is in section 6. Word 1 bit 29
+ * in generated/c/buzz.h and the offset code is in OFFCODE. Word 1 bit 29
  * and bits 19:12 are established as never written by the three routines
  * that store level words, and inferred never written by any library
  * code. What the board does with them, or with a descriptor past entry
@@ -233,6 +234,12 @@
  * leaves them as they were, so they keep stale values and matter only while
  * word 4 carries magnification code 2, 3 or 4. Established as library writes;
  * that the board reads the detail size from them is inferred.
+ *
+ * detail_level (bits 29:25) is the detail level as a positive count,
+ * min(-level, 15): the field is five bits wide but the library never sends
+ * more than 15. detail_modulate (bit 31) is 1 for the modulate detail
+ * function and 0 for add. Detail texture entries sit at the top of the level
+ * table (texture-state.md, "Detail size and entries").
  */
 /* word MODE_W0: 32 bits; odsy binary analysis of the shipped GL library texture
  * routines */
@@ -263,11 +270,6 @@
 #define TEX_MODE_W0_LOG2_R_INPLACE (TEX_MODE_W0_LOG2_R_MASK << TEX_MODE_W0_LOG2_R_SHIFT)
 
 /*
- * detail_level is the detail level as a positive count, min(-level, 15):
- * the field is five bits wide but the library never sends more than 15.
- * detail_modulate is 1 for the modulate detail function and 0 for add.
- * Detail texture entries sit at the top of the level table (section 5).
- *
  * Operands 1, 2 and 3 (S, T, R). established as widths and as the values
  * written.
  *   max_clamp  bits 16:0, whole texels: trunc(2^n * clamp), n the level
@@ -340,7 +342,7 @@
  * Operands 5 and 6: the border colour, four unsigned 12-bit channels,
  * red in operand 5 bits 23:12, green in operand 5 bits 11:0, blue in
  * operand 6 bits 23:12 and alpha in operand 6 bits 11:0. A float x
- * converts as in section 2. established. Operand 5 bits 31:24 and
+ * converts as in ENV_W1. established. Operand 5 bits 31:24 and
  * operand 6 bits 31:25 are unknown. Operand 6 bit 24 is the offset flag
  * (below). The default border colour the library writes: not recorded.
  */
@@ -374,9 +376,6 @@
 #define TEX_MODE_W6_ALPHA_INPLACE (TEX_MODE_W6_ALPHA_MASK << TEX_MODE_W6_ALPHA_SHIFT)
 
 /*
- * Code 3 is never sent (the allocator's table does accept element sizes
- * of 16 and 32 bytes, codes 3 and 4, but no format row uses them).
- *
  * Offset code (level descriptor word 1 bits 28:26,
  * generated/c/buzz.h TEXTURE_LEVEL_DESCRIPTOR_1.offset_code). Two writers: the
  * on-board
@@ -406,10 +405,14 @@
  * and 49, 2 for 32 and 33. The allocator books 2 << c bytes per texel;
  * the texture path and the pixel-to-texture move both send the same
  * quantity (log2 bytes per texel minus 1), inferred for the move's
- * every source object. Whether the board reads the field as a size, a
+ * every source object. Code 3 is never sent: the kernel's table accepts
+ * element sizes of 16 and 32 bytes (codes 3 and 4) but no format row uses
+ * them. Whether the board reads the field as a size, a
  * layout selector or ignores it is unknown. The booked bytes are an
  * upper bound for 2D textures (ICC levels book the full width while the
- * pitch halves it) and a contract for 3D slices (section 5).
+ * pitch halves it) and a contract for 3D slices (texture-formats.md, "Does
+ * anything on the
+ * board side depend on the booked bytes per texel?").
  */
 /* word SIZE: 32 bits; odsy binary analysis of the shipped GL library texture
  * routines */
