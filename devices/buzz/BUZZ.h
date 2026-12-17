@@ -912,9 +912,10 @@
  * clear bit 31; set 30, 29, 28, 27; clear 25; set 24, 23, 22, 21 and 18;
  * clear 17:14 (mask 0xfffc3fff); set 13; clear 12 and 11; set 10; clear 9;
  * set 8, 7, 4, 3, 2, 1; clear 0. Bits 26, 20, 19, 6, 5 are never touched.
- * established. If the shadow starts at zero (inferred: the record is
- * cleared by odsyZeroOut, not re-checked here) the final mask is
- * 0x79e4259e. Bit 9 is added later by the high-water path.
+ * established. The shadow starts at zero (odsyReset stores 0 to it just
+ * before the all-ones store to 0x103c, and odsyInitInterrupts runs after
+ * it), so the final mask is 0x79e4259e. Bit 9 is added later by the
+ * high-water path.
  * So at start-up GEN_LOCK (31), CFIFO_HW (25), the host flags (17:14),
  * DMA_DONE (11), CFIFO_LW (9) and HEURISTIC_OVERFLOW (0) are masked
  * off, and PTABLE_OFLOW (20) stays masked although it is in the
