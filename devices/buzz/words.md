@@ -346,7 +346,7 @@ after the settle group, and the kernel's `odsyRestoreRaster`, which replays the 
 - `0x00010658` (block 0x258, one operand, `odsy_dma.o`): **established.**
   Sent before a rectangle copy by `odsyCopyRectBody` and five other X-module routines (`odsyCopyRectSingleBuffer..F`, `odsyCopySDRAM..AB`, `odsyDrawImageDMA..H`, `odsyReadDeepImage..GE`, `odsyReadImage`), by libGLcore's `ImageCopyPixelBody`, `__glOdysseyImageMovePixelsDMAtoGfx` (two sites), `OpenPipeMemReference`, `__glOdysseyOpenPMObjReference` and `__glOdysseyOpenPMObjWriteReference`, and by the kernel's `odsyDMAOps`, `odsyDMAOp` (two sites) and `odsyRestartContext` (two sites). The operand is 0x00120000 at every site read, except that `odsyRestoreRaster` sends 0x00110000; the X-module sites in `odsyReadImage` and `odsyReadDeepImage..GE` were not read for their operand.
 - `0x00010a5a` (block 0x25a, two operands, `odsy_dma.o`): **established.**
-  The tag write-back block: operand 0 is a host location ORed with 0x8000 and operand 1 a 16-bit tag. Built by
+  The tag write-back block: operand 0 is a slot number ORed with 0x8000 (the halfword's host address is the sync buffer base plus twice the slot, [DMA](../dma/README.md)) and operand 1 a 16-bit tag. Built by
   `__glOdyGetFromHardware`, `__glOdysseyFinish`, the pipe-memory object closes and the kernel's `odsyDMAOp` and `odsyDMAOps`.
   **inferred** that the board writes the tag to that location when it reaches the word.
 - `0x00010840` (block 0x040, two operands, `odsy_clip.o`): **established.**
@@ -878,7 +878,7 @@ that carry it. The shadow offsets are the replay table of `odsyRestoreRaster` (`
 - `0x258` (copy-prefix block, `odsy_dma.o`): **unknown: no shipped software or published source depends on it.**
   Word 0x00010658 with operand 0x00120000, sent by `odsyCopyRectBody` before the rectangle-copy block 0x053 and by the other senders listed under word 0x00010658 (five more X-module routines, five libGLcore routines, and the kernel's `odsyDMAOps`, `odsyDMAOp` and `odsyRestartContext`); `odsyRestoreRaster` sends the word with operand 0x00110000. The drivers never read a result from it, so no shipped software or published source depends on what the operand selects. Routes tried: the binary scan, the decompiled listing for the word (the Odyssey GL driver pixmap object source unit), `BUZZ.h`, `kernel/kernel.md`.
 - `0x25a` (tag write-back block, `libGLcore.so`): **inferred.**
-  Word 0x00010a5a, two operands, a host location ORed with 0x8000 and a 16-bit tag, sent by `__glOdyGetFromHardware`
+  Word 0x00010a5a, two operands, a slot number ORed with 0x8000 and a 16-bit tag, sent by `__glOdyGetFromHardware`
   and the kernel's `odsyDMAOp`; the reading is that the board writes the tag to that location, which libGLcore polls.
 - `0x2bc` (level descriptor 60, `libGLcore.so`): **established.**
   Word 0x00010ebc is block 0x280 + 60 with three operands, which `DownsampleTextureThruHW` fills and sends to render into

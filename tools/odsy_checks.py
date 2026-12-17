@@ -695,7 +695,7 @@ def dma_claims(rep, header, fields, defs, enums, buzz):
         ('differs bit', 'devices/buzz/pixel-paths.md',
          r'header word 7 bit (\d+) is set when the source and destination descriptions differ', c_differs),
         ('completion tag command', 'software/kernel/kernel.md',
-         r'class-1 block 0x05a \(`0x0001([0-9a-f]{4})`, COUNT (\d+)\): operand 0 = record word \+\d+ \| 0x([0-9a-f]+), '
+         r'class-1 block 0x25a \(`0x0001([0-9a-f]{4})`, COUNT (\d+)\): operand 0 = record word \+\d+ \| 0x([0-9a-f]+), '
          r'operand 1 = the tag `0x([0-9a-f]+) \| \(counter & 0x([0-9a-f]+)\)`', c_tag),
         ('DMA-done flag bit', 'devices/buzz/BUZZ.h', r'FLAGS_DMA_DONE_FLAG\s+\(1u << (\d+)\)', c_done),
         ('DMA-done flag clear', 'devices/board/board-registers.md', r'stores (0x[0-9a-f]+) \(the DMA-done flag\)', c_done_reg),

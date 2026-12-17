@@ -170,11 +170,11 @@ expect = { marker = 90, tag = 0 }
 DONE_FLAG_BIT = { value = 0xb, grade = "established" }
 ENTRY_BYTES = { value = 0x80, grade = "established" }
 ENTRY_HDR_BYTES = { value = 0x20, grade = "established" }
-ENTRY_MAX_BYTES = { value = 0x24000, grade = "established", doc = "147456;as the split rule" }
+ENTRY_MAX_BYTES = { value = 0x24000, grade = "established", doc = "147456. The driver splits a request at this size (established); that it is what 12 page pairs cover is inferred" }
 ENTRY_PAGES_MAX = { value = 0xc, grade = "established" }
 KICK_ADDR_BITS = { value = 0x30, grade = "established" }
 PAGE_CHUNK_BYTES = { value = 0x4000, grade = "established", doc = "the largest chunk a page entry is built from; whether it is a page size or only a software chunk size: inferred" }
 PAGE_ENTRY_BYTES = { value = 0x8, grade = "established" }
 TAG_CMD_COUNT = { value = 0x2, grade = "established" }
 TAG_CMD_LOW16 = { value = 0xa5a, grade = "established" }
-TAG_CMD_ID = { value = 0x25a, grade = "established", doc = "the tag command word with bit 15 cleared; the meaning of bit 15 is unknown" }
+TAG_CMD_ID = { value = 0x25a, grade = "established", doc = "block id of the class-1 tag word 0x00010a5a (two operands). Bit 15 is set in operand 0, not in this word; what it selects is inferred in README.md" }

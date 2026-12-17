@@ -1,7 +1,7 @@
 <!-- generated from devices/dma/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 09a1b9b1be6346521a579eefb47477bbee8f96bb06c2b9ed58c9982cccea8e3e -->
+<!-- input sha256 bff0264823f4da752f02cc12a15c7b2db0846c3ccf9d0c258d34081969bc625d -->
 
 # VPro (Odyssey) "Buzz" graphics ASIC: host DMA engine
 
@@ -116,13 +116,13 @@ omitted.
 | `DONE_FLAG_BIT` | 0xb | established | odsy binary analysis of the shipped kernel DMA routines |  |
 | `ENTRY_BYTES` | 0x80 | established | odsy binary analysis of the shipped kernel DMA routines |  |
 | `ENTRY_HDR_BYTES` | 0x20 | established | odsy binary analysis of the shipped kernel DMA routines |  |
-| `ENTRY_MAX_BYTES` | 0x24000 | established | odsy binary analysis of the shipped kernel DMA routines | 147456;as the split rule |
+| `ENTRY_MAX_BYTES` | 0x24000 | established | odsy binary analysis of the shipped kernel DMA routines | 147456. The driver splits a request at this size (established); that it is what 12 page pairs cover is inferred |
 | `ENTRY_PAGES_MAX` | 0xc | established | odsy binary analysis of the shipped kernel DMA routines |  |
 | `KICK_ADDR_BITS` | 0x30 | established | odsy binary analysis of the shipped kernel DMA routines |  |
 | `PAGE_CHUNK_BYTES` | 0x4000 | established | odsy binary analysis of the shipped kernel DMA routines | the largest chunk a page entry is built from; whether it is a page size or only a software chunk size: inferred |
 | `PAGE_ENTRY_BYTES` | 0x8 | established | odsy binary analysis of the shipped kernel DMA routines |  |
 | `TAG_CMD_COUNT` | 0x2 | established | odsy binary analysis of the shipped kernel DMA routines |  |
-| `TAG_CMD_ID` | 0x25a | established | odsy binary analysis of the shipped kernel DMA routines | the tag command word with bit 15 cleared; the meaning of bit 15 is unknown |
+| `TAG_CMD_ID` | 0x25a | established | odsy binary analysis of the shipped kernel DMA routines | block id of the class-1 tag word 0x00010a5a (two operands). Bit 15 is set in operand 0, not in this word; what it selects is inferred in README.md |
 | `TAG_CMD_LOW16` | 0xa5a | established | odsy binary analysis of the shipped kernel DMA routines |  |
 
 ## Test vectors

@@ -1,7 +1,7 @@
 // @generated from devices/dma/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 09a1b9b1be6346521a579eefb47477bbee8f96bb06c2b9ed58c9982cccea8e3e
+// input sha256 bff0264823f4da752f02cc12a15c7b2db0846c3ccf9d0c258d34081969bc625d
 // VPro (Odyssey) "Buzz" graphics ASIC: host DMA engine
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
