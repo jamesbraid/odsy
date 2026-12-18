@@ -878,7 +878,7 @@ Release IRIX 6.5.30m, `odyssey.a` members of the IP30 kernel build. Each entry s
 - `odsy_teardown` (`odsy_init.o`, offset 0x3e1c, 240 bytes): **established.**
   Build: `6.5.30-media/usr/cpu/sysgen/IP30boot/odyssey.a(odsy_init.o)`.
   Declares a board dead, once. It takes the semaphore at board record +28488 with `psema` and increments
-  the counter at +816; only the increment that reaches 1 does the work. That pass logs the board number
+  the counter at +816; only the increment that reaches 1 does the work. That increment logs the board number
   (halfword +790) at severity 1, prints the dmawait timeout and finish values at severity 5 when the words at +46208 or +46212 are non-
   zero, dumps the registers with `odsyPrintRegs` on the PIO base at +824, and calls `gthread_scan` with the callback `GfxKiller` and an argument block holding 9. The semaphore is
   released with `vsema` on every path.
@@ -2679,7 +2679,7 @@ Release IRIX 6.5.30m, `odyssey.a` members of the IP30 kernel build. Each entry s
   Build: `6.5.30-media/usr/cpu/sysgen/IP30boot/odyssey.a(odsy_pmm.o)`.
   Private request 1: creates a memory object. It finds the calling context from the board's current-client pointer
   (none: status 1; no share group: 14), copies in 72 bytes and requires the slot halfword at +8 (`lhu` at 0x11dc) to be below 16
-  (else 22; the earlier note that calls it the object type is wrong, it indexes the group's 16 object slots).
+  (else 22; it indexes the group's 16 object slots, not an object type).
   Under the manager's busy count it uses the group id at +4: -1 creates a group with `odsy_mm_grp_new` (a failure
   logs and returns 12), any other value is looked up in the share group's set at +72 (a miss stores -1 at +4 and
   returns 22). If the slot already holds an object, the object's description is compared with the argument's

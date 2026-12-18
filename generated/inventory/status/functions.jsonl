@@ -3889,7 +3889,7 @@
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-vertex-and-clip-checks","grade":"located","row":3888,"section":"64-bit IP30 library: vertex and clip checks","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-vertex-and-clip-checks","grade":"located","row":3889,"section":"64-bit IP30 library: vertex and clip checks","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":3890,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":3891,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/sample-implementation.md#the-software-renderer-transform-source-unit","grade":"understood","row":3891,"section":"the software renderer transform source unit","state":"Done"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-transform-source-unit","grade":"located","row":3892,"section":"the software renderer transform source unit","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":3893,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-transform-source-unit","grade":"located","row":3894,"section":"the software renderer transform source unit","state":"Partial"}
@@ -21651,7 +21651,7 @@
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-vertex-and-clip-checks","grade":"located","row":21650,"section":"64-bit IP30 library: vertex and clip checks","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-vertex-and-clip-checks","grade":"located","row":21651,"section":"64-bit IP30 library: vertex and clip checks","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#soft-software-renderer","grade":"named-only","row":21652,"section":"`soft` (software renderer)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#soft-software-renderer","grade":"named-only","row":21653,"section":"`soft` (software renderer)","state":"To do"}
+{"doc":"software/opengl/sample-implementation.md#the-software-renderer-transform-source-unit","grade":"located","row":21653,"section":"the software renderer transform source unit","state":"Partial"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-transform-source-unit","grade":"located","row":21654,"section":"the software renderer transform source unit","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#soft-software-renderer","grade":"named-only","row":21655,"section":"`soft` (software renderer)","state":"To do"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-transform-source-unit","grade":"located","row":21656,"section":"the software renderer transform source unit","state":"Partial"}
@@ -27404,7 +27404,7 @@
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-vertex-and-clip-checks","grade":"located","row":27403,"section":"64-bit IP30 library: vertex and clip checks","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-vertex-and-clip-checks","grade":"located","row":27404,"section":"64-bit IP30 library: vertex and clip checks","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#soft-software-renderer","grade":"named-only","row":27405,"section":"`soft` (software renderer)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#soft-software-renderer","grade":"named-only","row":27406,"section":"`soft` (software renderer)","state":"To do"}
+{"doc":"software/opengl/sample-implementation.md#the-software-renderer-transform-source-unit","grade":"located","row":27406,"section":"the software renderer transform source unit","state":"Partial"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-transform-source-unit","grade":"located","row":27407,"section":"the software renderer transform source unit","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#soft-software-renderer","grade":"named-only","row":27408,"section":"`soft` (software renderer)","state":"To do"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-transform-source-unit","grade":"located","row":27409,"section":"the software renderer transform source unit","state":"Partial"}
@@ -33259,7 +33259,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odysseyip30n32_m4o-ip30-n32-objects","grade":"named-only","row":33258,"section":"`ODYSSEY.IP30.N32_M4.O` (IP30 N32 objects)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odysseyip30n32_m4o-ip30-n32-objects","grade":"named-only","row":33259,"section":"`ODYSSEY.IP30.N32_M4.O` (IP30 N32 objects)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odysseyip30n32_m4o-ip30-n32-objects","grade":"named-only","row":33260,"section":"`ODYSSEY.IP30.N32_M4.O` (IP30 N32 objects)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#soft-software-renderer","grade":"named-only","row":33261,"section":"`soft` (software renderer)","state":"To do"}
+{"doc":"software/opengl/sample-implementation.md#the-software-renderer-transform-source-unit","grade":"located","row":33261,"section":"the software renderer transform source unit","state":"Partial"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-transform-source-unit","grade":"located","row":33262,"section":"the software renderer transform source unit","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#soft-software-renderer","grade":"named-only","row":33263,"section":"`soft` (software renderer)","state":"To do"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-transform-source-unit","grade":"located","row":33264,"section":"the software renderer transform source unit","state":"Partial"}
@@ -39227,7 +39227,7 @@
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-vertex-and-clip-checks","grade":"located","row":39226,"section":"64-bit IP30 library: vertex and clip checks","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-vertex-and-clip-checks","grade":"located","row":39227,"section":"64-bit IP30 library: vertex and clip checks","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#soft-software-renderer","grade":"named-only","row":39228,"section":"`soft` (software renderer)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#soft-software-renderer","grade":"named-only","row":39229,"section":"`soft` (software renderer)","state":"To do"}
+{"doc":"software/opengl/sample-implementation.md#the-software-renderer-transform-source-unit","grade":"located","row":39229,"section":"the software renderer transform source unit","state":"Partial"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-transform-source-unit","grade":"located","row":39230,"section":"the software renderer transform source unit","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#soft-software-renderer","grade":"named-only","row":39231,"section":"`soft` (software renderer)","state":"To do"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-transform-source-unit","grade":"located","row":39232,"section":"the software renderer transform source unit","state":"Partial"}
@@ -44980,7 +44980,7 @@
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-vertex-and-clip-checks","grade":"located","row":44979,"section":"64-bit IP30 library: vertex and clip checks","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-vertex-and-clip-checks","grade":"located","row":44980,"section":"64-bit IP30 library: vertex and clip checks","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#soft-software-renderer","grade":"named-only","row":44981,"section":"`soft` (software renderer)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#soft-software-renderer","grade":"named-only","row":44982,"section":"`soft` (software renderer)","state":"To do"}
+{"doc":"software/opengl/sample-implementation.md#the-software-renderer-transform-source-unit","grade":"located","row":44982,"section":"the software renderer transform source unit","state":"Partial"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-transform-source-unit","grade":"located","row":44983,"section":"the software renderer transform source unit","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#soft-software-renderer","grade":"named-only","row":44984,"section":"`soft` (software renderer)","state":"To do"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-transform-source-unit","grade":"located","row":44985,"section":"the software renderer transform source unit","state":"Partial"}
@@ -50835,7 +50835,7 @@
 {"doc":"software/opengl/libglcore-functions.md#odysseyip30n32_m4o-ip30-n32-objects","grade":"named-only","row":50834,"section":"`ODYSSEY.IP30.N32_M4.O` (IP30 N32 objects)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odysseyip30n32_m4o-ip30-n32-objects","grade":"named-only","row":50835,"section":"`ODYSSEY.IP30.N32_M4.O` (IP30 N32 objects)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odysseyip30n32_m4o-ip30-n32-objects","grade":"named-only","row":50836,"section":"`ODYSSEY.IP30.N32_M4.O` (IP30 N32 objects)","state":"To do"}
-{"doc":"software/opengl/libglcore-functions.md#soft-software-renderer","grade":"named-only","row":50837,"section":"`soft` (software renderer)","state":"To do"}
+{"doc":"software/opengl/sample-implementation.md#the-software-renderer-transform-source-unit","grade":"located","row":50837,"section":"the software renderer transform source unit","state":"Partial"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-transform-source-unit","grade":"located","row":50838,"section":"the software renderer transform source unit","state":"Partial"}
 {"doc":"software/opengl/libglcore-functions.md#soft-software-renderer","grade":"named-only","row":50839,"section":"`soft` (software renderer)","state":"To do"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-transform-source-unit","grade":"located","row":50840,"section":"the software renderer transform source unit","state":"Partial"}
@@ -70940,7 +70940,7 @@
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-vertex-and-clip-checks","grade":"located","row":70939,"section":"64-bit IP30 library: vertex and clip checks","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-vertex-and-clip-checks","grade":"located","row":70940,"section":"64-bit IP30 library: vertex and clip checks","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":70941,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":70942,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/sample-implementation.md#the-software-renderer-transform-source-unit","grade":"understood","row":70942,"section":"the software renderer transform source unit","state":"Done"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-transform-source-unit","grade":"located","row":70943,"section":"the software renderer transform source unit","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":70944,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-transform-source-unit","grade":"located","row":70945,"section":"the software renderer transform source unit","state":"Partial"}
@@ -88479,7 +88479,7 @@
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-vertex-and-clip-checks","grade":"located","row":88478,"section":"64-bit IP30 library: vertex and clip checks","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-vertex-and-clip-checks","grade":"located","row":88479,"section":"64-bit IP30 library: vertex and clip checks","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":88480,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":88481,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/sample-implementation.md#the-software-renderer-transform-source-unit","grade":"understood","row":88481,"section":"the software renderer transform source unit","state":"Done"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-transform-source-unit","grade":"located","row":88482,"section":"the software renderer transform source unit","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY-libGLcore.so.md#readings-builds6530-mediausrgfxarchip30odsylibglcoreso","grade":"located","row":88483,"section":"Readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-transform-source-unit","grade":"located","row":88484,"section":"the software renderer transform source unit","state":"Partial"}

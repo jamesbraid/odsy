@@ -8,7 +8,7 @@ Release IRIX 6.5.30m, `usr/gfx/ucode/ODSY/buzz_xform.bin` (the image, 2794 recor
 - **inferred.** The array's first 2048 records are enough for a lit, textured triangle with directional lights, with no paging.** Local lights, which most programs fuse into table records 16 to 19, need records past the 1798 mark and so need the paging of buzz_isa.md; the array's tail (records 2048 to 2265) holds the code for it, but the kernel never sends the tail.
 - **The numbering differs, and mixing the library's numbers with the array's contents runs the wrong routine.** Every array record from 792 on is image record + 99 lower; the library of 6.5.30m uses image numbers, the libraries of 6.5.8 to 6.5.27 use array numbers. Pick one image and the table set that matches it.
 
-## The two images, checked this pass
+## The two images
 
 - **established.** Byte comparison of `buzz_xform.bin` against the array, 12 bytes per record: array records 0 to 791 equal image records 0 to 791, and array records 792 to 2265 equal image records 891 to 2364. The image has 99 records (792 to 890) the array lacks, and 429 records (2365 to 2793) after the array's last. The array's four trailing bytes are `ffffffff`.
 - **established.** `odsyInitCfifo` sends the array's first 2048 records to RAM addresses 0 to 2047 and nothing else ([buzz_ucode.md](buzz_ucode.md)). The 2048 records are array numbers, so RAM address a holds array record a, which is image record a below 792 and image record a + 99 from 792 up.

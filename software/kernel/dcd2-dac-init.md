@@ -6,7 +6,7 @@ The driver's behaviour below is **established**: both functions were read in ful
 
 ## The two routines
 
-`odsy_initDCD2DAC(board, port)` runs on the option-port record (board +0xb408). `setDACreg(port, flag, v, val)` is the helper, with the port record as its first argument; the "command" of the earlier notes is `v`. Every `setDACreg` call stores the device byte 31 (0x1f) at port record +32, then, using `odsy_i2cPLLRegWrite` (one complete start, register byte, value byte, stop transaction, see [the two-wire controller](../../devices/pbj/i2c-controller.md#one-register-write-clock-part)):
+`odsy_initDCD2DAC(board, port)` runs on the option-port record (board +0xb408). `setDACreg(port, flag, v, val)` is the helper, with the port record as its first argument; the argument other notes call "command" is `v`. Every `setDACreg` call stores the device byte 31 (0x1f) at port record +32, then, using `odsy_i2cPLLRegWrite` (one complete start, register byte, value byte, stop transaction, see [the two-wire controller](../../devices/pbj/i2c-controller.md#one-register-write-clock-part)):
 
 1. when `flag` is nonzero, writes register 5 with `(v & 3) | 0x18`;
 2. writes register 4 with `val & 0xff`.

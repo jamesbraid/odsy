@@ -73,8 +73,7 @@ The pixel-size code is three bits, 18:16, in both header words that carry one. *
 host bytes-per-pixel table has eight entries (codes 0 to 7), its dumped inverse covers all eight, and the kernel's
 transfer handler reads word 7 bits 18:16. **Inferred** for word 4: the kernel's own header builder for memory
 objects writes only bits 18:16 (codes 0 to 2), and every value seen in recorded copies is at most 3. The library
-copies word 4 bits 19:16 as one four-bit field from the buffer description, which is why earlier notes wrote
-19:16; no code or recorded value sets bit 19 as a size bit. **Unknown**: what bit 19 of word 4 means if it is ever
+copies word 4 bits 19:16 as one four-bit field from the buffer description. No code or recorded value sets bit 19 as a size bit. **Unknown**: what bit 19 of word 4 means if it is ever
 set. **Test:** run `hostfacts.py` over the kernel transfer handler and the library's header builder and list every constant that tests or sets 0x80000 on the word 4 value; a hit names the bit, no hit leaves it reserved. A decoder reads the size from 18:16 and treats bit 19 as reserved.
 
 ### Field size against the selected pixel mode
