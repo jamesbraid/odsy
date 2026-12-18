@@ -2,7 +2,7 @@
 <!-- generated from devices/display/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 1748901b64a24074c9b5beae12774576ab327673f94211a0df5af75459383c1f -->
+<!-- input sha256 8ac6543e28bbd71599a841c4505ead90eb9e8e0d178d65efbcdcf8f58d7559ff -->
 <genxml unit="display" prefix="DISPLAY" title="VPro (Odyssey) display registers (publish-safe subset)" from="odsy binary analysis of the shipped display driver">
   <doc>Display-half registers of the Odyssey board: colour map, line and frame tables, cursor, DAC, timing generator, genlock and the display-mode table.</doc>
   <space name="display_regs" unit="reg"/>
@@ -46,19 +46,21 @@ as multi-word FIFO packets of the retrace-synchronised kind.</doc>
   <struct name="LINE_TABLE" size="4" grade="established" from="odsy binary analysis of the shipped display driver" register="yes" offset="0x2000" access="w" count="1024" stride="1" space="display_regs" reset="unknown">
     <doc>Video timing line table, up to 2048 16-bit entries, two per word with
 the even entry in the low half. A line type is a run of entries ending
-at the first entry with bit 15 set. For the timed entries bits 14:8
-behave as a duration in pixel clocks (the first timed run of the built-
-in 1280 by 1024 timing is the horizontal sync width); this fails for
-some later line types, so it is a partial reading. The low byte of an
-entry is the output state for the span: which signal each bit drives is
-unknown. The loader zeroes the whole table (1024 words) before it sends
-a new one.</doc>
+at the first entry with bit 15 set. Bits 14:8 of a timed entry are a
+duration in pixel clocks; an entry that follows a timed entry whose
+low-byte bit 7 is clear is an event and takes no time. With that rule
+every line type of the 71 shipped formats sums to its line total. Bits
+6:0 of a timed entry's low byte are the levels of seven timing-generator
+outputs (vertical interrupt, swap-ready lock, end of line, host-interface
+vertical update, monitor blank, end of field, source request) and bit 7
+is the event-follows flag; what an event entry does is unknown. The
+loader zeroes the whole table (1024 words) before it sends a new one.</doc>
     <field name="e1_end" start="31" size="1" type="uint" grade="established"/>
     <field name="e1_duration" start="24" size="7" type="uint" grade="inferred"/>
-    <field name="e1_levels" start="16" size="8" type="uint" grade="unknown"/>
+    <field name="e1_levels" start="16" size="8" type="uint" grade="inferred"/>
     <field name="e0_end" start="15" size="1" type="uint" grade="established"/>
     <field name="e0_duration" start="8" size="7" type="uint" grade="inferred"/>
-    <field name="e0_levels" start="0" size="8" type="uint" grade="unknown"/>
+    <field name="e0_levels" start="0" size="8" type="uint" grade="inferred"/>
   </struct>
   <struct name="FRAME_TABLE" size="4" grade="established" from="odsy binary analysis of the shipped display driver" register="yes" offset="0x2400" access="w" count="128" stride="1" space="display_regs" reset="unknown">
     <doc>Video timing frame table, up to 256 16-bit entries, two per word like
@@ -71,9 +73,10 @@ table.</doc>
     <field name="position" start="0" size="16" type="uint" grade="inferred"/>
   </struct>
   <struct name="VTG_CTL" size="4" grade="established" from="odsy binary analysis of the shipped display driver" register="yes" offset="0x2481" access="w" space="display_regs" reset="unknown">
-    <doc>Video timing generator control word. The loader writes the timing
-structure's control word with 0x42 ORed in, then writes 1 after the
-clock is programmed. The genlock handler clears and sets bit 1 here as
+    <doc>Video timing generator control word. The loader writes 1 after the
+clock is programmed, which holds the generator in reset while the tables
+load, then the timing structure's control word (with 0x42 ORed in for an
+external-sync timing). The genlock handler clears and sets bit 1 here as
 the lock state changes (set while locked, inferred from the handler's
 two branches).</doc>
     <field name="locked" start="1" size="1" type="uint" grade="inferred"/>

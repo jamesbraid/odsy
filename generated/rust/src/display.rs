@@ -1,7 +1,7 @@
 // @generated from devices/display/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 1748901b64a24074c9b5beae12774576ab327673f94211a0df5af75459383c1f
+// input sha256 8ac6543e28bbd71599a841c4505ead90eb9e8e0d178d65efbcdcf8f58d7559ff
 // VPro (Odyssey) display registers (publish-safe subset)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -80,7 +80,7 @@ pub mod line_table {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod e1_levels { // bits 23:16, unknown
+    pub mod e1_levels { // bits 23:16, inferred
         pub const SHIFT: u32 = 16;
         pub const MASK: u32 = 0xff;
         pub const fn get(v: u32) -> u32 {
@@ -110,7 +110,7 @@ pub mod line_table {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod e0_levels { // bits 7:0, unknown
+    pub mod e0_levels { // bits 7:0, inferred
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0xff;
         pub const fn get(v: u32) -> u32 {
@@ -148,7 +148,7 @@ pub mod frame_table {
         }
     }
 }
-/// Video timing generator control word. The loader writes the timing structure's control word with 0x42 ORed in, then writes 1 after the clock is program (established)
+/// Video timing generator control word. The loader writes 1 after the clock is programmed, which holds the generator in reset while the tables load, then (established)
 pub mod vtg_ctl {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x2481;

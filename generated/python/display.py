@@ -1,7 +1,7 @@
 """generated from devices/display/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 1748901b64a24074c9b5beae12774576ab327673f94211a0df5af75459383c1f
+input sha256 8ac6543e28bbd71599a841c4505ead90eb9e8e0d178d65efbcdcf8f58d7559ff
 VPro (Odyssey) display registers (publish-safe subset)"""
 
 UNIT = 'display'

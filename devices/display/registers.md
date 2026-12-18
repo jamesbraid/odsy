@@ -1,7 +1,7 @@
 <!-- generated from devices/display/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 1748901b64a24074c9b5beae12774576ab327673f94211a0df5af75459383c1f -->
+<!-- input sha256 8ac6543e28bbd71599a841c4505ead90eb9e8e0d178d65efbcdcf8f58d7559ff -->
 
 # VPro (Odyssey) display registers (publish-safe subset)
 
@@ -81,13 +81,15 @@ Array of 8192 registers, stride 1.
 
 Video timing line table, up to 2048 16-bit entries, two per word with
 the even entry in the low half. A line type is a run of entries ending
-at the first entry with bit 15 set. For the timed entries bits 14:8
-behave as a duration in pixel clocks (the first timed run of the built-
-in 1280 by 1024 timing is the horizontal sync width); this fails for
-some later line types, so it is a partial reading. The low byte of an
-entry is the output state for the span: which signal each bit drives is
-unknown. The loader zeroes the whole table (1024 words) before it sends
-a new one.
+at the first entry with bit 15 set. Bits 14:8 of a timed entry are a
+duration in pixel clocks; an entry that follows a timed entry whose
+low-byte bit 7 is clear is an event and takes no time. With that rule
+every line type of the 71 shipped formats sums to its line total. Bits
+6:0 of a timed entry's low byte are the levels of seven timing-generator
+outputs (vertical interrupt, swap-ready lock, end of line, host-interface
+vertical update, monitor blank, end of field, source request) and bit 7
+is the event-follows flag; what an event entry does is unknown. The
+loader zeroes the whole table (1024 words) before it sends a new one.
 
 Array of 1024 registers, stride 1.
 
@@ -95,10 +97,10 @@ Array of 1024 registers, stride 1.
 |---|---|---|---|---|---|
 | 31 | `e1_end` | established |  | odsy binary analysis of the shipped display driver |  |
 | 30:24 | `e1_duration` | inferred |  | odsy binary analysis of the shipped display driver |  |
-| 23:16 | `e1_levels` | unknown |  | odsy binary analysis of the shipped display driver |  |
+| 23:16 | `e1_levels` | inferred |  | odsy binary analysis of the shipped display driver |  |
 | 15 | `e0_end` | established |  | odsy binary analysis of the shipped display driver |  |
 | 14:8 | `e0_duration` | inferred |  | odsy binary analysis of the shipped display driver |  |
-| 7:0 | `e0_levels` | unknown |  | odsy binary analysis of the shipped display driver |  |
+| 7:0 | `e0_levels` | inferred |  | odsy binary analysis of the shipped display driver |  |
 
 ### Register `frame_table`
 
@@ -118,9 +120,10 @@ Array of 128 registers, stride 1.
 
 ### Register `vtg_ctl`
 
-Video timing generator control word. The loader writes the timing
-structure's control word with 0x42 ORed in, then writes 1 after the
-clock is programmed. The genlock handler clears and sets bit 1 here as
+Video timing generator control word. The loader writes 1 after the
+clock is programmed, which holds the generator in reset while the tables
+load, then the timing structure's control word (with 0x42 ORed in for an
+external-sync timing). The genlock handler clears and sets bit 1 here as
 the lock state changes (set while locked, inferred from the handler's
 two branches).
 

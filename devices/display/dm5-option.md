@@ -45,7 +45,7 @@ A failure of any request prints "odsy I2C sendbytes platform param: ioctl failed
 ## 5. What a model needs
 
 1. An I2C slave at 0x77 on the option port that acknowledges the messages above; the port is reached only when the option card's identity (I2C address 0x1f, low nibble 3 for a dual channel card) and the clock part's registers 0 and 5 are modelled ([video-sync-hooks.md](video-sync-hooks.md)).
-2. A presence answer: the probe (`odsy_probeDenaliChannel`, [kernel-objects.md](../../software/kernel/kernel-objects.md)) writes the bytes 2, 0 and 0x40, a message with command byte 0x40 and no payload, and polls for a status of 10 (carried from [video-sync-hooks.md](video-sync-hooks.md); not re-read here). `odsyLoadDenali..NC` runs only when the board record's word at +0x1d0 and the block's word +0x1484 are both nonzero ([odyssey-so-reads.md](../../software/xsgi/odyssey-so-reads.md)).
+2. A presence answer: the probe (`odsy_probeDenaliChannel`, [kernel-objects.md](../../software/kernel/kernel-objects.md)) writes the bytes 2, 0 and 0x40, a message with command byte 0x40 and no payload, and polls for a status of 10 (**established**, `odsy_probeDenaliChannel` in [driver-functions.md](../../software/kernel/driver-functions.md): it sends 0xee with the three bytes, waits 300 microseconds, then polls up to ten times, 10 microseconds apart; it stores 4 as the result for the main port, which is **inferred** to be the value of the board record's Denali word that section 2 tests against 4). `odsyLoadDenali..NC` runs only when the board record's word at +0x1d0 and the block's word +0x1484 are both nonzero ([odyssey-so-reads.md](../../software/xsgi/odyssey-so-reads.md)).
 3. Nothing for video data: the pixels travel over the DVI cables, not the host.
 
 ## Unknown
@@ -54,5 +54,5 @@ A failure of any request prints "odsy I2C sendbytes platform param: ioctl failed
 |---|---|
 | What each command byte does in the VBOB; the meaning of the +0x14a4 to +0x14c0 block words | the VBOB operating firmware (not in any held package) or a bus capture |
 | What the option card clock part's registers 0 and 5 select | the card's schematic or a capture of the two-wire port |
-| The mapping from `dmconf`'s twelve formats to m (which values 12 and 13 are is read as the SD pair) | the `dmconf` format table, not read here |
+| The mapping from `dmconf`'s twelve formats to m (which values 12 and 13 are is read as the SD pair) | the constants the `doDenaliFormat*` callbacks pass to `vfcModifyDmxCombination` in `usr/gfx/dmconf`; the committed reading ([usr-gfx-dmconf.md](../../software/userland/readings/usr-gfx-dmconf.md)) lists those routines without their constants |
 | Which VBOB firmware answers the presence message, and what the 5-to-10 length rule is for | the VBOB firmware |
