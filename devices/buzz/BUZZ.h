@@ -861,8 +861,8 @@
 /* odsy_tpinit pulses this 0, 1, 0 before odsyInitCfifo. established.
  * established (6.5.7 textport source, where the register is the
  * flow-control clear): this is the flow-control clear, not a command
- * FIFO reset; the earlier reading as a FIFO reset is withdrawn. What
- * clears the front end's partial-command state is unknown
+ * FIFO reset. What clears the front end's partial-command state is
+ * unknown
  * (board/interrupts-fifo-reset.md). */
 #define ODSY_REG_FLOW_CLEAR        0x1084
 /* Low-water interrupt handling, all writes of 0x200 (the CFIFO_LW_FLAG

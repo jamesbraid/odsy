@@ -13095,7 +13095,7 @@
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-image-and-parameter-paths","grade":"located","row":13094,"section":"64-bit IP30 library: image and parameter paths","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so-roles-haiku.md#role-readings-builds6530-mediausrgfxarchip30odsy64libglcoreso","grade":"understood","row":13095,"section":"Role readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#6530-media-64-bit-transfer-and-object-routines","grade":"located","row":13096,"section":"6.5.30 media 64-bit transfer and object routines","state":"Partial"}
-{"doc":"devices/buzz/README.md#pass-5-completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":13097,"section":"Pass 5: completion word, saved record and the libGLcore side","state":"To do"}
+{"doc":"devices/buzz/README.md#completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":13097,"section":"Completion word, saved record and the libGLcore side","state":"To do"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so-roles-haiku.md#role-readings-builds6530-mediausrgfxarchip30odsy64libglcoreso","grade":"understood","row":13098,"section":"Role readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so`","state":"Done"}
 {"doc":"devices/buzz/pixel-paths.md#raster-distance","grade":"located","row":13099,"section":"Raster distance","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":13100,"section":"Copies that differ","state":"Done"}
@@ -19174,9 +19174,9 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19173,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19174,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":19175,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"devices/buzz/README.md#pass-5-completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":19176,"section":"Pass 5: completion word, saved record and the libGLcore side","state":"To do"}
-{"doc":"devices/buzz/README.md#pass-5-completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":19177,"section":"Pass 5: completion word, saved record and the libGLcore side","state":"To do"}
-{"doc":"devices/buzz/README.md#pass-5-completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":19178,"section":"Pass 5: completion word, saved record and the libGLcore side","state":"To do"}
+{"doc":"devices/buzz/README.md#completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":19176,"section":"Completion word, saved record and the libGLcore side","state":"To do"}
+{"doc":"devices/buzz/README.md#completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":19177,"section":"Completion word, saved record and the libGLcore side","state":"To do"}
+{"doc":"devices/buzz/README.md#completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":19178,"section":"Completion word, saved record and the libGLcore side","state":"To do"}
 {"doc":"devices/buzz/pixel-paths.md#raster-distance","grade":"located","row":19179,"section":"Raster distance","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":19180,"section":"Copies that differ","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":19181,"section":"Copies that differ","state":"Partial"}
@@ -24928,7 +24928,7 @@
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":24927,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":24928,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":24929,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
-{"doc":"devices/buzz/README.md#pass-5-completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":24930,"section":"Pass 5: completion word, saved record and the libGLcore side","state":"To do"}
+{"doc":"devices/buzz/README.md#completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":24930,"section":"Completion word, saved record and the libGLcore side","state":"To do"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":24931,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"devices/buzz/pixel-paths.md#raster-distance","grade":"located","row":24932,"section":"Raster distance","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":24933,"section":"Copies that differ","state":"Done"}
@@ -30732,9 +30732,9 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30731,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30732,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":30733,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"devices/buzz/README.md#pass-5-completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":30734,"section":"Pass 5: completion word, saved record and the libGLcore side","state":"To do"}
-{"doc":"devices/buzz/README.md#pass-5-completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":30735,"section":"Pass 5: completion word, saved record and the libGLcore side","state":"To do"}
-{"doc":"devices/buzz/README.md#pass-5-completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":30736,"section":"Pass 5: completion word, saved record and the libGLcore side","state":"To do"}
+{"doc":"devices/buzz/README.md#completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":30734,"section":"Completion word, saved record and the libGLcore side","state":"To do"}
+{"doc":"devices/buzz/README.md#completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":30735,"section":"Completion word, saved record and the libGLcore side","state":"To do"}
+{"doc":"devices/buzz/README.md#completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":30736,"section":"Completion word, saved record and the libGLcore side","state":"To do"}
 {"doc":"devices/buzz/pixel-paths.md#raster-distance","grade":"located","row":30737,"section":"Raster distance","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":30738,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":30739,"section":"Copies that differ","state":"Done"}
@@ -36750,9 +36750,9 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36749,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36750,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":36751,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"devices/buzz/README.md#pass-5-completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":36752,"section":"Pass 5: completion word, saved record and the libGLcore side","state":"To do"}
-{"doc":"devices/buzz/README.md#pass-5-completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":36753,"section":"Pass 5: completion word, saved record and the libGLcore side","state":"To do"}
-{"doc":"devices/buzz/README.md#pass-5-completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":36754,"section":"Pass 5: completion word, saved record and the libGLcore side","state":"To do"}
+{"doc":"devices/buzz/README.md#completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":36752,"section":"Completion word, saved record and the libGLcore side","state":"To do"}
+{"doc":"devices/buzz/README.md#completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":36753,"section":"Completion word, saved record and the libGLcore side","state":"To do"}
+{"doc":"devices/buzz/README.md#completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":36754,"section":"Completion word, saved record and the libGLcore side","state":"To do"}
 {"doc":"devices/buzz/pixel-paths.md#raster-distance","grade":"located","row":36755,"section":"Raster distance","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":36756,"section":"Copies that differ","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"located","row":36757,"section":"Copies that differ","state":"Partial"}
@@ -42504,7 +42504,7 @@
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":42503,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":42504,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":42505,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
-{"doc":"devices/buzz/README.md#pass-5-completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":42506,"section":"Pass 5: completion word, saved record and the libGLcore side","state":"To do"}
+{"doc":"devices/buzz/README.md#completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":42506,"section":"Completion word, saved record and the libGLcore side","state":"To do"}
 {"doc":"software/opengl/readings/builds-vpro-patch-4103-usr-gfx-arch-IP30ODSY32-libGLcore.so-roles-haiku.md#role-readings-buildsvpro-patch-4103usrgfxarchip30odsy32libglcoreso","grade":"understood","row":42507,"section":"Role readings: `builds/vpro-patch-4103/usr/gfx/arch/IP30ODSY32/libGLcore.so`","state":"Done"}
 {"doc":"devices/buzz/pixel-paths.md#raster-distance","grade":"located","row":42508,"section":"Raster distance","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":42509,"section":"Copies that differ","state":"Done"}
@@ -48308,9 +48308,9 @@
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48307,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48308,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
 {"doc":"software/opengl/libglcore-functions.md#odyssey-odyssey-path","grade":"named-only","row":48309,"section":"`ODYSSEY` (Odyssey path)","state":"To do"}
-{"doc":"devices/buzz/README.md#pass-5-completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":48310,"section":"Pass 5: completion word, saved record and the libGLcore side","state":"To do"}
-{"doc":"devices/buzz/README.md#pass-5-completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":48311,"section":"Pass 5: completion word, saved record and the libGLcore side","state":"To do"}
-{"doc":"devices/buzz/README.md#pass-5-completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":48312,"section":"Pass 5: completion word, saved record and the libGLcore side","state":"To do"}
+{"doc":"devices/buzz/README.md#completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":48310,"section":"Completion word, saved record and the libGLcore side","state":"To do"}
+{"doc":"devices/buzz/README.md#completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":48311,"section":"Completion word, saved record and the libGLcore side","state":"To do"}
+{"doc":"devices/buzz/README.md#completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":48312,"section":"Completion word, saved record and the libGLcore side","state":"To do"}
 {"doc":"devices/buzz/pixel-paths.md#raster-distance","grade":"located","row":48313,"section":"Raster distance","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":48314,"section":"Copies that differ","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":48315,"section":"Copies that differ","state":"Done"}
@@ -80146,7 +80146,7 @@
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-image-and-parameter-paths","grade":"located","row":80145,"section":"64-bit IP30 library: image and parameter paths","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so-roles-haiku.md#role-readings-builds6530-mediausrgfxarchip30odsy64libglcoreso","grade":"understood","row":80146,"section":"Role readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#6530-media-64-bit-transfer-and-object-routines","grade":"located","row":80147,"section":"6.5.30 media 64-bit transfer and object routines","state":"Partial"}
-{"doc":"devices/buzz/README.md#pass-5-completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":80148,"section":"Pass 5: completion word, saved record and the libGLcore side","state":"To do"}
+{"doc":"devices/buzz/README.md#completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":80148,"section":"Completion word, saved record and the libGLcore side","state":"To do"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so-roles-haiku.md#role-readings-builds6530-mediausrgfxarchip30odsy64libglcoreso","grade":"understood","row":80149,"section":"Role readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so`","state":"Done"}
 {"doc":"devices/buzz/pixel-paths.md#raster-distance","grade":"located","row":80150,"section":"Raster distance","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":80151,"section":"Copies that differ","state":"Done"}
@@ -97685,7 +97685,7 @@
 {"doc":"software/opengl/libglcore-odyssey-reads.md#64-bit-ip30-library-image-and-parameter-paths","grade":"located","row":97684,"section":"64-bit IP30 library: image and parameter paths","state":"Partial"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so-roles-haiku.md#role-readings-builds6530-mediausrgfxarchip30odsy64libglcoreso","grade":"understood","row":97685,"section":"Role readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/libglcore-odyssey-reads.md#6530-media-64-bit-transfer-and-object-routines","grade":"located","row":97686,"section":"6.5.30 media 64-bit transfer and object routines","state":"Partial"}
-{"doc":"devices/buzz/README.md#pass-5-completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":97687,"section":"Pass 5: completion word, saved record and the libGLcore side","state":"To do"}
+{"doc":"devices/buzz/README.md#completion-word-saved-record-and-the-libglcore-side","grade":"named-only","row":97687,"section":"Completion word, saved record and the libGLcore side","state":"To do"}
 {"doc":"software/opengl/readings/builds-6.5.30-media-usr-gfx-arch-IP30ODSY64-libGLcore.so-roles-haiku.md#role-readings-builds6530-mediausrgfxarchip30odsy64libglcoreso","grade":"understood","row":97688,"section":"Role readings: `builds/6.5.30-media/usr/gfx/arch/IP30ODSY64/libGLcore.so`","state":"Done"}
 {"doc":"devices/buzz/pixel-paths.md#raster-distance","grade":"located","row":97689,"section":"Raster distance","state":"Partial"}
 {"doc":"software/opengl/libglcore-odyssey-builds.md#copies-that-differ","grade":"understood","row":97690,"section":"Copies that differ","state":"Done"}
