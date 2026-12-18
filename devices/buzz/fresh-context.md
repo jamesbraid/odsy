@@ -36,7 +36,7 @@ The kernel never builds a context's state; the library does, and the kernel's re
 
 ## The save record
 
-The record is 16 KB, kernel-allocated and zeroed when the node is created (`odsy_ddrn.o`, `kmem_zalloc` of 16384 bytes at node offset 192, mapped into the process by `odsyMapPages`). The board writes it on a save request, **inferred** ([README.md](README.md) section 4). Offsets the kernel reads, **established**, from [README.md](README.md) sections 4 and "Pass 9", [driver-functions.md](../../software/kernel/driver-functions.md) and [opengl/opengl.md](../../software/opengl/opengl.md):
+The record is 16 KB, kernel-allocated and zeroed when the node is created (`odsy_ddrn.o`, `kmem_zalloc` of 16384 bytes at node offset 192, mapped into the process by `odsyMapPages`). The board writes it on a save request, **inferred** ([README.md](README.md) section 4). Offsets the kernel reads, **established**, from [README.md](README.md) section 4, [driver-functions.md](../../software/kernel/driver-functions.md) and [opengl/opengl.md](../../software/opengl/opengl.md):
 
 | Offset | Content as the kernel reads it | Reader |
 |---|---|---|

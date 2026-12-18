@@ -80,7 +80,7 @@ Release IRIX 6.5.30m, IP30 `odsy_dma.o` and `odsy_init.o` (disassembly in `softw
 
 | Offset | Field |
 |---|---|
-| +0 | pointer to the page list (`generatePageTable` output, `BUZZ.h` pass 3) |
+| +0 | pointer to the page list (`generatePageTable` output, `BUZZ.h`) |
 | +8 | page list size in bytes: `((len + 16383) >> 14) * 8 + 40` |
 | +16, +24 | the first two creation arguments (opaque to this module; stored, never read here: **unknown** use) |
 | +32 | user virtual address of the buffer |

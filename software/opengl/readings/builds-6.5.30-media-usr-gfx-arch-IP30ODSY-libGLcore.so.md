@@ -71,7 +71,7 @@ One entry per routine, filed here from the reading batches by binary.
   Reviewed: 2026-11-12
 
 - `__glOdyim_Enable` in `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so` at 0xd958d64
-  **Inferred.** Role (from name): the driver's enable entry point. It compares the capability argument a0 against many enum values (for example 0x80d3, 0x835d, 0x835f, 0x8414, 0x8568); the facts show compare chains, and a range test of a0-33774 against 0x26 that reaches 0xd959f4c, not the jump tables the earlier reading named. It calls `ValidateColorMaterial` at 0xd959208 and `__glOdysseyFindWindowSize` at 0xd959f3c, and calls `__glSetError` with 0x502 at 0xd958d9c when the word at [0x1018] equals 1 and with 0x500 at 0xd959f54. The effect of each case is not traced in these facts.
+  **Inferred.** Role (from name): the driver's enable entry point. It compares the capability argument a0 against many enum values (for example 0x80d3, 0x835d, 0x835f, 0x8414, 0x8568); the facts show compare chains, and a range test of a0-33774 against 0x26 that reaches 0xd959f4c, not the jump tables. It calls `ValidateColorMaterial` at 0xd959208 and `__glOdysseyFindWindowSize` at 0xd959f3c, and calls `__glSetError` with 0x502 at 0xd958d9c when the word at [0x1018] equals 1 and with 0x500 at 0xd959f54. The effect of each case is not traced in these facts.
   Reviewed: 2026-11-12
 
 - `PushAttributes` in `builds/6.5.30-media/usr/gfx/arch/IP30ODSY/libGLcore.so` at 0xd959f70

@@ -129,7 +129,7 @@ resource lookup by name.
 
 Read in full (**established** from the disassembly, release IRIX 6.5.30m `odyssey.so`):
 
-- `alReadFrames` (0x1551bb0, 668 bytes) moves sample frames out of a port's ring buffer in chunks of at most 256 frames. Each chunk goes through a function pointer stored at +112 of the port structure. Between chunks it sets the bit for the port's file descriptor (+36) in a one-descriptor read set and calls `select` with no timeout, so the call blocks. It transfers data and is not an accessor; an earlier version of this chapter filed it with the accessors.
+- `alReadFrames` (0x1551bb0, 668 bytes) moves sample frames out of a port's ring buffer in chunks of at most 256 frames. Each chunk goes through a function pointer stored at +112 of the port structure. Between chunks it sets the bit for the port's file descriptor (+36) in a one-descriptor read set and calls `select` with no timeout, so the call blocks. It transfers data and is not an accessor.
 - `alWriteFrames` has the same shape (the same 256-frame cap and the same `select` call), so it is the write-side twin. **inferred** from that match; the direction of the copy was not traced.
 - `alGetResourceByName` (0x1562b30, 1248 bytes) calls `alGetParams`, `_alGetResourceValue`, `__alParams` and `alIsSubtype` while it scans resources. **inferred** that it finds a resource by name and returns its identifier; the return convention was not traced.
 

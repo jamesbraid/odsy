@@ -73,7 +73,7 @@
                                          0x1074. established:
                                          odsyInitCfifo */
 
-/* Swap-scheduling state in the board record (pass 10). All established:
+/* Swap-scheduling state in the board record. All established:
  * gf_OdsySchedSwapBuf, odsyRetraceHandler, odsySwapBuffer. Offsets are
  * plain bytes from the record base; the swap path is in display/README.md. */
 #define BI_RETRACE_CV          28520  /* condition variable woken by the

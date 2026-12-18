@@ -14056,7 +14056,7 @@ One entry per routine, filed here from the reading batches by binary.
   The return at 0x29aec has v0 = ([a0]:8 + a1).
 
 - `atomicPush` in `usr/cpu/sysgen/IP35boot/kernel.o` at 0x29af4
-  **Inferred.** Role (from name): a lock-free push onto the list head at a0. It loads the head at 0x29af4. If its low bit is set (bne at 0x29afc) it jumps to 0x29b20, which the facts do not show. Otherwise it stores a 64-bit word at +0x0 (0x29b00; base not shown), then runs lld at 0x29b04 and retries from 0x29b08 back to 0x29af4 when the loaded word differs from the earlier head. The scd at 0x29b10 stores a1, and a failed scd retries at 0x29b14 back to 0x29af4. It returns the 64-bit word at a0 (0x29b1c). The facts do not show which register is the node being pushed, so the node-in-a2 reading is withdrawn.
+  **Inferred.** Role (from name): a lock-free push onto the list head at a0. It loads the head at 0x29af4. If its low bit is set (bne at 0x29afc) it jumps to 0x29b20, which the facts do not show. Otherwise it stores a 64-bit word at +0x0 (0x29b00; base not shown), then runs lld at 0x29b04 and retries from 0x29b08 back to 0x29af4 when the loaded word differs from the earlier head. The scd at 0x29b10 stores a1, and a failed scd retries at 0x29b14 back to 0x29af4. It returns the 64-bit word at a0 (0x29b1c). The facts do not show which register is the node being pushed, 
   Reviewed: 2026-11-12
 
 - `atomicPush` in `usr/cpu/sysgen/IP35boot/kernel.o` at 0x29af4

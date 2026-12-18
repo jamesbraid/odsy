@@ -1,6 +1,6 @@
 # BUZZ microcode: routine map
 
-Release IRIX 6.5.30m. Every row is **established** from the records of `software/ucode/ODSY/buzz_xform.bin` (listing `software/ucode/disasm/buzz_xform.lst`, field split in `ucode/buzz_isa.md`). The table is written by `retools/tools/odsy/buzz_routine_table.py`; the entries under "What the routines do" name inputs, outputs and arithmetic in the terms of `ucode/buzz_isa.md`, "The instruction set (pass 12)": registers R0 to R31 (R0 to R16 the host's matrices), the operand latch, parameter words, output words of the vertex packet and the colour unit.
+Release IRIX 6.5.30m. Every row is **established** from the records of `software/ucode/ODSY/buzz_xform.bin` (listing `software/ucode/disasm/buzz_xform.lst`, field split in `ucode/buzz_isa.md`). The table is written by `retools/tools/odsy/buzz_routine_table.py`; the entries under "What the routines do" name inputs, outputs and arithmetic in the terms of `ucode/buzz_isa.md`, "The instruction set": registers R0 to R31 (R0 to R16 the host's matrices), the operand latch, parameter words, output words of the vertex packet and the colour unit.
 
 A routine is the run of records from its entry to the next record whose bits 1:0 are 1 or 2 (the end mark; `ucode/buzz_isa.md`, "Sequencing bits 1:0"). An entry is record 0, a record named in libGLcore's `AddProgram` list or by the lighting loader, or the record five after an end mark. Where two entries share an end mark (107 and 108, 119, 123 and 127, 145 and 159), the later entry is a tail of the earlier routine.
 
@@ -68,7 +68,7 @@ also exists in the kernel's copy, at the number in the table's Kernel record col
   the one texture generation adds whenever a linear mode is on, reads `ma` 0x100 to 0x10f,
   which is indices 256 to 271, the four planes. The constants block 0x1e0 to 0x1ef is the
   one every routine family reads (0x1e3 most of all), and it is the group the kernel's
-  context save skips, because libGLcore rewrites it (`odsyRestoreXform`, `buzz/README.md` pass 9).
+  context save skips, because libGLcore rewrites it (`odsyRestoreXform`, `buzz/README.md` section 4).
   An `ma` with bit 9 set (0x200 to 0x20f, in routine 418) is relative to the index in sequencer 0x31.
 
 ### The matrix table behind sequencer 0x34
@@ -90,9 +90,9 @@ also exists in the kernel's copy, at the number in the table's Kernel record col
   and in 425 to 440 each write comes seven records after the operand it carries. The parameter-memory store flag is set in 427 to 442 with `ma` 0x200 up to 0x20f in order, one word a record,
   so the stores follow the operand loads by 9 records. The end mark 2 is at 438, and 439 to 442 are its delay slots, still storing words 0x20c to 0x20f.
   No record sets `ln`, so the routine writes no register through port P, and no record sets `d2` or leaves the colour field off its idle value. Records 441 and 442 carry `b` 1
-  and their port V writes have no operand load seven records before; their source is **unknown** (pass 16).
+  and their port V writes have no operand load seven records before; their source is **unknown** (`ucode/buzz_isa.md`, "The scalar operand bit, codes 4, 3, 0xb and 6, word 0x0f9, the fifth word-index bit and the unresolved operands").
   **inferred:** bit 9 of the `ma` field adds sequencer 0x31, so the output is sixteen words at the index the host loaded there.
-  The routine copies and computes nothing: scalar code 8 passes its lane unchanged, and under the pass 13 rules no later field of the routine takes the two results (422, 423).
+  The routine copies and computes nothing: scalar code 8 passes its lane unchanged, and under the fire-timing rules no later field of the routine takes the two results (422, 423).
 - **`443`** (routine; kernel record 443, records 443 to 455 identical in the kernel copy), **inferred**: the four-parameter store of opcode
   0x1bb; libGLcore sends texture-generation planes, clip planes and lighting constants this way
   (`updateTexGenCoord` in `ody_texgen.s`, `__glOdysseyValidateClipPlanes` in `ody_context.s`,
@@ -117,24 +117,24 @@ also exists in the kernel's copy, at the number in the table's Kernel record col
   scalar code or colour unit. **inferred:** the four operands arrive unchanged in the four lanes of one register, as the first four of 456's sixteen do.
 - **`490`** (routine; kernel record 490, records 490 to 514 identical in the kernel copy), **established**: the handler of opcode 0x1ea, sent by
   libGLcore's GL_SHININESS path with t, -t, t' and -t', the square roots of the front and back
-  shininess (`ApplyParameterF`, `ody_attrib.s`, `ucode/buzz_isa.md` pass 14), and by the kernel's
+  shininess (`ApplyParameterF`, `ody_attrib.s`, `ucode/buzz_isa.md`, "End marks, operand lanes, the specular operand and colour bit 2"), and by the kernel's
   context restore with operand 0 of two attribute slots and each with bit 31 flipped
   (`odsyRestoreVB`, `odsy_ctxsw.o`). **established** from the fields of records 490 to 514: operands are loaded by `r3` at 490 (operand 0), 491 (3), 492 and 493 (0), 494 (1), 496 (0), 497 to 499 (2) and 500 (3),
-  with 495 idle; parameter-memory reads name `ma` 0x1e4 (490), 0x1e3 (491 and 492) and 0x1ea (494), which hold 2.828427, 0.0 and -0.707107 (`ucode/buzz_isa.md`, pass 12, from the host's constants block). Port P
+  with 495 idle; parameter-memory reads name `ma` 0x1e4 (490), 0x1e3 (491 and 492) and 0x1ea (494), which hold 2.828427, 0.0 and -0.707107 (`ucode/buzz_isa.md`, "The instruction set", from the host's constants block). Port P
   writes R26 (`rb` 0x1a, `b` 0) lanes x, y and z in 492, 493 and 494 (`ln` 4, 5, 6), the words read two records before: 2.828427, 0.0 and 0.0. Port V writes lane w of R26 at 497 (`mc` 0x34) and lane w of R27 at 498 (`mc` 0x36)
   and lanes of R25 at 508 and 512 (`mc` 0x32 and 0x33, `bx` 5). Scalar code 5 (`d1` 5) is set at 497, 498, 500, 501, 506 and 507 and code 0xd at 503 and 505. Port P writes R25 (`rb` 0x19, `b` 2, from the scalar result) lane x in 501, 504, 507, 509 and 511 and lane y in 502, 505 and 510 (`ln` 4 and 5).
   The vector unit issues at 501 (`d0` 0xe, R26 against R26) and 503 (`d0` 0xe, R26 against R27); bit 44 (`d0` 1) is set at 502 and 506. The factor K is loaded (`d2` 0x80) at 496 (`a` 2), 499 and 504. The parameter-memory store flag is set in ten records, in this order of `ma`: 0xf2 (503), 0xf3 (505), 0xf0 (506), 0xf6 (507),
   0xf4 (509), 0xf8 (510), 0xf5 (511), 0xf1 (512), 0xf7 (513) and 0xf9 (514). The end mark 2 is at 510, so 511 to 514 are delay slots and four of the ten stores run in them. No record sets `d2` to an output code or the output word field. **inferred:** it computes ten parameter words from them: it
   combines operands 0 to 3 with the constants 2.828, 0.0 and -0.707 (data words 0x1e4, 0x1e3, 0x1ea)
   through two dot products (R26 with itself at 501; at 503 R26's x to z lanes with R27's w lane, against
-  the same, `ucode/buzz_isa.md` pass 17) and scalar codes 5 and 0xd,
+  the same, `ucode/buzz_isa.md`, "What the diagnostics hold, a third build, the w-lane read and code 6") and scalar codes 5 and 0xd,
   and produces parameter words 0xf0 to 0xf9 (stores at 503 to 514); routine 1265, the two-colour
   set-up, reads that range. **inferred**, numeric run (`software/ucode/runs/shininess-490.json`, code 5 as the
-  product with K, `ucode/buzz_isa.md` pass 15): 0x0f0 and 0x0f4 are the front shininess s,
+  product with K, `ucode/buzz_isa.md`, "Register-load sources, factor timing, code 5 and the operands the rules leave open"): 0x0f0 and 0x0f4 are the front shininess s,
   0x0f1 and 0x0f5 the back shininess s', 0x0f7 is -s', 0x0f8 is 8 + s; 0x0f2, 0x0f3 and 0x0f6
   (-0.707 t, 0.707 t', -s) are read by no routine; 0x0f9, stored at 514, is the refire at 506 of
   (2.828, 0, 0, -t') against itself, 8 + s' (24 for t' = 4), the back-face constant the two-colour
-  set-up 1265 puts in the w lanes of R22 and R24 (`ucode/buzz_isa.md` pass 17). The diagnostic image
+  set-up 1265 puts in the w lanes of R22 and R24 (`ucode/buzz_isa.md`, "What the diagnostics hold, a third build, the w-lane read and code 6"). The diagnostic image
   (`software/ucode/disasm/diagxform.lst`) has the same routine at 490 with R17, R18 and R16 for R26, R27 and
   R25, and gives the same words.
 - **`303`** (routine; kernel record 303, records 303 to 323 identical in the kernel copy), **inferred**: the pixel rectangle of opcode 0x12f, ten
@@ -163,10 +163,10 @@ also exists in the kernel's copy, at the number in the table's Kernel record col
   opcode 0x168, fourteen operands, sent as `0xcf80b968` by the texture paths:
   `DownsampleTextureThruHW` (`ody_texture.s`) and `__glOdysseyImageMovePixelsTexture`
   (`ody_image_move.s`). Operands are loaded by `r3` in 360 to 369 (0, 1, 2, 3, 1, 2, 6, 7, 8, 7) and 379 to 388 (3, 4, 5, 0, 4, 5, 8, 9, 6, 9); no record reads operands 10 to 13 by `r3` 0x1a to 0x1d, and slot 15 is read once, at 378,
-  with colour operation 0x1f20, which is the group of operands 10 to 13. It is the only one of the three rectangle routines that reads the data table: record 360 reads `ma` 0x1e3, the constant 0.0 (`ucode/buzz_isa.md`, pass 12), record 362 loads it as the factor K (`a` 3, `d2` 0x80), and
-  records 363 and 364 (`d1` 0xd, the multiply by K) take lane x of R0, read at 362 and 363; under the pass 13 rules no later record takes those results. Four header records, all with count field 9, sit at 366 and 389 (`s1` 0x116) and 383 and 404 (`s1` 0x216); the stretches that follow them hold
-  16, 5, 14 and 5 records. The word numbers reach 20 in each of the two groups (366 to 388 and 389 to 409); the header count of 9 does not cover them (pass 16 left this open). The word records numbered 16 to 20 are those whose colour field is 0x0009 (370, 374 to 376, 382, 388, 393 to 395, 401, 409),
-  which pass 16 reads as the fifth bit of the word number, not as a colour operation: 370 and 382 are word 16 (code 0x21), 376 is 17, 374 is 18, 375 is 19 and 388 and 409 are word 20 with the last-word bit. The word records with `d2` 0x21 are 369, 370, 381, 382, 400 and 401. Colour words
+  with colour operation 0x1f20, which is the group of operands 10 to 13. It is the only one of the three rectangle routines that reads the data table: record 360 reads `ma` 0x1e3, the constant 0.0 (`ucode/buzz_isa.md`, "The instruction set"), record 362 loads it as the factor K (`a` 3, `d2` 0x80), and
+  records 363 and 364 (`d1` 0xd, the multiply by K) take lane x of R0, read at 362 and 363; under the fire-timing rules no later record takes those results. Four header records, all with count field 9, sit at 366 and 389 (`s1` 0x116) and 383 and 404 (`s1` 0x216); the stretches that follow them hold
+  16, 5, 14 and 5 records. The word numbers reach 20 in each of the two groups (366 to 388 and 389 to 409); the header count of 9 does not cover them (open in `ucode/buzz_isa.md`). The word records numbered 16 to 20 are those whose colour field is 0x0009 (370, 374 to 376, 382, 388, 393 to 395, 401, 409),
+  which `ucode/buzz_isa.md` reads as the fifth bit of the word number, not as a colour operation: 370 and 382 are word 16 (code 0x21), 376 is 17, 374 is 18, 375 is 19 and 388 and 409 are word 20 with the last-word bit. The word records with `d2` 0x21 are 369, 370, 381, 382, 400 and 401. Colour words
   (`s1` 0x81, colour field 0x000a) are 384 and 385 as words 1 and 2, 386 and 387 as words 11 and 12, and 405 to 408 repeat them. The first stretch names words 5, 15, 6 (code 0x21), 16, 8, 9, 7, 18, 19, 17, 3, 4, 13, 14, 6 (0x21) and 16 (0x21);
   scalar code 5 (`d1` 5) is set at 398 and 399 and nowhere else in the routine. The end mark 2 is at 405 and 406 to 409 are its delay slots. **inferred** from this and `retools/tools/odsy/buzz_ucode_dataflow.py`: it selects operands 0 to 9 and the slot-15 group into the words of the corner packets;
   no field issues a dot product, so it computes none. The grouping of the four headers into packets, and what the words 13 to 20 mean, are **unknown**.
@@ -175,16 +175,16 @@ also exists in the kernel's copy, at the number in the table's Kernel record col
   with four floats (`odsyRestoreXform`, `odsy_ctxsw.o`); libGLcore's lighting does the same
   (`ody_lighting.s`). **established** from the fields of records 410 to 417: record 410 reads slot 14 (`r3` 0xe) with colour operation 0x1f20, the code the vertex routines use for the colour slot;
   411 and 412 are idle; the end mark 2 is at 413 (every other field at the idle value); 414 to 416 are idle; and 417, the last delay slot, carries colour field 0xc008, which sets bit 31 and bit 30 with address 0 and the idle operation 0x08.
-  Nothing else is set: no vector, scalar, parameter or output field. **inferred** (pass 13 reads the colour-field bits): the slot-14 floats go into the colour unit at 410 and 417 stores that value,
+  Nothing else is set: no vector, scalar, parameter or output field. **inferred** (the fire-timing rules read the colour-field bits): the slot-14 floats go into the colour unit at 410 and 417 stores that value,
   bit 31 being a store and bit 30 adding the base in sequencer 0x32, so the word lands at the address the host loaded into 0x32, as one four-float vector per data-load word.
 - **`1221`** (routine; kernel record 1122), **established**: the null routine. Its only record is
   the end mark with every other field at the idle value, followed by four idle records.
   `AddProgram` (`ody_program.s`, source lines 1172 to 1192) puts it in sequencers 0x2a and 0x2c
   and at the end of every program list, and the 4103 patch's libGLcore uses 1122 for the same
-  purpose against its older program. It is the null routine: its one effect is its end mark 2, which ends the command (`ucode/buzz_isa.md`, pass 14), which is why it closes every list.
+  purpose against its older program. It is the null routine: its one effect is its end mark 2, which ends the command (`ucode/buzz_isa.md`, "End marks, operand lanes, the specular operand and colour bit 2"), which is why it closes every list.
 - **`520`** (routine; kernel record 520), **established**: a second copy of the null routine,
   bit for bit the same as record 1221 and its four delay slots in the listing
-  `software/ucode/disasm/buzz_xform.lst`. No table record or `AddProgram` immediate names it. It is a null routine: its one effect is its end mark 2, which ends the command (`ucode/buzz_isa.md`, pass 14).
+  `software/ucode/disasm/buzz_xform.lst`. No table record or `AddProgram` immediate names it. It is a null routine: its one effect is its end mark 2, which ends the command (`ucode/buzz_isa.md`, "End marks, operand lanes, the specular operand and colour bit 2").
 - **`214`** (routine; kernel record 214), **inferred**: the unlit, untextured vertex program, first
   vertex. The kernel textport (`odsy_tpinit` in `odsy_tport.o`, start-up stream `buzz_init`) and
   libGLcore's table record 0 (0x0dae4680) set sequencers 0x29, 0x2a and 0x2c to 214, 224 and 234.
@@ -202,7 +202,7 @@ also exists in the kernel's copy, at the number in the table's Kernel record col
   so its 1/w is 1. **established** against an expected value for words 5 and 6 and for the last
   vertex leaving through 234: the field diagnostics' points test, run through 214, 224 and 234 of
   `diagxform.bin` (records equal to these), reproduces the C simulator's stored frames pixel for
-  pixel (`ucode/buzz_isa.md`, pass 18; `retools/tools/odsy/odydiags_frame_check.py`).
+  pixel (`ucode/buzz_isa.md`, "The points test of the field diagnostics as an expected value"; `retools/tools/odsy/odydiags_frame_check.py`).
 - **`51`** (routine; kernel record 51), **inferred**: texture generation from planes, added when any
   of S, T, R or Q uses an eye-linear or object-linear mode (`ody_program.s`, source line 1097).
   Inputs: the position slot and the four planes at parameter words 0x100 to 0x10f
@@ -280,7 +280,7 @@ dimension from the 1D, 2D and 3D enables) and line 753 (texture generation on).
   the list when hardware clip planes are on (`ody_program.s`, source line 1137). **established** from the fields of records 0 to 11: record 0 loads slot 0 (`r3` 0, `d0` 0xc) and issues on R9; records 1 to 9 issue (`d0` 9) on R10, R11, R12 (`r1` 0xa, 0xb, 0xc),
   then R3, R0, R1, R4, R2 (3, 0, 1, 4, 2) and R25 (0x19 at 9); 10 carries no issue and 11 loads from R27 (`d0` 6, `r2` 0x1b, a register load). The end mark 1 is at 7, so 8 to 11 are its delay slots. Parameter-memory reads
   name `ma` 0x120 to 0x12b in order in records 0 to 11. Port P writes R25 (`rb` 0x19) lanes x to w (`ln` 4 to 7) in 2 to 5 from words 0x120 to 0x123, R26 (`rb` 0x1a) lanes x to w in 6 to 9 from 0x124 to 0x127, and R25 lanes x and y in 10 and 11 from 0x128 and 0x129
-  (lanes z and w follow in 12 and 13, which belong to routine 12). Port V writes R27 lanes x to w (`mc` 0x36, `bx` 4 to 7) in 7 to 10. No scalar, output or colour field is set. **inferred** by the pass 13 rules: the
+  (lanes z and w follow in 12 and 13, which belong to routine 12). Port V writes R27 lanes x to w (`mc` 0x36, `bx` 4 to 7) in 7 to 10. No scalar, output or colour field is set. **inferred** by the fire-timing rules: the
   four issues on R9 to R12 give the eye coordinates MV times P in R27 (written 7 to 10); the five on R3, R0, R1, R4, R2 are the position products of the vertex transform, taken by the vertex routine after it; plane A sits in R25 (written 2 to 5) and is latched at 9, and the fire that
   dots it with the eye coordinates the load at 11 put in B is the first record of routine 12. Inputs: the position slot, the modelview rows R9 to R12, the combined rows R0 to R4, and the eye-space planes
   `__glOdysseyValidateClipPlanes` stores at parameter words 0x120 to 0x12b, one plane of four words per enabled plane (`ody_context.s`, source lines 1761 to 1790).
@@ -293,7 +293,7 @@ dimension from the 1D, 2D and 3D enables) and line 753 (texture generation on).
 - **`26`** (routine; kernel record 26; records 26 to 39 identical in the kernel copy), **inferred**: the clip-plane follow-up when texturing is on
   without texture generation (`ody_program.s`, line 1139). **established** from the fields of records 26 to 39: record 26 loads slot 3 (`r3` 3, `d0` 0xd) and issues on R8, 27 and 28 issue on R5 and R6 (`d0` 9), 29 is a fire (`d0` 1), 30 to 34 are idle,
   the end mark 1 is at 35, and the output records are word field 5 at 36 (`s1` 0x80), `d2` 0x08 at 37 (no word), `d2` 0x26 with word field 3 at 38 and 4 at 39. The delay slots are 36 to 39. No record reads parameter memory (`ma` 0). **inferred:** it
-  transforms the texture-coordinate slot by the rows R8, R5 and R6 (q, s, t) and, by the pass 13 rules, outputs word 5 (36) from the plane A product fired at 26, consumes q (0x08) and outputs s and t multiplied by 1/w (0x26) as words
+  transforms the texture-coordinate slot by the rows R8, R5 and R6 (q, s, t) and, by the fire-timing rules, outputs word 5 (36) from the plane A product fired at 26, consumes q (0x08) and outputs s and t multiplied by 1/w (0x26) as words
   3 and 4. With texturing only plane A is used, which matches `__glOdysseyGetNumHWClipPlanes`
   lowering the hardware plane count when texturing (`ody_clip.s`, source lines 138 to 151).
 - **`40`** (routine; kernel record 40; records 40 to 50 identical in the kernel copy), **inferred**: the clip-plane follow-up with texturing and
@@ -304,9 +304,9 @@ dimension from the 1D, 2D and 3D enables) and line 753 (texture generation on).
   **established** from the fields: it reads parameter words `ma` 0x140 to 0x14f in records 278 to 293 and 0x1f5 and 0x1f6 in 294 and 295,
   one a record; from 279 to 296 each record is a lane-mode read of R16 (`a` 1, `r2` 0x10, `r1` alternating 0 and 1), and port P writes R16 (`rb` 0x10, `b` 0) lane x in 280, 282 and every even record to 296 and lane y in the odd records 281 to 297 (`ln` 4 and 5),
   from the word read two records before. Scalar code 8 (`d1` 8) is set in 280 to 297. The output word field counts 0 to 11 in 286 to 297 (`s1` 0x80, no `d2` code, no header record), then 12 at 298 (the end mark 2, `s1` 0x80), 13 and 14 at 299 and 300
-  (which also carry port V writes of R16, `mc` 0x20, `bx` 4 and 5, `b` 1), 15 at 301 and word field 0 with colour bit 0 set (0x0009) and the last-word bit at 302: that is word 16, so the routine names seventeen words, 0 to 16 (`ucode/buzz_isa.md`, pass 16).
+  (which also carry port V writes of R16, `mc` 0x20, `bx` 4 and 5, `b` 1), 15 at 301 and word field 0 with colour bit 0 set (0x0009) and the last-word bit at 302: that is word 16, so the routine names seventeen words, 0 to 16 (`ucode/buzz_isa.md`, "The scalar operand bit, codes 4, 3, 0xb and 6, word 0x0f9, the fifth word-index bit and the unresolved operands").
   The delay slots are 299 to 302. No record sets `ln` 6 or 7, `d0`, `mc` store flags or the colour operation other than 302's.
-  **inferred** that it is a parameter dump, by the pass 13 rules: the output stage takes the scalar result four records before each word record, so word k of 0 to 15 (records 286 to 301) takes the code 8 result at 282 + k, which is parameter word 0x140 + k read at 278 + k, and passes it unchanged;
+  **inferred** that it is a parameter dump, by the fire-timing rules: the output stage takes the scalar result four records before each word record, so word k of 0 to 15 (records 286 to 301) takes the code 8 result at 282 + k, which is parameter word 0x140 + k read at 278 + k, and passes it unchanged;
   word 16 (302) has no scalar result four records before, and parameter words 0x1f5 and 0x1f6, read at 294 and 295, reach R16 but no later record reads them. The stream carries no `d2` code, so the pairing of word and parameter rests on that timing rule alone.
   It computes nothing.
 
@@ -326,7 +326,7 @@ sets a bit in the program key and adds no routine.
   R16 (615 to 617), two dot products of the working registers R19 and R18 against the latch (620, 621)
   and, through scalar code 4 on the eye x, y and z products, the per-vertex viewer vector in R26
   (623 to 625): minus the eye position, GL's local viewer vector, in the numeric run
-  `software/ucode/runs/local-viewer-611.json` with code 4 as negation (`ucode/buzz_isa.md`, pass 16); it stores
+  `software/ucode/runs/local-viewer-611.json` with code 4 as negation (`ucode/buzz_isa.md`, "The scalar operand bit, codes 4, 3, 0xb and 6, word 0x0f9, the fifth word-index bit and the unresolved operands"); it stores
   parameter word 0x1f4 at 620 like 626. Outputs: R16 holds the eye normal and R26 the viewer vector
   for the lighting core 668 or 694.
 - **`626`** (routine; kernel record 626), **inferred**: the first-light set-up for a local light
@@ -364,9 +364,9 @@ sets a bit in the program key and adds no routine.
   with code 0xe (results back at 710 to 712 and 714 to 716), so both come out unit vectors: a
   numeric run (`software/ucode/runs/local-viewer-611.json`, `515 606 611 694`) gives |v|² = 4.13 and GL's
   unit viewer vector (-0.148, 0.098, 0.984) and unit light vector (0.127, 0.399, 0.908)
-  (`ucode/buzz_isa.md` pass 17). R17 holds the light direction that 656 writes at 695 to 697 (the
-  w lanes of the registers 656 loads, `ucode/buzz_isa.md`, pass 15). The operand of a third code 1
-  at 709 is unknown, since no product arrives there under the pass-13 timing. It then latches and
+  (`ucode/buzz_isa.md`, "What the diagnostics hold, a third build, the w-lane read and code 6"). R17 holds the light direction that 656 writes at 695 to 697 (the
+  w lanes of the registers 656 loads, `ucode/buzz_isa.md`, "Register-load sources, factor timing, code 5 and the operands the rules leave open"). The operand of a third code 1
+  at 709 is unknown, since no product arrives there under the fire-timing rules. It then latches and
   loads R26 with w = 1 (714, R16's w lane) and loads R17 with w = 1 (717), so the fires at 715 and
   718 are 2 and 1 + v.l, half the squared length of the half vector v + l. In the same records it
   finishes the vertex: the texture rows t and r on slot 3 and the clip z, x, y and z rows on the
@@ -391,7 +391,7 @@ sets a bit in the program key and adds no routine.
   and 2 by slots 7 and 8 (operations 0x4020, 0x4120, 0x4220) and stores results at working
   addresses 25 to 30. Outputs: the read of R23.x at 733 that starts the finish's coordinate output.
   The code-4 results of 731 (N.L) and 733 reach no unit of any finish at the four-record distance;
-  the finish's word 6 is 1/w, which d2 0x25 sends without a scalar input (`ucode/buzz_isa.md`, pass 16).
+  the finish's word 6 is 1/w, which d2 0x25 sends without a scalar input (`ucode/buzz_isa.md`, "The scalar operand bit, codes 4, 3, 0xb and 6, word 0x0f9, the fifth word-index bit and the unresolved operands").
 - **`734`** (routine; kernel record 734), **inferred**: the attenuated form of 719 for a local
   light (`ody_program.s`, line 874), twenty-four records against fifteen. Inputs: 719's registers
   and shininess words, plus light word 7 and R22.y, which the lighting core 694 or 668 filled with
@@ -404,7 +404,7 @@ sets a bit in the program key and adds no routine.
   742 the routine repeats 719's work in a different schedule: two reciprocal square roots, the spot
   exponent negated by code 0xc, K from words 0x0f4 and 0x0f5, four code-5 and two code-4 results,
   and the colour products 0x4020, 0x4220 and 0x4120 with the diffuse and specular slots. Its last
-  record, 757, carries a code-4 operation whose result no finish consumes (`ucode/buzz_isa.md`, pass 16) and reads R23.x; in between it
+  record, 757, carries a code-4 operation whose result no finish consumes (`ucode/buzz_isa.md`, "The scalar operand bit, codes 4, 3, 0xb and 6, word 0x0f9, the fifth word-index bit and the unresolved operands") and reads R23.x; in between it
   computes 719's terms with the attenuation registers latched in front of them.
 - **`768`** (routine; kernel record 768), **inferred**: lighting for each further light that is
   directional (`ody_program.s`, line 862). Inputs: the next light's record, words 0 to 2 (its
@@ -601,7 +601,7 @@ from the routine map below.
   the fragment light that set-up 1304 left in R18 (latched at 1323), and runs six code-5 and two
   code-2 operations. The code-5 records take the three eye-normal products after K is loaded with
   0.5 (word 0x1e1, record 1315), so they send half of each component with its sign (code 5 as the
-  product with K, `ucode/buzz_isa.md` pass 15). Outputs, under a header for ten words: 1/w, x/w, y/w and
+  product with K, `ucode/buzz_isa.md`, "Register-load sources, factor timing, code 5 and the operands the rules leave open"). Outputs, under a header for ten words: 1/w, x/w, y/w and
   z/w (0x2b, 0x46, 0x26) as words 6, 8, 9 and 7, the colour slot as words 1 and 2 (0x1f20, 0x1932)
   and colour-unit copies of the per-vertex fragment terms as words 3, 4 and 5 (0x1f36, 0x1f16, 0x1f14).
 - **`1348`** (routine; kernel record 1249), **established** selection, **inferred** arithmetic: the
@@ -645,7 +645,7 @@ from the routine map below.
   R17 and the scaled N.H against R18, turns the latter into the specular factor with code 3, and
   computes the colour in the colour unit: emission plus address 25 times the ambient slot, plus N.L
   times light 0's diffuse colour times the diffuse slot, plus the code-3 factor times its specular
-  colour times the specular slot (`ucode/buzz_isa.md`, pass 13). Outputs, under a header for seven
+  colour times the specular slot (`ucode/buzz_isa.md`, "Fire timing, the output stage across routines, the factor K and the colour-unit address"). Outputs, under a header for seven
   words: 1/w (0x2b) as word 3, x/w (0x46) as 5, y/w and z/w (0x26) as 6 and 4, and the colour as
   words 1 and 2.
 - **`1520`** (routine; kernel record 1421), **established** selection, **inferred** arithmetic: the
@@ -658,7 +658,7 @@ from the routine map below.
   (1, 0, 0, 1) against (code-6 result, 0, 0, 8 + s) before code 3. A numeric run with a normal of
   length 2 (`software/ucode/runs/normalize-1520.json`, `515 1226 1520.. 1541.. 1541..`, `--code 6=mulF`)
   gives |n|² = 4, N.L = 0.928 and the code-3 operand 8.80338, the values of the unit normal
-  (`ucode/buzz_isa.md` pass 17). It also transforms the
+  (`ucode/buzz_isa.md`, "What the diagnostics hold, a third build, the w-lane read and code 6"). It also transforms the
   texture coordinate; outputs: a ten-word packet with s, t and r as words 3 to 5 and the colour as
   words 1 and 2.
 - **`1545`** (routine; kernel record 1446), **established** selection, **inferred** arithmetic: the
@@ -667,7 +667,7 @@ from the routine map below.
   for the following vertices (two code-1, three code-6 and two code-3 operations per pass) and outputs
   1520's ten-word packet. 1545 is not where a pass starts: it sits five records after 1540, the end
   mark the patch copies to 1535, inside the loop that sequencer 0x2a starts at 1541; that loop runs
-  1541 to 1560, with its value-3 mark at 1556, and the runs of pass 17 enter it there
+  1541 to 1560, with its value-3 mark at 1556, and the diagnostic runs enter it there
   (`ucode/buzz_isa.md`).
 - **`1580`** (routine; kernel record 1481), **established** selection, **inferred** arithmetic: the
   per-vertex entry of table record 6 (at 0x0dae4830 in `libGLcore.so`), two directional lights with
@@ -716,8 +716,8 @@ from the routine map below.
   lighting products (1763 to 1766, and 1782 to 1785 in the loop pass) are the normal against R17,
   R18, R21 and R22: front N.L, the front code-3 operand 8 + s (1 - N.H), back N.L with the normal
   negated, and the back operand 8 + s' (1 + N.H); a numeric run gives GL's four values
-  (`software/ucode/runs/two-sided-1752.json`, `ucode/buzz_isa.md` passes 15 and 17). **inferred**. The
-  diagnostic image schedules this program differently and computes the same products (pass 17).
+  (`software/ucode/runs/two-sided-1752.json`; the register-load and diagnostics sections of `ucode/buzz_isa.md`). **inferred**. The
+  diagnostic image schedules this program differently and computes the same products (`ucode/buzz_isa.md`, "What the diagnostics hold, a third build, the w-lane read and code 6").
 - **`1775`** (routine; kernel record 1676), **established** selection, **inferred** arithmetic: the
   nineteen records closing the one-light, two-colour program of table record 7 (+16 at 0x0dae4888 in
   `libGLcore.so`); mark 1784 sits five before the alternate loop entry 1789. It takes 1752's
@@ -932,7 +932,7 @@ The second list of a program runs once when `__glOdysseySetProgram` selects it (
   **inferred:** the work is in its four delay slots, which read data words 0x1e3 and 0x1e0 and
   produce 0.0 in R17's w lane and 1.0 in R16's, so each program starts with those two lanes set. It is a register set-up: those two lane writes are all it does. The two lanes are the constants a
   register read appends when its r2 field names R16 or R17: the read takes x to z from r1 and w from
-  r2, so a three-component vector is dotted with w = 1 or w = 0 (`ucode/buzz_isa.md` pass 17).
+  r2, so a three-component vector is dotted with w = 1 or w = 0 (`ucode/buzz_isa.md`, "What the diagnostics hold, a third build, the w-lane read and code 6").
 - **`606`** (routine; kernel record 606), **established**: the set-up routine of every program built
   without the table (`ody_program.s`, source line 1180). **inferred:** its record and delay slots
   read the constant 0.0 (data word 0x1e3) three times and write it into the w lane of R13, R14 and
@@ -962,7 +962,7 @@ The second list of a program runs once when `__glOdysseySetProgram` selects it (
   `retools/tools/odsy/buzz_ucode_dataflow.py --numeric`): with word 0x0f7 = -s' from 490, program 1752 dots
   the normal with R21 to give the back N.L and with R22 to give 8 + s' (1 + N.H), the back-face
   specular operand GL needs for the negated normal; both equal the GL values for the run's state
-  (`ucode/buzz_isa.md` pass 15).
+  (`ucode/buzz_isa.md`, "Register-load sources, factor timing, code 5 and the operands the rules leave open").
 - **`1286`** (routine; kernel record 1187), **established** selection, **inferred** arithmetic: the
   second set-up routine, after 1226, of table record 12 (+56 at 0x0dae4a18 in `libGLcore.so`), the
   one that mixes vertex lights with a directional fragment light. It takes parameter words 0x080 to
@@ -993,7 +993,7 @@ The second list of a program runs once when `__glOdysseySetProgram` selects it (
   reciprocal of clip w the output stage formed in the lighting core (d2 0x10) and the colour unit's
   working addresses. It passes
   R23.x, .y and .z through code 8 and outputs x as word 8 (d2 0x44), y as word 9 (0x24) and z as word
-  7 (0x26), 1/w as word 6 (0x25, `ucode/buzz_isa.md`, pass 16), writes a header for ten words at 983, and in the
+  7 (0x26), 1/w as word 6 (0x25, `ucode/buzz_isa.md`, "The scalar operand bit, codes 4, 3, 0xb and 6, word 0x0f9, the fifth word-index bit and the unresolved operands"), writes a header for ten words at 983, and in the
   colour unit adds the light-relative ambient product with slot 6 (0x4028) to the stored sums and
   sends the lit colour as words 1 and 2 (0x1a9a).
 - **`986`** (routine; kernel record 887), **established** selection, **inferred** arithmetic: 975
@@ -1013,7 +1013,7 @@ The second list of a program runs once when `__glOdysseySetProgram` selects it (
   one-colour finish when the light loop leaves its attenuation or spot flag set, and the
   colour-index finish (`ody_program.s`, source lines 967 and 951). Inputs: R23, the output
   stage's reciprocal of clip w and working addresses 25 and 26; its 0x25 at 1017 has no scalar
-  result four records before it after 719, 734 or 768 (`ucode/buzz_isa.md`, pass 16). Outputs, over ten records: a header
+  result four records before it after 719, 734 or 768 (`ucode/buzz_isa.md`, "The scalar operand bit, codes 4, 3, 0xb and 6, word 0x0f9, the fifth word-index bit and the unresolved operands"). Outputs, over ten records: a header
   for ten words in its first record, R23's three lanes through code 8 to words 8, 9 and 7, 1/w as
   word 6 from code 0x25, and a colour unit that only reads working addresses 25 and 26 (0x9930, 0x9a38) and sends
   the sum as words 1 and 2 (0x1b3a); unlike 975 it adds no ambient product of its own.
@@ -1037,7 +1037,7 @@ The second list of a program runs once when `__glOdysseySetProgram` selects it (
   separate-specular finish with two colours (`ody_program.s`, source line 958). Inputs: R23, the
   output stage's 1/w and working addresses 26 to 30. It selects R23's lanes through code 8 and
   outputs them under a header for sixteen words; y lands in word 16 (record 1063: word field 0 with
-  bit 16 set, the field's fifth bit, `ucode/buzz_isa.md`, pass 16). The colour unit
+  bit 16 set, the field's fifth bit, `ucode/buzz_isa.md`, "The scalar operand bit, codes 4, 3, 0xb and 6, word 0x0f9, the fifth word-index bit and the unresolved operands"). The colour unit
   reads working addresses 26 to 30 and sends colour words 1 and 2, 6, 7 and 8, 9 and 10, and 11 and
   12: front and back primary and specular colours for two-sided separate specular.
 - **`758`** (routine; kernel record 758), **established** selection, **inferred** arithmetic: added
@@ -1049,7 +1049,7 @@ The second list of a program runs once when `__glOdysseySetProgram` selects it (
 - **`792`** (routine; no kernel record), **established**: the attenuation-or-spot routine used when the
   environment variable `ODYSSEY_SPOT_INTERPOLATE` is set (the string at 0x0dae4d88, passed to `getenv` at
   source line 961). `AddProgram` then adds 792 and 780 instead of 768. It is the 95-record routine the
-  kernel's older copy lacks, so the variable selects code that 6.5.30m added. **inferred** from a run after 656 and 694 (`retools/tools/odsy/buzz_ucode_dataflow.py`): its inputs are the registers 694 left (R18, R19), light word 14 and the constants 0.0, 1.0, -1.0, 1/32 (0x1ee), 131072 (0x1ec) and -32 (0x1ed). It fires one value x twice (797, 798), runs code 0xb on x and code 3 on x + 1/32, and subtracts the two results (825); it adds and subtracts 131072 to x (832, 840), which in single precision rounds x to a multiple of 1/64, and subtracts that from x to leave the remainder (848); code 5, just after K is loaded with -32 (853), turns the remainder into a weight, and the dot product at 860 adds the code-0xb result to the weight times the difference before code 4 (866). That is a linear interpolation between two samples 1/32 apart, which matches the variable's name. **inferred**, numeric run `software/ucode/runs/spot-interpolate-792.json` replayed from 796: the result equals the interpolation between two table entries exactly when codes 0xb and 3 read one table at the entry at or below their operands and the sum x + 131072 keeps 1/32 and rounds down; with IEEE single rounding the weight runs from -0.25 to 0.25 and the result leaves the interval (`ucode/buzz_isa.md`, pass 16). The colour unit then multiplies the light-relative specular, diffuse and ambient colours (0x4220, 0x4120, 0x4028, 0x4020) as 768 does, and the routine outputs no vertex word.
+  kernel's older copy lacks, so the variable selects code that 6.5.30m added. **inferred** from a run after 656 and 694 (`retools/tools/odsy/buzz_ucode_dataflow.py`): its inputs are the registers 694 left (R18, R19), light word 14 and the constants 0.0, 1.0, -1.0, 1/32 (0x1ee), 131072 (0x1ec) and -32 (0x1ed). It fires one value x twice (797, 798), runs code 0xb on x and code 3 on x + 1/32, and subtracts the two results (825); it adds and subtracts 131072 to x (832, 840), which in single precision rounds x to a multiple of 1/64, and subtracts that from x to leave the remainder (848); code 5, just after K is loaded with -32 (853), turns the remainder into a weight, and the dot product at 860 adds the code-0xb result to the weight times the difference before code 4 (866). That is a linear interpolation between two samples 1/32 apart, which matches the variable's name. **inferred**, numeric run `software/ucode/runs/spot-interpolate-792.json` replayed from 796: the result equals the interpolation between two table entries exactly when codes 0xb and 3 read one table at the entry at or below their operands and the sum x + 131072 keeps 1/32 and rounds down; with IEEE single rounding the weight runs from -0.25 to 0.25 and the result leaves the interval (`ucode/buzz_isa.md`, "The scalar operand bit, codes 4, 3, 0xb and 6, word 0x0f9, the fifth word-index bit and the unresolved operands"). The colour unit then multiplies the light-relative specular, diffuse and ambient colours (0x4220, 0x4120, 0x4028, 0x4020) as 768 does, and the routine outputs no vertex word.
 
 #### Fragment lighting routines
 

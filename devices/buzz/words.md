@@ -924,14 +924,14 @@ The inventory's second store scan lists every constant the kernel and library st
   Inferred from the pair (0, 0x0fffffff) that these are the bottom and top byte addresses of the memory range unprivileged writes may reach (`buzz/README.md`, block 0x054); the code shows the values and their order only.
 - `0x8e809015` (data-load word, `odsy_ctxsw.o`): **established.**
   `odsyRestoreXform` loads its high half with `lui 0x8e80` at 0x2790 and pushes it with four floats after the lighting data address in register 0x32, once for entry 24 and then for entries 0 to 23.
-  The bit-23 and count-field decoding makes it a four-operand word; the data memory it fills is described in `buzz/README.md` (replay pass 2).
+  The bit-23 and count-field decoding makes it a four-operand word; the data memory it fills is described in `buzz/README.md` section 4.
 - `0x9080bda2` (16-operand block word, `odsy_ctxsw.o`): **established.**
   `odsyRestoreXform` completes it with `ori t9,t9,0xbda2` at 0x27e8 and stores it at 0x2810 inside the register 0x31 replay loop, ahead of each run of sixteen words.
   The word's field layout is unknown; [`words.md`](words.md) above ties it to the 512-word table behind register 0x31.
   The X server's default-state set-up (`odsyInitDefaultHW`, `odyssey.so` 0x15c68d0 inside it) also sends it, after setting register `0x31`, followed by 16 floats computed from the screen size; the OpenBSD console set-up sends it with 16 constants. **software expectation** (carried from the Origami datasheet reading; `odyssey.so` not re-read here). That the table behind register `0x31` is the transform engine's matrix and constant store is **inferred** (OpenBSD labels its upload the transform set-up).
 - `0x9080bdc8` (16-operand block word, `odsy_ctxsw.o`): **established.**
   Built in `odsyRestoreXform` by `lui t2,0x9080` at 0x2af8 and `ori` at 0x2b04, and sent once register 0x34 is set to index 0, followed by sixteen words from the saved hardware state.
-  Register 0x34 is a 68-word table; this block is its first sixteen words (`buzz/README.md`, replay pass 4).
+  Register 0x34 is a 68-word table; this block is its first sixteen words (`buzz/README.md` section 4).
 - `0x908091df` (four-operand block word, `odsy_ctxsw.o`): **established.**
   `odsyRestoreXform` completes it with `ori` at 0x2c00 after `lui a2,0x9080` at 0x2bf4 and sends it at register 0x34 index 16 with four words from the saved state.
   These are table words 16 to 19 of the 68-word table of register 0x34.

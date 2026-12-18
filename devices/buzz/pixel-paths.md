@@ -442,8 +442,7 @@ value above 0xff and a non-index source into an index window and reading both ba
   selects no microcode routine ([`ucode/buzz_routines.md`](../../software/ucode/buzz_routines.md), "How a command word reaches a
   routine"); the copy is executed by the board itself. No routine or address holds a
   format-compare for it, and the question stays under "What the board does with the read and
-  write header fields" in [open-questions.md](../../questions/README.md). Why the earlier passes did
-  not cover it: they read how the library and X module build the words (this file's header and
+  write header fields" in [open-questions.md](../../questions/README.md). Those reads covered how the library and X module build the words (this file's header and
   copy sections, `odsyCopyRectBody` in [opengl.md](../../software/opengl/opengl.md)), and the board-side meaning of
   word 4's codes was listed as open without a case that discriminated raw from converted
   movement. This section adds the first such case, from the recorded boot.
@@ -705,7 +704,7 @@ addresses. No vendor source was read for any item here.
   The board holds only the raster colour, index and texture coordinates, which the library queries back with
   `__glOdysseyUpdateRasterPos`; no header or burst word carries z, **established**. A colour `glDrawPixels` or
   `glCopyPixels` to a window runs under the application's state, because the transfer's state loader restores the
-  application's blocks 0x004, 0x021 and 0x052 (see the draw-description reading below; this replaces an earlier reading that the transfer ran under the default block). Whether the board's
+  application's blocks 0x004, 0x021 and 0x052 (see the draw-description reading below), not the default block. Whether the board's
   copy engine tests depth is **unknown** (the library sets no bit for it); would be settled by a depth-enabled
   `glCopyPixels` of colour over a nearer fragment, read back.
 - **established.** No routine that writes colour images (the write routine's transfer branch, the copy routine, the colour download step) has a header bit or
@@ -735,10 +734,10 @@ texture move's filter bits are not the application's.
   block 0x052 `0x01ffffff` (every write enable, depth write included) and block 0x005 `0x2400`; block 0x004 is not written, so it is 0 if the
   context starts zeroed (**inferred**: no depth test, blend, stencil test or alpha test during a transfer). The only users of the user save inside a step
   are the loader at 0x0d9bff00, which copies the user's 0x004, 0x021, 0x052 and descriptor word back (the texture move calls it, at 0xd9bc5c4; the write routine calls it at 0xd9bb2f4 on the path entered at 0xd9bb22c when the destination's byte +8 is set and the fifth argument matches), and the write
-  routine's 0x052 replacement at 0xd9ba89c (destination byte +10). `__glOdysseyImageDescribeWindow` (0x0d989710) is called with second argument 0 for the draw description and 1 for the read description (callers 0x0d965b80 to 0x0d965bf0): with 0 it stores buffer code -3 and the value 1 into byte +8 (0x0d989a10), and with a nonzero argument it stores -4 and 1 into byte +9 (0x0d98978c to 0x0d989794); it zeroes byte +10. **established** (shipped listing); this replaces an earlier reading that a window description sets byte +9.
+  routine's 0x052 replacement at 0xd9ba89c (destination byte +10). `__glOdysseyImageDescribeWindow` (0x0d989710) is called with second argument 0 for the draw description and 1 for the read description (callers 0x0d965b80 to 0x0d965bf0): with 0 it stores buffer code -3 and the value 1 into byte +8 (0x0d989a10), and with a nonzero argument it stores -4 and 1 into byte +9 (0x0d98978c to 0x0d989794); it zeroes byte +10. **established** (shipped listing);
 - **established (corrects the zoom filter).** The texture move changes only the texture-mode bits listed above, so its TEXMODE4 is the default block's after
   the transfer's loader: `0x03640000`, with bits 25:23 then forced to 6 (`0x03000000` as written). Minification bits 7:5 and magnification bits 4:1 are 0 (NEAREST), wrap bits 13:8 are 0 (REPEAT), bit 17 and bit 28 are clear. The zoom
-  samples nearest. The earlier reading of the application's texture state with an object default of `0x82` is wrong.
+  samples nearest.
   The loader at 0xd9bff00 gives the zoom rectangle the application's block 0x004, 0x021 and 0x052, so its fragment operations are the application's.
 - **inferred (z of a colour write).** The colour burst and the write routine's rectangle carry z in the ten-operand block `0xcf80a92f`: the first four floats are read from the record the context points to at +0xf8
   (0xd9ba7c0 to 0xd9ba7f4, stored at 0xd9baa94 to 0xd9baaa8), one z for the whole rectangle. The texture move instead computes z with
@@ -932,7 +931,7 @@ eight floats (a2: source x0, y0, x1, y1 then destination x0, y0, x1, y1) and the
 - **established** (0xd9b7a54 to 0xd9b7ad8): `E` is 1 when the destination's x0 (box word 4, rounded up) lies in
   `[source x0, source x1]` (box words 0 and 2). `B` is 1 when the destination's box word 7 (rounded up) lies in
   `[source box word 3, source box word 1]`, in that order, so for an ordinary box with y0 below y1 it is 0 (the
-  earlier reading "destination y within the source y range" was looser than the code). `E` and `B` become header word 7 bits 31
+  the rule "destination y within the source y range" is looser than the code). `E` and `B` become header word 7 bits 31
   and 30 as well. They compare numbers, not surfaces: an object box starts at 0, so a copy into a window at x 0 to the object
   width gives `E` 1 whatever the buffers hold.
 - **established** (0xd9b7a2c to 0xd9b7a4c, 0xd9b8ac4 to 0xd9b8cd4): when the destination's byte +8 is set (the bound draw
@@ -1251,11 +1250,11 @@ to re-read them.
   settled by a register-level test with the record's corners swapped and word 6 held. How the host builds the box from the
   negative zoom (the caller at 0xd9b8cc8) was not read.
 
-## Corrections (2026-11-10)
+## Copy block and buffer-select readings
 
-An independent re-check of the copy-block and buffer-select text against the shipped libGLcore and kernel found three errors, all confirmed, and weakened one reading:
+Checked against the shipped libGLcore and kernel:
 
-- The copy block's front bit (operand 2 bit 31) was said to track the displayed buffer across a swap and to be recomputed from swap state. It is set only from the GL draw-buffer selection when the copy is built; the swap routine sends no copy words. The swap tracking evidence belongs to bit 31 of registers 0x608 and 0x609. Behaviour change: the copy's front bit does not follow swaps.
-- Copy operand 7 bits 23:19 were described as the nibble above the pixel-size code. Bits 23:20 are the destination's first field code and bits 19:16 one 4-bit size field. No buffer select there still holds. The 3-bit pixel-size pin for ordinary write headers (18:16) is unchanged; the copy sender writes a 4-bit field.
-- The destination base unit was graded established under a heading that covers the sender's fields. It is **established** as 16 bytes by the memory manager, not by the sender: `odsy_mm_commit` shifts a 512-byte extent number left 5, which is the same quantity in 16-byte units (512 / 16 = 32), so the shift does not suggest 32 bytes ([measured.md section 4](measured.md#4-the-frame-buffer-the-driver-configures-traced-driver-in-iris), [board memory layout](../board/memory-layout.md)).
-- Weakened: the select-between-bases reading of the front bit, because the pixel-buffer attach path zeroes the second base when its flag bit 1 is set.
+- The copy block's front bit (operand 2 bit 31) is set only from the GL draw-buffer selection when the copy is built; the swap routine sends no copy words. The swap tracking evidence belongs to bit 31 of registers 0x608 and 0x609, so the copy's front bit does not follow swaps.
+- Copy operand 7 bits 23:19 hold the destination's first field code (bits 23:20) and one 4-bit size field (bits 19:16). The 3-bit pixel-size pin for ordinary write headers (18:16) is unchanged; the copy sender writes a 4-bit field.
+- The destination base unit is **established** as 16 bytes by the memory manager, not by the sender: `odsy_mm_commit` shifts a 512-byte extent number left 5, which is the same quantity in 16-byte units (512 / 16 = 32), so the shift does not suggest 32 bytes ([measured.md section 4](measured.md#4-the-frame-buffer-the-driver-configures-traced-driver-in-iris), [board memory layout](../board/memory-layout.md)).
+- The select-between-bases reading of the front bit is not supported: the pixel-buffer attach path zeroes the second base when its flag bit 1 is set.

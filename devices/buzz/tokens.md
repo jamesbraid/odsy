@@ -359,7 +359,7 @@ A sequencer word is `(reg << 24) | 0x8000 | enc(value)` with `enc(v) = (v & 0x3f
 | `0x310080f0` | 0x31, table index | 240 | `__glOdysseyInitLighting` | the index before a four-word block `0x908091bb` with four zero floats |
 | `0x310080f4` | 0x31, table index | 244 | `__glOdysseyInitLighting` | the same four-word block at the next group of four |
 | `0x310081e0` | 0x31, table index | 480 | `__glOdysseyValidateContext` | one of the two starts, 320 and 480, that the kernel's 30-group save loop skips (`buzz/README.md`) |
-| `0x34008010` | 0x34, table index | 16 | `odsyRestoreXform` (`odsy_ctxsw.o`) | the second block of the 68-word table (`buzz/README.md`, pass 9) |
+| `0x34008010` | 0x34, table index | 16 | `odsyRestoreXform` (`odsy_ctxsw.o`) | the second block of the 68-word table (`buzz/README.md` section 4) |
 | `0x34008014` | 0x34, table index | 20 | `odsyRestoreXform` | the fifth block in the full replay |
 | `0x34008024` | 0x34, table index | 36 | `odsyRestoreXform` | the third block in the full replay |
 | `0x34008034` | 0x34, table index | 52 | `odsyRestoreXform` | the fourth block in the full replay |

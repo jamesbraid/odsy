@@ -2055,7 +2055,7 @@ Release IRIX 6.5.30m, `odyssey.a` members of the IP30 kernel build. Each entry s
   indexes are written through it and the original value is put back in memory afterwards. Always: sequencer
   registers 0x20 to 0x35 from the words at state +9820, written as `(register << 24) | 0x8000` plus the spread value, skipping registers
   0x26, 0x2b, 0x2d, 0x2f and 0x30; register 0x2e is sent as the fixed word `0x2e008380` when its saved word is zero. The
-  table layouts are in `buzz/README.md`, pass 9.
+  table layouts are in `buzz/README.md` section 4.
 - `odsyRestoreVB` (`odsy_ctxsw.o`, offset 0x31d8, 4076 bytes): **established.**
   Build: `6.5.30-media/usr/cpu/sysgen/IP30boot/odyssey.a(odsy_ctxsw.o)`.
   Replays the vertex attribute slots from the context's saved record (state +192) through the command FIFO port.
@@ -2073,7 +2073,7 @@ Release IRIX 6.5.30m, `odyssey.a` members of the IP30 kernel build. Each entry s
   272, 288 and 368. Otherwise only 272, 288 and 368 are replayed. A selected command word with a zero operand count is
   sent only when, ignoring bits 22:16, it equals `0x3000c02e` or `0x2f00c02e`; any other such word is not sent and
   the routine logs a severity 7 message "illegal attr restore cmd" with the slot name and word. The selector
-  fields are in `buzz/README.md`, pass 9.
+  fields are in `buzz/README.md` section 4.
 - `odsyRestartContext` (`odsy_ctxsw.o`, offset 0x4c34, 2884 bytes): **established.**
   Build: `6.5.30-media/usr/cpu/sysgen/IP30boot/odyssey.a(odsy_ctxsw.o)`.
   Restarts an interrupted primitive after the other replays. Arguments: board record, context; state at context +176

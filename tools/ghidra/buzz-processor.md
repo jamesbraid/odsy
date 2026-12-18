@@ -104,4 +104,4 @@ From `check.py` against IRIX 6.5.30m `buzz_xform.bin`, the kernel copy and the 6
 
   `check.py` resolves the decompiler's temporaries before matching, and it fails if a row, register or input is swapped.
 
-One reading the model makes visible: in program 1520 the colour unit's operation 0x58 at record 1535 multiplies by the product reaching the output stage, the unscaled L.n fired at 1525. That follows the operation-bit reading of pass 13. Pass 17 says code 6's scaled N.L is what the colour unit needs. The two readings disagree for this record, and the module follows pass 13.
+One reading the model makes visible: in program 1520 the colour unit's operation 0x58 at record 1535 multiplies by the product reaching the output stage, the unscaled L.n fired at 1525. That follows the operation-bit reading of the fire-timing rules. The diagnostics section of `ucode/buzz_isa.md` says code 6's scaled N.L is what the colour unit needs. The two readings disagree for this record, and the module follows the fire-timing rules.

@@ -187,7 +187,7 @@ For the internal formats 0x8466 and 0x8467 (board indices 48 and 49) the activat
 - Tiles = (h + 15) >> 4.
 - Then the common ending: add 2 when the level has a border, round up to even, store 4096 as 1.
 
-So the pitch is round-up-even(((ceil(W / 2) + 15) >> 4) + 2b). Examples with no border: W = 64 gives 2, W = 17 gives 2, W = 512 gives 16, W = 1024 gives 32. The allocator has no ICC case and books the full width (above), and the detail-level loop uses the ordinary rule (it neither subtracts the border nor halves the width). For a 3D target the slice exponent uses the height term of the ordinary rule with this pitch. Whether the half width is the board's real row length is **unknown** (see "How an ICC level's texels are packed" below); the earlier reading of it as the real row length, from the booking bound argument, is withdrawn.
+So the pitch is round-up-even(((ceil(W / 2) + 15) >> 4) + 2b). Examples with no border: W = 64 gives 2, W = 17 gives 2, W = 512 gives 16, W = 1024 gives 32. The allocator has no ICC case and books the full width (above), and the detail-level loop uses the ordinary rule (it neither subtracts the border nor halves the width). For a 3D target the slice exponent uses the height term of the ordinary rule with this pitch. Whether the half width is the board's real row length is **unknown** (see "How an ICC level's texels are packed" below).
 
 ### How an ICC level's texels are packed in board memory
 

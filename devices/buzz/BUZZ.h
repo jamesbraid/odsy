@@ -72,7 +72,7 @@
 #define BUZZ_WORD_VERTEX_XY        0x8080c800u /* + x, y: established operand
                                                   count in odsy_sboxfi */
 /*
- * Per-vertex words (pass 2). The immediate-mode entry points in
+ * Per-vertex words. The immediate-mode entry points in
  * libGLcore emit one fixed word per call, followed by its components:
  *   0x8080c800  Vertex2i/2s       0x8080cc03  Vertex3f/3d
  *   0x8080d005  four floats (clipped-vertex senders)
@@ -87,7 +87,7 @@
  * (0) from float (1) forms (0x8080c800/c801, cc02/cc03, d004/d005;
  * 0xc380c41e/c41f, c820/c821 all occur).
  *
- * Pass 4: every lui/ori word of this form in libGLcore was collected
+ * Every lui/ori word of this form in libGLcore was collected
  * (devices/buzz/README.md section 2 has the table). The low 16 bits read like a
  * class-1 word (count in 13:10, id in 9:0) with bits 15:14 both set; bits
  * 31:24 are 0x80 for position or 0xc0 | slot for the other attributes
@@ -131,8 +131,7 @@
 #define BUZZ_REG_TEXMODE           0x016 /* established, 7 words */
 #define BUZZ_REG_TEXLOD            0x013 /* established, 4 words */
 #define BUZZ_REG_TEXENV            0x01b /* established, 5 words */
-#define BUZZ_REG_POSTFILTER        0x03b /* established, 8 words, pass 3
-                                            corrects the id from 0x030 */
+#define BUZZ_REG_POSTFILTER        0x03b /* established, 8 words; not the 0x030 set */
 #define BUZZ_REG_POSTFILTER_ONE    0x03d /* established, 2 words */
 #define BUZZ_REG_POSTFILTER_4SET(k) (0x030 + (k)) /* established, 8 words
                                             each, k < 4, other path */
@@ -166,7 +165,7 @@
 /* Bits 16:0: maximum clamp coordinate in whole texels:
  * trunc(2^log2size * TEXTURE_MAX_CLAMP_{S,T,R}_SGIX). Integer, no
  * fraction bits. established: __glOdysseyValidateTexture lines
- * 2191-2195 (mask 0x1ffff). Pass 4: the float is 2^n * clamp with
+ * 2191-2195 (mask 0x1ffff). The float is 2^n * clamp with
  * n = max(0, level size exponent - base level) and clamp defaulting to
  * 1.0, so the default value is the whole level size, not size - 1; the
  * conversion truncates and the mask wraps, it does not saturate; the old
@@ -186,7 +185,7 @@
  * zeroes the three TEXOFFSET words. established: SetTexOffsetValues
  * (0x0d9d2660). Meaning of the flag: unknown. */
 #define TEXMODE4_NO_OFFSET         0x10000000u
-/* Pass 3: the flag tested is object offset 0x57c, which TexImage setup
+/* The flag tested is object offset 0x57c, which TexImage setup
  * stores from its sixth size argument (level record at 0x554 + 0x44 per
  * level, width at 0x570, height at 0x574, depth at 0x578, 0x57c next).
  * The size code computes width - 2 * [0x57c] and height - 2 * [0x57c]
@@ -292,7 +291,7 @@
 #define BUZZ_LOD_FRAC_BITS         8
 #define BUZZ_LOD_MASK              0x3fffu
 
-/* --- POSTFILTER block (pass 3 correction: 0x3b, not 0x30) ---------------
+/* --- POSTFILTER block (0x3b, not 0x30) ---------------
  * The eight words live in the context at 0x8cec-0x8d08 (scale R, bias R,
  * scale G, ... as below). Which register block they are sent to depends on a mode word
  * at context offset 0x8ce8, tested in __glOdysseyValidateHardware when
@@ -362,7 +361,7 @@
  * the dirty-word merge). established. */
 #define BUZZ_REG_DETAIL(j)         (0x240 + (j)) /* established, j < 16 */
 
-/* --- Table uploads 0x200-0x24f (pass 3) -------------------------------
+/* --- Table uploads 0x200-0x24f -------------------------------
  * __glOdysseyValidateHardware sends five 256-word tables, each as sixteen
  * class-1 words with COUNT 15 followed by 16 operands, taken from the
  * context in memory order. N32 context offsets, dirty bit that gates the
@@ -397,7 +396,7 @@
  * and the table sits between the 0x7fe4 table and the detail table, so it
  * may be an unused sibling of the detail table: inferred, weak.
  *
- * Pass 7. The kernel resends the table on a context restore
+ * The kernel resends the table on a context restore
  * (odsyRestoreRaster, sixteen 0x00013e30 | i words from hardware-shadow
  * offset 0x86c), so the board's context state includes it. The shadow is
  * the libGLcore context from offset 0x7b78 on: every shadow offset the
@@ -695,7 +694,7 @@
  * the 250-and-two form alone in __glOdysseyValidateHardware.
  * Register 0x043 takes one operand (a count: 150 or 250); 0x046 and
  * 0x019 take none.
- * Pass 2: __glOdysseyFlush (0x0d9d97a0) is exactly the full sequence
+ * __glOdysseyFlush (0x0d9d97a0) is exactly the full sequence
  * above, and __glOdysseyFinish starts with it twice. libGLcore sets a
  * context flag (context + 0x10000 - 26576) after each primitive's end
  * word and, before the next register block, sends the short form
@@ -726,7 +725,7 @@
  * raster mode; 0x00010424 + one word. established. */
 
 /* --- DMA kick: odsy_DmaRegion_DoTransfer and odsyDMAOp (odsy_dma.o) ---
- * Pass 3. A host-memory transfer is started with two doubleword stores to
+ * A host-memory transfer is started with two doubleword stores to
  * the command FIFO port, high word first (established as the store, README
  * section 12):
  *     word A: 0x00000e01 or 0x00000e03 (high), PACK(phys >> 24) (low)
@@ -943,11 +942,11 @@
  * from the message text only. Bits 8, 7, 6 in the order tested are
  * established; whether any other bit of +0x0c matters: unknown. */
 
-/* --- Context save and switch (odsy_ctxsw.o), pass 4 -------------------
+/* --- Context save and switch (odsy_ctxsw.o) -------------------
  * established: gf_OdsyPcxSwap, gfP_OdsySaveHwShadow (IP30; IP35 diffed,
  * same board-visible protocol, buzz/README.md section 7). A context is saved by one doubleword store to board +
  * 0x118000: (7 << 40) | (slot << 16) | 1, slot 7 bits, where slot is
- * the incoming context's (pass 5) and 127 means none (the constant
+ * the incoming context's index, and 127 means none (the constant
  * 0x00000700_007f0001, a save without a switch). The driver zeroes the
  * word at +2300 of the outgoing context's record first and waits up to
  * 1500 ticks for it to become nonzero; no driver code writes it, so the
@@ -978,7 +977,7 @@
  * halfword for it; buzz/README.md section 4). */
 #define BUZZ_REG_TAG_WRITEBACK     0x25a
 
-/* --- Reset, memory and strap registers (pass 6) ----------------------
+/* --- Reset, memory and strap registers ----------------------
  * kernel/kernel.md, board/README.md. established as stores and loads in
  * odsyReset and odsyGatherInfo; names inferred. */
 #define ODSY_REG_MEMCFG            0x1004 /* banks bit 2, CAS latency bit 1,

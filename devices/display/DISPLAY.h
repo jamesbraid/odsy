@@ -147,10 +147,9 @@
  * carries the RGBA 12/12/12/12 capability lists, and its layout groups
  * (0x300, 0x520) give a colour field four 2-byte units wide (eight
  * bytes, four 16-bit lanes), where the 10-bit set (0x290, 0x4b2) has a
- * field two units wide (the 4-byte 10:10:10:2 pixel). inferred. An
- * earlier text read bits 11:9 with 6 as a second 10-bit layout; that
- * is withdrawn, because bit 12 belongs to the code (0x6 and 0xe differ
- * only there) and bits 24:13, not 23:12, are the layout.
+ * field two units wide (the 4-byte 10:10:10:2 pixel). inferred. Bit 12
+ * belongs to the code (0x6 and 0xe differ only there), so the layout is
+ * bits 24:13, not 23:12.
  */
 #define MODE_FMT_SHIFT             9
 #define MODE_FMT_MASK              0x1e00u

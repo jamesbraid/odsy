@@ -175,7 +175,7 @@ Installation Tools and Overlays disc 1, compared record by record.
   **inferred**: it takes 1101's five products and divides by w for output: 1/w (0x2b) as word 6, x/w (0x46) as 8 and y/w and z/w (0x26) as 9 and 7, with the clip z consumed and a header for ten words.
 - **`1122`** (routine; kernel copy, `odsy_init.o` .data +0x3c68), **established**: the null routine the
   6.5.27 builder writes into sequencers 0x2a and 0x2c and uses to end both lists (immediates from
-  0x0d9dbb58). Same records as image routine 1221. **inferred**: one end mark 2 and four idle records: a null routine whose one effect is that its mark ends the command (`ucode/buzz_isa.md`, pass 14), which is why the builder uses it as the loop entries' and the lists' last word.
+  0x0d9dbb58). Same records as image routine 1221. **inferred**: one end mark 2 and four idle records: a null routine whose one effect is that its mark ends the command (`ucode/buzz_isa.md`, "End marks, operand lanes, the specular operand and colour bit 2"), which is why the builder uses it as the loop entries' and the lists' last word.
 - **`1127`** (routine; kernel copy, `odsy_init.o` .data +0x3ca4), **established**: the set-up pass of the
   directional-light table records, 35 records reading the data table from index 1 to 0x1e3. Same
   records as image routine 1226. Arithmetic, **inferred** under the pass-13 rules of `ucode/buzz_isa.md`: run once per program, it takes words 0 to 5 of four light records and shininess words 0x0f0 and 0x0f7 to 0x0f9, outputs the light directions to R17, R19, R21 and R23, computes each half vector times word 0x0f0 into R18, R20, R22 and R24, and sums the light-model and four light ambient colours into colour address 25.

@@ -5,7 +5,7 @@ Also searched as: VPro, Odyssey, `odsy`, BUZZ, V10 and V12 rasteriser, vertex sn
 The per-stage summary of what is known about the board's own arithmetic, with grades and the way to settle each unknown, is [raster-reference.md](raster-reference.md).
 
 
-How BUZZ turns transformed vertices into pixels. No held document gives these rules. The VPro field diagnostics carry an expected value for them: each drawing test in `odydiags` (Internal Support Tools 2.7, 6.5.15 build) replays a command stream recorded from the board's C simulator, and `usr/diags/ody/checksum/<test>.SUM` (1280 x 1024) and `<test>.sml` (128 x 64) are the frames that simulator drew, with their CRC-32 in `csumlist` and `csumlist.sml` ([`ucode/buzz_isa.md`](../../software/ucode/buzz_isa.md), "Pass 18"). A rule set that rebuilds a stored frame from its stream, with the CRC-32 matching, reproduces the vendor's simulation of the board for that stream's state.
+How BUZZ turns transformed vertices into pixels. No held document gives these rules. The VPro field diagnostics carry an expected value for them: each drawing test in `odydiags` (Internal Support Tools 2.7, 6.5.15 build) replays a command stream recorded from the board's C simulator, and `usr/diags/ody/checksum/<test>.SUM` (1280 x 1024) and `<test>.sml` (128 x 64) are the frames that simulator drew, with their CRC-32 in `csumlist` and `csumlist.sml` ([`ucode/buzz_isa.md`](../../software/ucode/buzz_isa.md), "The points test of the field diagnostics as an expected value"). A rule set that rebuilds a stored frame from its stream, with the CRC-32 matching, reproduces the vendor's simulation of the board for that stream's state.
 
 Labels. **established** means a rule set containing the rule rebuilds the named frame with its CRC matching, and changing that rule alone makes the frame differ (the count of differing pixels is given). It is established for the state the test draws under, which each entry names. **Not tested** means every alternative tried gives the same frame, so the frames do not choose. **inferred** means partial agreement or reasoning; the pixel-difference count is given. The stored frames are the simulator's output, not a board's; that the simulator matches the board is the premise the diagnostics were built on (`ogltests.htm`), not something these frames show.
 
@@ -25,7 +25,7 @@ Script: `retools/tools/odsy/odydiags_frame_check.py --test points|lines|triangle
 | alpha | `__clog_alpha_small` 0x101283a0 | `alpha.sml` | 3d08ff2d | 3d08ff2d | 0 |
 | checkr3d | `__clog_chk3d_small` 0x1025f330 | `checkr3d.sml` | 4bb39aca | 4bb39aca | 0 |
 
-The 128 x 64 streams name a microcode layout no held image has; the runs substitute routines 214, 224 and 234 of `diagxform.bin` (pass 18), and 243, 255 and 267 for the textured stream.
+The 128 x 64 streams name a microcode layout no held image has; the runs substitute routines 214, 224 and 234 of `diagxform.bin` (the points test in `ucode/buzz_isa.md`), and 243, 255 and 267 for the textured stream.
 
 ### What differs in the 128 x 64 streams
 
@@ -116,7 +116,7 @@ A new discriminator would be a frame with vertices that land between 1/256 steps
 
 ### Points
 
-- **established**, `points.SUM`, `points.sml` (pass 18): a point of the default size lights the one pixel (floor x, floor y). A point at x = 470.0 exactly lights column 470, so a point on a pixel's left edge belongs to that pixel.
+- **established**, `points.SUM`, `points.sml` (points test, `ucode/buzz_isa.md`): a point of the default size lights the one pixel (floor x, floor y). A point at x = 470.0 exactly lights column 470, so a point on a pixel's left edge belongs to that pixel.
 
 ### Line pixel selection
 
@@ -537,7 +537,7 @@ The `aapts` and `aalines` frames (`__clog_aapts` 0x10071b40 and `__clog_aalines`
 
   G is below 0.04 at c = 0 (a pixel entirely outside the edge stores nothing from 0.03 beyond it), 1.000 from c = 1.03, and 0.104 at c = 0.031. The curve is concave to c = 0.5, nearly flat from 0.4 to 0.75 and steep again to 1, so it is not a power law: a pixel half covered stores 0.667, a quarter covered 0.504. The widths 1, 2 and 3 give the same curve (they collapse to within one step as a function of the edge distance), and so do the two point sizes. A closed form for G is **unknown**; block 0x045, which `diag_lineAA_gamma` (0x1052e1d0) loads with 255 and 0x76ff before both tests, is the only register the streams set that could shape it, and no shipped software reads back what it does ([`words.md`](words.md)).
   Fit quality, edge pixels only (stored coverage strictly between 0 and 1): near-axis lines 4527 pixels, mean difference 0.4 step of 204, largest 4; size 1 points 49 pixels, mean 2.9, largest 8; size 2 points 277 pixels, mean 2.4, largest 8. The line of slope -0.27 (15 degrees from the x axis) has 1367 edge pixels with a mean difference of 7 steps and a largest of 26: the area rule explains why its centre pixels reach only 0.90 (the unit strip leaves the corners of a pixel on its centre line uncovered, exact area 0.90), but the hardware reads about 0.03 higher than G of that area. The residual for oblique lines is **unknown**.
-- **Why the earlier readings failed.** The size 1 point's "pi/4 at the centre" is not a disc: the sample points never sit on a pixel centre (offsets 0.06 and 0.13), where the square footprint covers 0.82 of the pixel and G(0.82) = 0.79, the stored 0.784. The "0.15 at 0.95 pixel" is G(0.05): the curve has a fat low tail. The corner point (centre on a pixel corner) lights four pixels at c = 0.25, G = 0.504, the stored 0.49 to 0.50.
+- **Why the rejected readings fail.** The size 1 point's "pi/4 at the centre" is not a disc: the sample points never sit on a pixel centre (offsets 0.06 and 0.13), where the square footprint covers 0.82 of the pixel and G(0.82) = 0.79, the stored 0.784. The "0.15 at 0.95 pixel" is G(0.05): the curve has a fat low tail. The corner point (centre on a pixel corner) lights four pixels at c = 0.25, G = 0.504, the stored 0.49 to 0.50.
 - **Line ends**, **unknown**: pixels within 1.5 of an end are not predicted by the strip clipped at the endpoints (mean difference 25 steps over 133 pixels with c from either side partial; extending the strip by half a pixel or more fits better when `odydiags_aa_fit.py` is rerun (mean 1.83 steps over 89 edge pixels against 8.86 unextended; [raster-reference.md](raster-reference.md), "Replay results")). The cap rule is not the strip's own.
 - **Polygons**: no stored frame draws antialiased polygons. The library sets block 0x004 bit 2 for `GL_POLYGON_SMOOTH` like bits 0 and 1 ([`tokens.md`](tokens.md)), so the board is asked for them; the coverage rule for polygon edges is **unknown** and the area rule is the natural extension (**inferred**, untested).
 
