@@ -2266,7 +2266,7 @@ Release IRIX 6.5.30m, `odyssey.a` members of the IP30 kernel build. Each entry s
 - `mm_check_enode` (`odsy_pmm.o`, offset 0x6248, 456 bytes): **established.**
   Build: `6.5.30-media/usr/cpu/sysgen/IP30boot/odyssey.a(odsy_pmm.o)`.
   Tests whether one free extent node could hold a block, without changing anything. Arguments: memory manager,
-  node, pixel size and size in 32-byte units. The node must be at least that big. Its start is rounded up to the
+  node, pixel size and size in 512-byte extents. The node must be at least that big. Its start is rounded up to the
   alignment for the pixel size (a power of two taken from a `.data` table, 2, 4, 8, 16 or 32 units), and the block
   must still fit after the rounding. If the previous node's object has a different pixel size and ends in
   the same 32-unit block as the aligned start, the start moves to the next 32-unit boundary and the fit is checked again;
@@ -2286,7 +2286,7 @@ Release IRIX 6.5.30m, `odyssey.a` members of the IP30 kernel build. Each entry s
 - `mm_get_extent` (`odsy_pmm.o`, offset 0x5800, 1580 bytes): **established.**
   Build: `6.5.30-media/usr/cpu/sysgen/IP30boot/odyssey.a(odsy_pmm.o)`.
   Finds board memory for an object. Arguments: memory manager, request range, object; the size is the object's
-  +60 in 32-byte units and the pixel size its byte +17. An object with bit 1 set whose range record has a
+  +60 in 512-byte extents and the pixel size its byte +17. An object with bit 1 set whose range record has a
   nonzero halfword at +6 is placed at its recorded address (+56 divided by 32): it clears bit 1, calls `mm_shake` in
   its fixed-address mode, and splits the node it returns with a new 40-byte node (`kmem_alloc`) when the node
   starts before that address. Every other object goes through a first-fit search of the free-extent list
@@ -2302,7 +2302,7 @@ Release IRIX 6.5.30m, `odyssey.a` members of the IP30 kernel build. Each entry s
   chosen node's owner (+8) is set to the object, its size (+4) to the request, and the object's +128 to the node.
 - `mm_shake` (`odsy_pmm.o`, offset 0x6410, 1696 bytes): **established.**
   Build: `6.5.30-media/usr/cpu/sysgen/IP30boot/odyssey.a(odsy_pmm.o)`.
-  Makes a free extent by evicting objects. Arguments: pass (-1, 0, 1 or 2), size in 32-byte units, request
+  Makes a free extent by evicting objects. Arguments: pass (-1, 0, 1 or 2), size in 512-byte extents, request
   range, a fixed address (pass -1) and the pixel size. It returns a free node that `mm_check_enode` accepts, or 0.
   Pass -1 walks the node list at +1664 of the memory-manager record to the node containing the address and
   releases owners with `mm_release_extent` (saving each to its backing store) until the node covers the block, also
@@ -2512,7 +2512,7 @@ Release IRIX 6.5.30m, `odyssey.a` members of the IP30 kernel build. Each entry s
 - `mm_rewind_cond_list_cursor` (`odsy_pmm.o`, offset 0x88, 240 bytes): **established.**
   Build: `6.5.30-media/usr/cpu/sysgen/IP30boot/odyssey.a(odsy_pmm.o)`.
   Moves saved free-list cursors back to an earlier free node after a node appears in front of them. Arguments:
-  memory-manager record, a size in 32-byte units and the node. It sets the flag word at +4800 to 1, then for each
+  memory-manager record, a size in 512-byte extents and the node. It sets the flag word at +4800 to 1, then for each
   of the six pixel-size classes whose shifted size is not negative it visits slots 0 to the shifted size of that
   class's 65-slot row in the table at +1680 (the table `mm_get_cond_list_cursor` reads). An empty slot takes the
   node. A filled slot is compared by walking the list from the head at +1640 along the links at +24: if the node is

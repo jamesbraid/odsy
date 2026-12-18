@@ -279,11 +279,11 @@ Also searched as: VPro host interrupt, Bedrock interrupt level, INT_PEND bit, fi
 | 0x1044 | bits 28:25 = the target number (bits 19:16 of the 0x34 word), bit 29 set, bits 24:22, 19 and 18:16 set, bits 15:0 = bits 47:32 of the source 1 address | established |
 | 0x104c | bits 31:0 of the source 1 address | established |
 | 0x1054 | bits 7:0 vector of source 1, 15:8 source 2, 23:16 source 3, 31:24 source 4 | established |
-| 0x105c | interrupt packet header word: three ten-bit groups (bits 9:0, 19:10, 29:20), each a barrier bit (bit 0 of the group, set), a 3-bit destination id (bits 5:3 of the group, 7) and the 4-bit target number (bits 9:6 of the group); the kernel fills the three groups identically (`board/board-registers.md`, 0x105c) | established |
+| 0x105c | interrupt packet header word: three ten-bit groups (bits 9:0, 19:10, 29:20), each with bit 0 set, bits 5:3 = 7 and the 4-bit target number in bits 9:6; the kernel fills the three groups identically (`board/board-registers.md`, 0x105c). The roles (barrier, destination id, target) are inferred, section 10 | established as stores |
 
 - **established.** `odsyDisableInterrupts` clears bit 21 of the 0x34 word, clears bits 18:16 of the 0x1044 word, then writes 0xffffffff to 0x1034's neighbour 0x103c. (It stores to record offset 4156 = 0x103c.)
 - **inferred.** 0x34/0x3c is the error-widget interrupt (vector, target, address of the crossbar error source) and bit 21 of 0x34 its enable; 0x1054 carries the four other sources' vector numbers. 0x103c is a write-one-to-clear counterpart of 0x1034, because `odsyDisableInterrupts` writes all ones to it and `odsyLowaterInterrupt` writes 0x200 to it. Not confirmed by hardware.
-- **Answered in pass 12** (section 10): 0x5c is the widget interrupt configuration, 0x1044 and 0x105c the interrupt control and header words, with their fields inferred from the 6.5.30 store values.
+- **Routing words.** Section 10: 0x5c is the widget interrupt configuration, 0x1044 and 0x105c the interrupt control and header words, with their fields inferred from the 6.5.30 store values.
 
 ### `odsyDmaInterrupt` and `odsySsyncInterrupt`
 
