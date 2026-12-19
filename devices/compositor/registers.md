@@ -1,7 +1,7 @@
 <!-- generated from devices/compositor/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 1dc2ce19d1d3936342583abecec383a4d2510a415d7cde34b7b6901289bc1bd8 -->
+<!-- input sha256 30857c5f921b25f9ad9445691e093927a8b4372e3ae1770d6f0ea38b3c6370b8 -->
 
 # VPro (Odyssey) compositor chip: register numbers
 
@@ -50,8 +50,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `I2C_PORT_ENUM` | 0x57 | established | odsy analysis of the compositor diagnostic table in the shipped tools | established (read-only) |
 | `I2C_STATUS_LINK4` | 0x58 | established | odsy analysis of the compositor diagnostic table in the shipped tools | established (direction inferred: read-only) |
 | `I2C_STATUS_LINK5` | 0x59 | established | odsy analysis of the compositor diagnostic table in the shipped tools | established (direction inferred: read-only) |
-| `NIC_0` | 0x5a | established | odsy analysis of the compositor diagnostic table in the shipped tools | established (direction unknown: code 2 reads as read-only, but the X module writes 0x5a), default 0x4b484837 |
-| `NIC_1` | 0x5b | established | odsy analysis of the compositor diagnostic table in the shipped tools | established (direction unknown: code 2 reads as read-only, but the X module writes 0x5a), default 0x3639 |
+| `NIC_0` | 0x5a | established | odsy analysis of the compositor diagnostic table in the shipped tools | established (name, number and default; direction unknown: code 2 reads as read-only, but the X module writes 0x5a), default 0x4b484837 |
+| `NIC_1` | 0x5b | established | odsy analysis of the compositor diagnostic table in the shipped tools | established (name, number and default; direction unknown like NIC_0, whose register 0x5a the X module writes: code 2 reads as read-only), default 0x3639 |
 | `PFD_CONTROL` | 0x40 | established | odsy analysis of the compositor diagnostic table in the shipped tools | established (written by the X module's genlock set-up; the test program's table has code 0) |
 | `PFD_HI_PATTERN_HI` | 0x42 | established | odsy analysis of the compositor diagnostic table in the shipped tools | established (written by the X module's genlock set-up; the test program's table has code 0) |
 | `PFD_HI_PATTERN_LO` | 0x41 | established | odsy analysis of the compositor diagnostic table in the shipped tools | established (written by the X module's genlock set-up; the test program's table has code 0) |

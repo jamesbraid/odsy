@@ -1,7 +1,7 @@
 // @generated from devices/compositor/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 1dc2ce19d1d3936342583abecec383a4d2510a415d7cde34b7b6901289bc1bd8
+// input sha256 30857c5f921b25f9ad9445691e093927a8b4372e3ae1770d6f0ea38b3c6370b8
 // VPro (Odyssey) compositor chip: register numbers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
