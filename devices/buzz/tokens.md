@@ -119,14 +119,16 @@ after the settle group (`0x00010443`, 250, `0x00010046` twice) when a context fl
   stores: operand 0 is the high 16 bits of operand 1, operand 1 is the stipple row for the span's y (looked up
   modulo the stipple height) rotated left by `(x + width - stipple origin x + 1)` modulo the stipple width, and
   operand 2 is `((f << 9) | 0x100 | ((stipple width - 17) & 0xff)) & 0x3ff`, built at 0x1686580 to 0x16865a4
-  with `f` a loop-invariant register whose source was not traced (1 with a 32-wide stipple gives 0x30f). The span's two vertices are sent as `0x14400` 1, then `0x8080c800` with the pair (x + width, y)
+  with `f` set once at entry (0x1685e80 to 0x1685ec8) to 1 when the graphics context's fill style is opaque stippled (the two-bit field at bits 25:24 of the context word at +0x10 equals 3) and to 0 when it is stippled; 1 with a 32-wide stipple gives 0x30f. The span's two vertices are sent as `0x14400` 1, then `0x8080c800` with the pair (x + width, y)
   followed by `0x8080c800` with (x, y) (the first is the register the phase is computed from, **inferred** for
   the second), then `0x14001`: an X span covers x to x + width - 1, so **inferred** that the board does not light the pixel at
   the first vertex of this right-to-left line (`odsySolidSpans` sends the same span left to right with
   x + width second, which agrees). **inferred** that bit k of operand 1 is the stipple bit of the k-th lit pixel counting
   from the first vertex (k = 1 the pixel next to it); the two bit orders give complementary checkerboards for
-  a 50 percent pattern, so a pattern with period 2 cannot tell them apart. Operand 2 bits 9:8 are not part of the
-  GL form's factor field, and what they select is **unknown**.
+  a 50 percent pattern, so a pattern with period 2 cannot tell them apart. Operand 2 bit 9 is therefore the opaque-stipple flag (**established** as the stored value,
+  from the context's fill style read in full at entry), and bit 8 is always 1 in this path. Neither is part of the GL
+  form's factor field. That bit 9 makes the board paint the background colour for a clear stipple bit is **inferred**
+  from the fill style's name and block 0x03f's opaque flag; what bit 8 selects is **unknown**.
 - **0x058**, word `0x00010458`: the polygon offset. Bits 24:0 hold a
   signed depth offset in units of the depth buffer, clamped to plus or minus 2^24,
   and bits 31:25 are kept. `__glOdyim_PolygonOffsetEXT` (the attribute module, line 3445)
