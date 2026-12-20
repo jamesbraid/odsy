@@ -10,7 +10,7 @@ Command opcodes and the image, copy, pixel-mode, texture-level and sampler words
 Unit `buzz`, macro prefix `BUZZ`.
 Default source: odsy binary analysis of the shipped GL library and kernel command senders.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Words
 
