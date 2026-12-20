@@ -169,7 +169,7 @@ the IP35 (Origin 350) `odyssey.a` and `libGLcore.so` in 6.5.14. 6.5.0 to 6.5.7 h
 Types have to come from headers, the ucode and the RE notes. 6.5.30 is the latest build;
 6.5.8 is the earliest VPro build and is only useful for diffing.
 
-### Earlier releases read (2026-11-21)
+### Earlier releases read
 
 From the retail `Installation Tools and Overlays` and `Overlays` disc images of each release (SGI volume header, EFS, `inst` products; `tools/extract-irix` reads them).
 

@@ -13,7 +13,7 @@ Questions the binaries and published sources have not yet answered. One entry ea
 
 An entry that exhausts all five is relabelled "unknown: no shipped software or published source depends on it" in its owning file, with the routes listed, and removed here.
 
-## Triage by route (2026-11-21)
+## Triage by route
 
 Every entry below opens with one route tag. Route numbers refer to the list at the top of this file.
 
