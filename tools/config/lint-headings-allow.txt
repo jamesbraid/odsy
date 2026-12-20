@@ -1,0 +1,8 @@
+# Old findings of lint-headings. PATH<TAB>RULE<TAB>COUNT<TAB>REASON; fix the page and lower the count.
+devices/board/README.md	heading-check-record	1	existing when the check was added
+devices/buzz/README.md	heading-check-record	2	existing when the check was added
+devices/buzz/measured.md	label-line	1	existing when the check was added
+devices/buzz/pixel-paths.md	label-line	1	existing when the check was added
+questions/README.md	heading-dated	1	existing when the check was added
+references/irix-files.md	heading-dated	1	existing when the check was added
+software/ucode/buzz_ucode.md	heading-dated	1	existing when the check was added

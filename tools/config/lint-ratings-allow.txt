@@ -1,0 +1,10 @@
+# Old findings of lint-ratings. PATH<TAB>RULE<TAB>COUNT<TAB>REASON; fix the page and lower the count.
+COVERAGE.md	partial-list	1	existing when the check was added
+devices/board/README.md	table-cell	1	existing when the check was added
+devices/buzz/README.md	partial-list	1	existing when the check was added
+devices/buzz/raster-reference.md	table-cell	9	existing when the check was added
+devices/display/README.md	table-cell	1	existing when the check was added
+devices/texture/texture-formats.md	table-cell	6	existing when the check was added
+software/kernel/bringup-without-prom.md	table-cell	5	existing when the check was added
+software/kernel/ip30/readings/retrace-field-or-frame.md	partial-list	1	existing when the check was added
+software/ucode/driver-supplied-data.md	partial-list	1	existing when the check was added
