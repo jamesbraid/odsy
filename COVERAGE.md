@@ -31,7 +31,7 @@ The share of understood rows that an independent audit found real when it re-der
 | ioctls | 73.3% | 15 | 2026-10-29 |
 | ucode | 84.0% | 25 | 2026-10-29 |
 
-Cross-workspace role check: compared 2283 entries with the entries of crime and kona for the same function and capped 285 at Partial (the role text is the sibling's, at least 90% alike, and states no offset, immediate value or callee address of its own build).
+Cross-workspace role check: compared 2284 entries with the entries of crime and kona for the same function and capped 285 at Partial (the role text is the sibling's, at least 90% alike, and states no offset, immediate value or callee address of its own build).
 
 Family entries: 3. 6168 candidate function rows match their entry's byte pattern and are understood by it; 0 do not and keep the status the documents give them ([families.jsonl](generated/inventory/families.jsonl)).
 
