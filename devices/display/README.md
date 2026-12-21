@@ -492,7 +492,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at e1b4d9889483 on 2026-12-21: 18 gaps fixed, 18 hardware-only, 12 model approximations listed below.
+Last read at 39c6ffae213c on 2026-12-21: 18 gaps fixed, 18 hardware-only, 12 model approximations listed below.
 - Retrace: the model raises one retrace interrupt per frame in multi-field modes while scan-out refreshes per field; this page infers the rate only weakly.
 - Retrace phase: the model restarts it on a mode load or size change; this page says unknown.
 - No tables loaded: the model scans 1688x1066 at 107,964,476 Hz; the first clock part gives 108.0 MHz.

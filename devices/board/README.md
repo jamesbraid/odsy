@@ -222,7 +222,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at e1b4d9889483 on 2026-12-21: 12 gaps fixed, 12 hardware-only, 14 model approximations listed below.
+Last read at 43af3b5e1646 on 2026-12-21: 12 gaps fixed, 12 hardware-only, 14 model approximations listed below.
 - Bit 24 of +0x106c: the model sets it for every product and never presents size code 3; this page says only what the shipped code reads.
 - +0x106c bits 15:7: the model clamps at 0x1ff, but the input FIFO is 256 doublewords.
 - +0x1064: the model reads `0x10030000` (bit 28 set, bits 14 and 7 clear); the one measured read is `0x00034080` at the PROM monitor, before the kernel starts.
