@@ -52,9 +52,11 @@ All three builders fill eight words; word 0 is lowest in memory.
   decompiler's flow there overlaps instructions). Word 7 bit 10 is set when the context byte at
   +0x4a4 is set and the source is client memory; that the byte is the unpack swap-bytes mode is
   **established** (the `glPixelStore` setter stores `GL_UNPACK_SWAP_BYTES` there, 0x0d9fcb14; see below), and is also consistent with its place beside the unpack alignment at +0x4b4, which the routine uses to
-  round the row stride. Bit 27 is set exactly when the caller's fourth argument is nonzero (the
-  stores at 0x0d9ba264 to 0x0d9ba274); the same argument selects the transfer branch, and what
-  each caller passes is unknown. When bit 12 of context +0xa6d8 is set, every x and y and the
+  round the row stride. Bit 27 is set exactly when the routine's transfer flag is nonzero (the
+  stores at 0x0d9ba264 to 0x0d9ba274); that flag is the caller's fourth argument, which the routine raises to 1 when the
+  destination's pixel class (+0x34) differs from the class the write-parameter routine reports, or when destination byte +10 is
+  set and the context words at +0x11cc0 and +0x11d94 differ (0x0d9b9fe8; **established** from `ody_image_move.s`). The same flag selects the transfer
+  branch. The callers' values are in the entries below. When bit 12 of context +0xa6d8 is set, every x and y and the
   scissor words lose 0x2000 minus that word before masking to 12 bits; what the word holds is
   unknown. On that branch it saves the raster
   state, writes the pixel-mode fields with `__glOdysseyImageCalcPixelModeFields`, sends
@@ -74,7 +76,7 @@ host bytes-per-pixel table has eight entries (codes 0 to 7), its dumped inverse 
 transfer handler reads word 7 bits 18:16. **Inferred** for word 4: the kernel's own header builder for memory
 objects writes only bits 18:16 (codes 0 to 2), and every value seen in recorded copies is at most 3. The library
 copies word 4 bits 19:16 as one four-bit field from the buffer description. No code or recorded value sets bit 19 as a size bit. **Unknown**: what bit 19 of word 4 means if it is ever
-set. **Test:** run `hostfacts.py` over the kernel transfer handler and the library's header builder and list every constant that tests or sets 0x80000 on the word 4 value; a hit names the bit, no hit leaves it reserved. A decoder reads the size from 18:16 and treats bit 19 as reserved.
+set. **Searched:** no instruction in the library's image listings (`ody_image_move.s`, `ody_image_chain.s`, `ody_image_api.s`, `ody_image.s`) or the kernel's `odsy_dma` and `odsy_pmm` text builds the constant 0x80000; the one `lui` of 0x8 in the image move listing sets bit 19 of the pixel-mode word, a different word. That finds no setter by constant only: a shift-and-mask test of bit 19 would not show in it. So bit 19 stays reserved. A decoder reads the size from 18:16 and treats bit 19 as reserved.
 
 ### Field size against the selected pixel mode
 
@@ -273,8 +275,8 @@ word and a colour word with the same class and code come from different parts of
     builder 0xd990988 and `ImageChainAddOpScaleBias` 0xd996774, which with the bit set and a signed source installs
     `RenderFunc_ScaleBiasForSignedTypes` (0xd998010) in place of `RenderFunc_ScaleBias` (0xd9967e0) and sets a flag byte
     at op +0x3c (cleared for destination formats 0x1906, 0x1908, 0x190a and 0x8000). **unknown**: what the board does
-    with a raw signed component. The type code in word 7 is shared with the unsigned type, and no routine read here
-    **established** (disassembly of `RenderFunc_DownloadColor` 0xd9a3db0, `ImageChainAddOpScaleBias` 0xd996640,
+    with a raw signed component. The type code in word 7 is shared with the unsigned type. **established**
+    (disassembly of `RenderFunc_DownloadColor` 0xd9a3db0, `ImageChainAddOpScaleBias` 0xd996640,
     `RenderFunc_ScaleBiasForSignedTypes` 0xd998010, `SetupScaleBiasForTexFilter` 0xd99ca10, `__glOdysseyImageMovePixelsDMAtoGfx`
     0xd9b9e20, and a run of `__glOdysseyImageCalcXferWriteParams` 0xd9bd800 in the MIPS interpreter over 14 formats, 18
     destination classes and the six component types, bit 7 set and clear): the parameter routine reads bit 7 itself.
@@ -589,7 +591,7 @@ address, not the listing's label. No vendor source was read for these three item
   - Depth (stores at 0xd9a19a8 to 0xd9a19dc, the unzoomed branch at 0xd9a1b24 to 0xd9a1b58; dirty bits 0x84): block 0x052's
     stencil write mask, bits 19:12, is cleared; block 0x005 bits 11:10 are cleared. Colour, index and depth
     write enables (0x052 bits 11:0, 23:20, 24) are left as the application set them, so from the default's all-ones the word
-    is `0x01f00fff`.
+    is `0x01f00fff`. That is the shadow word the step leaves; the word sent for a window is in the fifth-argument entry below.
   - Stencil (stores at 0xd9a20bc to 0xd9a212c; dirty bits 0x86): block 0x052 bits 11:0 (index mask), 20 to 23 (colour
     enables) and 24 (depth write) are cleared and the stencil write mask 19:12 is left as the application set it;
     block 0x005 bits 11:10 are cleared; block 0x004 bit 15 (stencil test) is set when the visual has stencil planes (byte
@@ -597,10 +599,19 @@ address, not the listing's label. No vendor source was read for these three item
     0x052 word is `0x000ff000`.
   - The depth and stencil copy steps (0x0d9a2b40 and 0x0d9a3400) change the same words the same way around their write-back call.
 - **inferred.** A format-0 write targets the combined depth and stencil word, and the 0x052 enables decide which part
-  lands: a depth download zeroes the stencil mask so only depth bits change; a stencil download switches off colour, index and depth
-  so only the stencil byte can change. The board's use of the words is not in the software: **unknown**.
-- **established.** The fifth argument of the move differs (1 for depth, 0 for stencil). What the move does with it was not traced:
-  **unknown**.
+  lands: a stencil download switches off colour, index and depth so only the stencil byte can change. For a depth download
+  into a window the step's edit does not reach the board (next entry), so that "only depth bits change" is not what the
+  library sends there. The board's use of the words is not in the software: **unknown**.
+- **established** (`ody_image_move.s`, `__glOdysseyImageMovePixelsDMAtoGfx`: the fifth argument is spilled at entry and
+  compared with 1 at 0xd9ba820 and at the exit; `ody_image_chain.s` for the callers). The fifth argument is 1 for both calls
+  of the depth download and depth copy steps and 0 for the stencil ones. With a window destination (destination byte +8 set) and
+  fifth argument 1, the routine sends block 0x01d from +0x165bc and +0x165c0 when they differ from the shadow, then calls the
+  state loader (0x0d9bff00). The loader stores the application's blocks 0x004, 0x021 and 0x052 (from +0x11c34 to +0x11c44 and
+  +0x11cc0) and the descriptor word over the shadow, and dirty bits 0x200083 are raised, so the burst goes out under the
+  application's 0x052 word, not the one the depth step edited; at exit the routine puts back the words it saved on entry, which
+  are the step's edits (0xd9bb5f8). With fifth argument 0 none of this happens and the stencil step's edited words stand.
+  **inferred**: for a depth `glDrawPixels` to a window the cleared stencil write mask above never reaches the board, and
+  what a depth burst does to the stencil bits under the application's mask is **unknown**.
 
 ### Pixel zoom: the texture move and the textured rectangle
 
@@ -707,12 +718,12 @@ addresses. No vendor source was read for any item here.
   copy engine tests depth is **unknown** (the library sets no bit for it); would be settled by a depth-enabled
   `glCopyPixels` of colour over a nearer fragment, read back.
 - **established.** No routine that writes colour images (the write routine's transfer branch, the copy routine, the colour download step) has a header bit or
-  register for the depth test. The stores to the raster-mode word (context +0x7bfc, block 0x004) that I read change only bit 18 (dither: cleared in the write
+  register for the depth test. The stores to the raster-mode word (context +0x7bfc, block 0x004) that were read here change only bit 18 (dither: cleared in the write
   routine at 0xd9ba970 to 0xd9ba97c and in the copy routine, when the context byte at +0x9dd0 is set and the source and destination pixel classes are equal),
   bit 17 (blend: cleared in one variant of the colour download step, which also sets TEXMODE4 bits 18 and 14) and, in the stencil steps, bit 15. The remaining
   stores restore saved copies. Bit 16 (depth test) and block 0x052 bit 24 (depth write) are left as the application set them.
-- **established.** The transfer branch tests block 0x004 against the mask `0x0013c010` (bits 20, 17, 16, 15, 14, 4: logic op, blend, depth test, stencil test, alpha test, polygon stipple) at 0xd9ba934 to 0xd9ba944 and takes a
-  0xd9bb598 when none is set, which tests the block 0x052 colour enables (bits 23:20) and rejoins at 0xd9ba94c (clears a local flag) or 0xd9ba954; what that flag selects is **inferred**, not traced to the end: it is a stack doubleword of the move routine, set once at entry from the two float words at context +744 and +748 compared with -1.0 (0xd9bb53c to 0xd9bb5a0), read again at 0xd9ba278 and 0xd9ba92c, so it most likely records a non-unit pixel zoom; reading the code after 0xd9ba954 and the zoom word writes would settle it. The colour burst is drawn as a primitive (`0x14400` operand 0xa and a ten-operand `0xcf80a92f` block).
+- **established.** When that flag is set the routine tests block 0x004 against the mask `0x0013c010` (bits 20, 17, 16, 15, 14, 4: logic op, blend, depth test, stencil test, alpha test, polygon stipple) at 0xd9ba934 to 0xd9ba944 and takes the branch at
+  0xd9bb598 when none is set, which tests the block 0x052 colour enables (bits 23:20) and rejoins at 0xd9ba94c (clears a local flag) or 0xd9ba954; what that flag selects is **established** from `ody_image_move.s`: it is a stack doubleword of the move routine that is zero whenever the transfer flag is nonzero and otherwise set only when the context byte at +0x9dcf is set and neither pixel-zoom word (+744, +748) is -1.0 (0xd9bb1c4 to 0xd9bb5a0). Its only consumer is the DMA branch: it adds 16 (bit 4, the kernel's clipped path in `odsyDMAOps`, `kernel/kernel.md`) to the flags word the routine passes to `__glOdysseyAssignToPMObj` (the block at 0xd9bb678, a `movz` on the flag). The test above clears it, so the clipped path is used only when no logic op, blend, depth, stencil, alpha test or polygon stipple is on and all four colour channels are enabled. What byte +0x9dcf is: **unknown**. The colour burst is drawn as a primitive (`0x14400` operand 0xa and a ten-operand `0xcf80a92f` block).
 - **inferred.** A colour `glDrawPixels` through the transfer branch is therefore subject to the depth test the application enabled (bit 16), with the raster position's depth, and to the depth write enable. 
 - **established** that `RenderFunc_CopyColor` (0x0d990dd0) calls the copy routine with the transfer flag 0, so `glCopyPixels` of colour is the board's own block 0x031 copy and not a primitive. Whether that copy engine applies the depth test: **unknown**; the library sets no bit for it.
 
@@ -733,7 +744,7 @@ texture move's filter bits are not the application's.
   block 0x052 `0x01ffffff` (every write enable, depth write included) and block 0x005 `0x2400`; block 0x004 is not written, so it is 0 if the
   context starts zeroed (**inferred**: no depth test, blend, stencil test or alpha test during a transfer). The only users of the user save inside a step
   are the loader at 0x0d9bff00, which copies the user's 0x004, 0x021, 0x052 and descriptor word back (the texture move calls it, at 0xd9bc5c4; the write routine calls it at 0xd9bb2f4 on the path entered at 0xd9bb22c when the destination's byte +8 is set and the fifth argument matches), and the write
-  routine's 0x052 replacement at 0xd9ba89c (destination byte +10). `__glOdysseyImageDescribeWindow` (0x0d989710) is called with second argument 0 for the draw description and 1 for the read description (callers 0x0d965b80 to 0x0d965bf0): with 0 it stores buffer code -3 and the value 1 into byte +8 (0x0d989a10), and with a nonzero argument it stores -4 and 1 into byte +9 (0x0d98978c to 0x0d989794); it zeroes byte +10. **established** (shipped listing);
+  routine's 0x052 replacement at 0xd9ba89c (destination byte +10). `__glOdysseyImageDescribeWindow` (0x0d989710) is called with second argument 0 for the draw description and 1 for the read description (callers 0x0d965b80 to 0x0d965bf0): with 0 it stores buffer code -3 and the value 1 into byte +8 (0x0d989a10), and with a nonzero argument it stores -4 and 1 into byte +9 (0x0d98978c to 0x0d989794); it zeroes byte +10. **established** (shipped listing).
 - **established (corrects the zoom filter).** The texture move changes only the texture-mode bits listed above, so its TEXMODE4 is the default block's after
   the transfer's loader: `0x03640000`, with bits 25:23 then forced to 6 (`0x03000000` as written). Minification bits 7:5 and magnification bits 4:1 are 0 (NEAREST), wrap bits 13:8 are 0 (REPEAT), bit 17 and bit 28 are clear. The zoom
   samples nearest.
@@ -744,7 +755,7 @@ texture move's filter bits are not the application's.
   with two rows of a matrix and divided, plus the constant 5e-7 (the double 0x3ea0c6f7a0b5ed8d in `.lit8`). That z is host state set when the raster position is set; the
   raster colour, index and texture coordinates are refreshed from the board by `__glOdysseyUpdateRasterPos` (called from `__glOdysseyImageXfer` at 0xd989644 under conditions on the enable word +0x700 and, for a depth-format image, two context words; the conditions were not fully traced), z is not. No header carries z.
   Whether the first four floats are the raster position's window x, y, z, w was not proved.
-- **established** (libGLcore 6.5.30 IP30ODSY32). For a window destination (draw description byte +8) the write routine's test of that byte enters the state-loader path (0x0d9bb22c), which calls the loader 0x0d9bff00 and so restores the application's blocks 0x004, 0x021 and 0x052 (dirty bits 0x200083) before the burst: the application's depth test and blend apply to a colour `glDrawPixels`. The colour download step calls the DMA writer with fifth argument 1 on its identity and in-range paths (0x0d9a4fb8, 0x0d9a5360, 0x0d9a571c; only the clamped branch 0x0d9a4464 passes 0), and the colour copy step calls the copy routine at 0x0d990df0. The transfer branch tests the state word against `0x0013c010` (logic op, blend, depth test, stencil test, alpha test, polygon stipple: bits 20, 17, 16, 15, 14, 4) at 0x0d9ba934; when none is set, 0x0d9bb598 tests the block 0x052 colour enables (bits 23:20). What the local flag cleared at 0x0d9ba94c selects was not traced. Destination kinds other than windows were not all traced.
+- **established** (libGLcore 6.5.30 IP30ODSY32). For a window destination (draw description byte +8) the write routine's test of that byte enters the state-loader path (0x0d9bb22c), which calls the loader 0x0d9bff00 and so restores the application's blocks 0x004, 0x021 and 0x052 (dirty bits 0x200083) before the burst: the application's depth test and blend apply to a colour `glDrawPixels`. The colour download step calls the DMA writer with fifth argument 1 on its identity and in-range paths (0x0d9a4fb8, 0x0d9a5360, 0x0d9a571c; only the clamped branch 0x0d9a4464 passes 0), and the colour copy step calls the copy routine at 0x0d990df0. The routine tests the state word against `0x0013c010` (logic op, blend, depth test, stencil test, alpha test, polygon stipple: bits 20, 17, 16, 15, 14, 4) at 0x0d9ba934; when none is set, 0x0d9bb598 tests the block 0x052 colour enables (bits 23:20). The local flag cleared at 0x0d9ba94c selects the kernel's clipped DMA path and is zero on the transfer branch (the entry above). Destination kinds other than windows were not all traced.
 - **established.** Stencil index shift, offset and map are host steps: `__glOdysseyImageConvertHostImage` (0x0d9a9e10) installs `__glOdySpanShiftOffsetIndex` (0x0d9a8250) and `__glOdySpanMapStencil` (0x0d9a88f0) as span stages with the application's values,
   `RenderFunc_IndexShiftOffset` (0x0d9a62a0) is one call of the converter, and the pack stage at 0x0d9a8d90 reuses the shift routine with 16 and 0 (saving and restoring context +316 and +332). Nothing of the application's shift, offset or map reaches the board; it receives `value << 16`.
   The `stencil/draw/shift-offset-mask` result therefore depends on the value after the host steps and on the board's handling of bits above 23:16, which is **unknown**.
@@ -861,7 +872,10 @@ evidence only: it fixes the words the library sends and the bytes it expects, no
   Pairs accepted (run through the routine): `RGBA`/`UNSIGNED_BYTE`, `RGBA`/`UNSIGNED_SHORT`, `RGBA` with 4/4/4/4 and 5/5/5/1 packing,
   `COLOR_INDEX`/`UNSIGNED_BYTE` and `UNSIGNED_SHORT`; `RGB` pairs are not. With context +1148 zero the object is read straight into the
   caller's image; otherwise it is read into a host scratch image and converted (what that word is: unknown). Read from the code path for
-  pixel classes of 10 and above; classes below 10 go through a jump table that was not read. The source description byte +11, when set,
+  pixel classes of 10 and above. The source class (+0x34) indexes a ten-entry jump table at 0x0dae9060 (`ody_image_chain.s`):
+  classes 0 to 6 and 9 go to 0x0d9a59e8, which never asks the suitable-format routine; classes 7 and 8 go with 10 and above to
+  0x0d9a5d88, which does. What the 0x0d9a59e8 route builds for classes 0 to 6 and 9 is **unknown**: it was not followed past the
+  branch to 0x0d9a5dc0. The source description byte +11, when set,
   draws a textured rectangle instead of copying.
 - **established** (`__glOdysseyImageDescribeWindow`, 0x0d989710, store at its start): a window description's word +4 is 1. The
   read-image description `__glOdyim_ReadPixels` builds and the scratch object description have word +4 equal to 0.
@@ -930,7 +944,7 @@ eight floats (a2: source x0, y0, x1, y1 then destination x0, y0, x1, y1) and the
 - **established** (0xd9b7a54 to 0xd9b7ad8): `E` is 1 when the destination's x0 (box word 4, rounded up) lies in
   `[source x0, source x1]` (box words 0 and 2). `B` is 1 when the destination's box word 7 (rounded up) lies in
   `[source box word 3, source box word 1]`, in that order, so for an ordinary box with y0 below y1 it is 0 (the
-  the rule "destination y within the source y range" is looser than the code). `E` and `B` become header word 7 bits 31
+  rule "destination y within the source y range" is looser than the code). `E` and `B` become header word 7 bits 31
   and 30 as well. They compare numbers, not surfaces: an object box starts at 0, so a copy into a window at x 0 to the object
   width gives `E` 1 whatever the buffers hold.
 - **established** (0xd9b7a2c to 0xd9b7a4c, 0xd9b8ac4 to 0xd9b8cd4): when the destination's byte +8 is set (the bound draw
@@ -967,7 +981,7 @@ eight floats (a2: source x0, y0, x1, y1 then destination x0, y0, x1, y1) and the
 - **established**: `DescribeWindow` stores 1 at word +4 (0xd989724) after zeroing the rest; the read-back step
   (0x0d9a58c0) builds its scratch object description with word +4 zero (0xd9a5a18) and its host image description with word +4
   zero (0xd9a5c5c). So the object read has bit 30 clear and a window read to a host image has it set. The jump-table branch for
-  pixel classes below 10 was not read.
+  pixel classes 0 to 6 and 9 (above) was not followed.
 
 ### The post-filter block 0x203b
 
@@ -1023,8 +1037,11 @@ eight floats (a2: source x0, y0, x1, y1 then destination x0, y0, x1, y1) and the
   sends the same block, then `0x42` with the expand bit and bit 27.
 - **established**: if any scale exceeds 63.0 the limit drops to 4.0 (0xd9a3de4 to 0xd9a3e3c). Values beyond the limit take a
   branch that clamps them, writes the post-filter and calls the DMA writer with fourth argument 1 and fifth argument 0
-  (0xd9a42e8 to 0xd9a4464). **unknown**: what that branch does with the remainder was not read; settled by reading the
-  routine from 0xd9a4464 on.
+  (0xd9a42e8 to 0xd9a4464). **established** (`ody_image_chain.s`, read to the end of the step): each of the four scale lanes is
+  clamped to plus or minus the limit (the float at context +0x11e20), and for a lane whose scale magnitude exceeds it the bias
+  lane is replaced by limit x bias / |scale|, so the pass is the write scaled down by |scale| / limit. After the one DMA write
+  the step restores the saved words and returns: it makes no second pass for the remainder. **unknown**: whether any other
+  step restores the missing factor.
 - **established**: a source the write table does not take directly (`FLOAT`, or a signed type with capability bit 7 clear) is
   converted on the host to `RGBA`/`UNSIGNED_SHORT` by the host converter (0xd9a9e10), scale and bias applied there
   (0xd9a5110 to 0xd9a52e0), then written with fourth argument 0 (0xd9a5360). The post-filter writer is not called, so only
@@ -1125,8 +1142,8 @@ Release IRIX 6.5.30m, IP30, N32 `libGLcore.so` (`root/builds/6.5.30-media/usr/gf
 ## Lookup tables, byte swap, index copies and the y-flipped copy
 
 What the library sends the board for pixel maps, byte swap and index transfers, with the board's side rated separately. The
-library facts are as the datasheet grades them (**established** from the shipped library); this clone has no IRIX binaries
-to re-read them.
+library facts are **established** from the shipped library; the code is in the committed listings under
+`software/opengl/asm/ODYSSEY/`.
 
 ### Colour maps and index maps
 

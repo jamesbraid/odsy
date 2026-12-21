@@ -12,7 +12,7 @@ What the RE corpus and the manuals show about the arithmetic BUZZ itself uses, o
 
 Clean-room note: every row rests on shipped binaries (6.5.30m N32 `libGLcore.so` and the kernel driver, with their line tables), the diagnostics package, published patents and manuals, and V10 and simulator runs recorded in this repository. No row rests on the 6.5.7 source readings that some pages cite (the pixel-mode block and frame-buffer layout in [measured.md](measured.md)), and no IRIX source was opened for this page. "Source line" in the cited pages means the line table of the 6.5.30m binary.
 
-The replay tooling was run with the diagnostics package linked under `root/` (see "Replay results" below), so the counts in this page are reproduced, not only quoted.
+The replay counts below come from runs made with the diagnostics package linked under `root/` (see "Replay results" below). The held root has only `usr/diags/compositor` of that package, so the counts are quoted here, not reproduced.
 
 ## The f32 question
 
@@ -88,7 +88,7 @@ So: f32 is supported for host input, transform and depth. For colour the publish
 
 ### Stencil
 
-- Grade: **inferred** from shipped software. Block 0x01f (word 0x0001041f, shadow word +0x7c2c) carries the mask in bits 15:8, reference in 7:0, function in 27:25 and operation codes KEEP 0, ZERO 1, REPLACE 2, INCR 3, DECR 4, INVERT 5 in bits 24:22 (stencil fail), 21:19 (depth fail) and 18:16 (depth pass), read from `__glOdyim_StencilFunc` (0xd95d830) and `__glOdyim_StencilOp` (0xd95da60); the write mask is block 0x052 bits 19:12, enable block 0x004 bit 15 ([libglcore-odyssey-reads.md](../../software/opengl/libglcore-odyssey-reads.md)). [tokens.md](tokens.md) still lists block 0x01f contents as unknown; the readings above supersede that row.
+- Grade: **inferred** from shipped software. Block 0x01f (word 0x0001041f, shadow word +0x7c2c) carries the mask in bits 15:8, reference in 7:0, function in 27:25 and operation codes KEEP 0, ZERO 1, REPLACE 2, INCR 3, DECR 4, INVERT 5 in bits 24:22 (stencil fail), 21:19 (depth fail) and 18:16 (depth pass), read from `__glOdyim_StencilFunc` (0xd95d830) and `__glOdyim_StencilOp` (0xd95da60); the write mask is block 0x052 bits 19:12, enable block 0x004 bit 15 ([libglcore-odyssey-reads.md](../../software/opengl/libglcore-odyssey-reads.md)). [tokens.md](tokens.md) carries the same layout in its block 0x01f row.
 - Corroboration (replay): every diagnostic stream sends block 0x01f as 0x0e000000 and 0x0e92ff00 around its clears. Under the layout above these are function ALWAYS (7), reference 0, mask 0x00 and 0xff, with KEEP and REPLACE on all three outcomes. The values fit the layout; no frame draws under a stencil test (block 0x004 bit 15 is set only on the clear states, 0x1b200).
 - Storage: stencil is 8 bits; depth and stencil share a 4-byte field (bytes 8 to 11 of the 16-byte pixel), division of the bits inferred ([measured.md](measured.md) section 8). A V10 readback of drawn stencil values passes.
 - Unknown: whether INCR and DECR saturate, as GL requires, and the order of the stencil and depth tests; no frame or measurement.
@@ -147,7 +147,7 @@ So: f32 is supported for host input, transform and depth. For colour the publish
 
 ## Replay results
 
-Run from a fresh clone with `root/` linked to the held RE root (`root/builds/odydiags-6.5.15`) and the pinned `retools` checked out, using only existing tools. Frame counts are pixels differing from the stored frame.
+Run from a fresh clone with `root/` linked to an RE root that held the diagnostics package (`root/builds/odydiags-6.5.15`; the root held now does not) and the pinned `retools` checked out, using only existing tools. Frame counts are pixels differing from the stored frame.
 
 | Run | Result |
 |---|---|
@@ -174,7 +174,7 @@ New small fits (an ad hoc script, not committed; it imports `odydiags_blend_fit.
 
 ### The iris VPro colour path
 
-`odydiags_blend_fit.py iris` reproduces the arithmetic of iris's VPro quad pipeline (github.com/techomancer/iris, main at 9bc81b0, `src/dev/odyssey/pipe`; the name `upstream/main` in the request is not a branch of the jamesbraid fork, whose `main` d4fea4a has the same `interp.rs`, `fixed.rs`, `raster.rs`, `shader.rs`, `setup.rs` and `backend.rs`) in iris's own operation order, with numpy single-precision scalars so each step rounds as the Rust does. The steps and where iris does them:
+`odydiags_blend_fit.py iris` reproduces the arithmetic of iris's VPro quad pipeline (github.com/techomancer/iris, main at 9bc81b0, `src/dev/odyssey/pipe`; the jamesbraid fork's `main` d4fea4a has the same `interp.rs`, `fixed.rs`, `raster.rs`, `shader.rs`, `setup.rs` and `backend.rs`) in iris's own operation order, with numpy single-precision scalars so each step rounds as the Rust does. The steps and where iris does them:
 
 1. Vertex position: 1/256 pixel integers, `raster.rs:26-28`, edge values by `raster.rs:330-343` and `357-359`, evaluated at the pixel centre; area and the swap to positive winding `raster.rs:303-316`. Input here is the builder's already-truncated position (every vertex sits on the 1/256 grid; largest distance 0.0).
 2. Vertex colour: `fixed::from_f64`, truncation to 12.12 (`fixed.rs:31-39`, `setup.rs:443`).

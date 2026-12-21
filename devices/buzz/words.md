@@ -89,7 +89,7 @@ Release IRIX 6.5.30m. A command word is a 32-bit value the host stores into the 
   forms.
 - `0xc380d024` (texture slot, four operands, opcode 0x24, `libGLcore.so`): **established.**
   Integer TexCoord4 with the q operand last, from `TexCoord4i` and `TexCoord4s` in eight routines.
-- `0xc380d025` (texture slot, four operands, opcode 0x25, `libGLcore.so`, `libGLcore.so`): **established.**
+- `0xc380d025` (texture slot, four operands, opcode 0x25, `libGLcore.so`): **established.**
   Float TexCoord4 in ten routines, two more than the other texture words, because the clipped-vertex
   senders (`__glOdysseyClipCheck`) also use it for the projected texture coordinate they pass along.
 - `0xc480c426` (slot 4, one operand, opcode 0x26): **established.**
@@ -99,13 +99,13 @@ Release IRIX 6.5.30m. A command word is a 32-bit value the host stores into the 
 
 ## Colour and index words stored to the FIFO
 
-- `0xc580c406` (colour slot, one operand, opcode 0x06, `libGLcore.so`).
+- `0xc580c406` (colour slot, one operand, opcode 0x06, `libGLcore.so`): **established.**
   Integer colour index: `Indexi`, `Indexs` and `Indexub` with vector and display-list forms, 12 routines.
   The kernel textport's `odsy_color` and the text-port state set-up routine also store it to set its drawing colour index.
 - `0xc580c407` (colour slot, one operand, opcode 0x07, `libGLcore.so`): **established.**
   Float colour index in nine routines (`Indexf`, `Indexd`, display-list forms) and in `__glOdysseyClipCheck`,
   which forwards the index of a clipped vertex.
-- `0xc580cc08` (colour slot, three operands, opcode 0x08, `libGLcore.so`).
+- `0xc580cc08` (colour slot, three operands, opcode 0x08, `libGLcore.so`): **established.**
   Three unsigned bytes of RGB from `Color3ub`, `Color3ubv` and the display-list forms (four routines). It is
   also the one RGB colour word the kernel textport stores, in the text-port state set-up routine, where the 8-bit values are
   widened to 12 bits by repeating the nibble (`BUZZ.h`).
@@ -153,8 +153,8 @@ who stores each word, not its effect.
   with their vector forms, six routines.
 - `0xce80c407` (scratch slot, one operand, opcode 0x07, `libGLcore.so`): **established.**
   Float index for the scratch colour from `ScratchIndexf` and `ScratchIndexd` with vector forms, four routines.
-- `0xce80cc08` (scratch slot, three operands, opcode 0x08, `libGLcore.so`).
-  Unsigned-byte scratch RGB, `ScratchColor3ub` and its vector form, two routines; the kernel's the text-port state set-up routine
+- `0xce80cc08` (scratch slot, three operands, opcode 0x08, `libGLcore.so`): **established.**
+  Unsigned-byte scratch RGB, `ScratchColor3ub` and its vector form, two routines; the kernel's text-port state set-up routine
   also stores this word.
 - `0xce80cc09` (scratch slot, three operands, opcode 0x09, `libGLcore.so`): **established.**
   Unsigned-short scratch RGB from the two `ScratchColor3us` routines.
@@ -247,14 +247,14 @@ after the settle group, and the kernel's `odsyRestoreRaster`, which replays the 
 - `0x0001041e` (block 0x01e, one operand, `libGLcore.so`): **established.**
   The alpha test. Bits 14:12 hold the comparison as the GL enum minus 0x200 and bits 11:0 the reference
   value clamped to 0 to 1 and scaled by 4096; `__glOdyim_AlphaFunc` builds the word from the shadow at context
-  +31784, and I read the shift by 12 and the 4096.0 multiply in its code. `odsyRestoreRaster` replays it from
+  +31784, with the shift by 12 and the 4096.0 multiply in its code. `odsyRestoreRaster` replays it from
   hardware-shadow offset 0xb0.
 - `0x00010420` (block 0x020, one operand, `libGLcore.so`): **established.**
   The depth test function. `__glOdyim_DepthFunc` rewrites only bits 2:0 of the shadow at context +31792 with the
   GL comparison enum minus 0x200 and stores the whole word; `__glOdysseyClear` stores it as well.
-- `0x00010422` (block 0x022, one operand, `libGLcore.so`).
-  The logic operation in bits 3:0, the GL enum minus 0x1500 from `__glOdyim_LogicOp`; the kernel textport's
-  The text-port state set-up routine stores the constant for GL_COPY, and the image-chain routines resend it before a pixel pass.
+- `0x00010422` (block 0x022, one operand, `libGLcore.so`): **established.**
+  The logic operation in bits 3:0, the GL enum minus 0x1500 from `__glOdyim_LogicOp`; the kernel's
+  text-port state set-up routine stores the constant for GL_COPY, and the image-chain routines resend it before a pixel pass.
 - `0x00010415` (block 0x015, one operand, `libGLcore.so`): **established.**
   The polygon mode: bits 3:2 front face and bits 1:0 back face, each GL enum minus 0x1b00, from
   `__glOdyim_PolygonMode`. `__glOdysseyClear` and `__glOdyim_PolygonOffsetEXT` also store it. Replay reads
@@ -276,9 +276,9 @@ after the settle group, and the kernel's `odsyRestoreRaster`, which replays the 
 - `0x00013c4f` (block 0x04f, sixteen operands, `libGLcore.so`): **established.**
   Rows 15 down to 0 of the polygon stipple, sent straight after 0x04e by `__glOdysseyConvertStipple` and, for
   glyph bitmaps, by the kernel's `odsy_drawbitmap`; replay reads hardware-shadow offset 0x40.
-- `0x0001043f` (block 0x03f, one operand, `libGLcore.so`) (by inference).
+- `0x0001043f` (block 0x03f, one operand, `libGLcore.so`): **established** word and sender, **inferred** role.
   The stipple mode word, sent before the two pattern blocks from context +31736 by `__glOdysseyConvertStipple`;
-  the kernel textport stores the constant 6. What 6 selects is **unknown**.
+  the kernel textport stores the constant 6. The X module picks 6 for glyph bitmaps 1 to 16 pixels wide (2 bytes a row, 64 rows a tile), 4 for 17 to 32 and 5 for 33 and up, with bit 4 for an opaque pattern ([tokens.md](tokens.md), block 0x03f); the board's reading of the field is **inferred** from that.
 - `0x0001204b` (block 0x04b, eight operands, `libGLcore.so`): **inferred.**
   The screen mask: four rectangles as minimum and maximum words with x in bits 23:12 and y in bits 11:0.
   `odsyClipPush` (`odsy_clip.o`) stores it with the clip, and the textport's start-up stream sends 0x4ff3ff for
@@ -287,18 +287,18 @@ after the settle group, and the kernel's `odsyRestoreRaster`, which replays the 
   The line width and point size, one operand each; `__glOdysseyValidateHardware` sends it from the context and
   the kernel textport start-up stream stores 0x80 for both, which would read as 1.0 in a fixed-point
   number with seven fraction bits (inferred from the value alone).
-- `0x00010c21` (block 0x021, three operands, `odsy_tport.o`).
+- `0x00010c21` (block 0x021, three operands, `odsy_tport.o`): **established** word and senders.
   The blender block. The text-port state set-up routine stores a control word and then the colour as two packed words, and
   libGLcore's `__glOdysseyValidateHardware` (word built at 0xd9683f0) sends the same block with the equation (bits 15:13) and the two factor codes (bits 12:6 and 5:0) as its first operand, from `glBlendEquationEXT` and `glBlendFunc` (`BUZZ.h` section 4); the colour is the second and third operands only. The textport's fills use the colour as the drawing colour.
-- `0x00011023` (block 0x023, four operands, `odsy_tport.o`).
+- `0x00011023` (block 0x023, four operands, `odsy_tport.o`): **established** word and senders.
   Stored by the text-port state set-up routine twice and by `__glOdysseyValidateContext` in libGLcore, beside the sequencer
-  registers 0x22 and 0x23 that choose colour-index or RGB handling ([`words.md`](words.md), sequencer section).
-- `0x00011017` (block 0x017, four operands, `odsy_tport.o`).
+  registers 0x22 and 0x23 that choose colour-index or RGB handling (sequencer words below).
+- `0x00011017` (block 0x017, four operands, `odsy_tport.o`): **established** word and senders.
   The window descriptor sent when the graphics context or clip changes: four operands copied from context
   +0x969c to +0x96a8 by `__glOdysseyValidateHardware` in libGLcore (the X module's routines copy the same four words from
   their own context at +6948 to +6960), stored once by the text-port state set-up routine and by `odsyRestartContext`.
   `__glOdysseySwapBuffers` ORs bit 23 into the third operand of the last of its three sends.
-- `0x00010424` (block 0x024, one operand, `odsy_tport.o`).
+- `0x00010424` (block 0x024, one operand, `odsy_tport.o`): **established** word and senders, **inferred** role.
   Stored by the text-port state set-up routine, `odsyPushBufferSelect` (`odsy_drawable.o`) and replayed by `odsyRestoreRaster`. `odsyPushBufferSelect` builds the operand as a 4-bit mask copied from bits 0 to 3 of the board record word at +568, except that when the related record's word at +32 has any bit of 0x3c00 set the operand is 12 if any of those four flags is set and 0 otherwise; it sends the word after a settle sequence and also copies the four window-descriptor words (block 0x017) from +6948. The operand is a draw-buffer select (by inference, because no code names the field).
   Geometry, clears and image writes all follow this one mask: a rectangle drawn after `glDrawBuffer(GL_FRONT_AND_BACK)` is sent once and reaches both buffers, while `GL_FRONT` only or `GL_BACK` only lands in one ([measured.md](measured.md) section 11, measured on a V10 and traced in the project's emulator; the exchange of the front and back pairs by pane swap state is in [pixel-paths.md](pixel-paths.md)). **inferred** for the field's role; the bits are front-left, front-right, back-left, back-right (**established** from the library's draw-buffer routine, 0x0d95bad0).
 
@@ -363,7 +363,7 @@ after the settle group, and the kernel's `odsyRestoreRaster`, which replays the 
 A sequencer word is `(reg << 24) | 0x8000 | enc(value)`, where `enc(v)` is the low ten bits of v with higher bits moved up
 to bit 23 ([`ucode/buzz_isa.md`](../../software/ucode/buzz_isa.md)), so bit 23 adds 1024 to the value. The host never reads these registers back.
 
-- `0x22008000` (register 0x22, value 0, `odsy_tport.o`) (by inference).
+- `0x22008000` (register 0x22, value 0, `odsy_tport.o`): **inferred.**
   The text-port state set-up routine stores it twice in the textport's state set-up, and the X module sends 0 here before RGB drawing
   (`opengl/opengl.md`); every site that sends an RGB colour word pairs it with this register at 0 and with 0x23 at
   2, so register 0x22 reads as half of a colour-handling mode pair. What the pair selects on the board is **unknown: no shipped software or published source depends on it**. **Test that settles it:** find the microcode routine that reads registers 0x22 and 0x23 ([`ucode/buzz_isa.md`](../../software/ucode/buzz_isa.md)) and what it chooses on their values.
@@ -377,9 +377,8 @@ to bit 23 ([`ucode/buzz_isa.md`](../../software/ucode/buzz_isa.md)), so bit 23 a
 - `0x23008003` (register 0x23, value 3, `odsy_tport.o`): **inferred.**
   Stored by `odsy_color` beside 0x22008001; with it the index-colour pair is (1, 3) at every sender of the index
   colour word.
-- `0x2600807f` (register 0x26, value 127, `odsy_init.o`).
-  Stored by `odsyInitCfifo` before the microcode load. What register 0x26 limits is **unknown** **Test that settles it:** find the microcode routine that reads register 0x26 ([`ucode/buzz_isa.md`](../../software/ucode/buzz_isa.md)) and the quantity it compares with 127;
-  ([`ucode/buzz_isa.md`](../../software/ucode/buzz_isa.md), "Sequencer registers"). It is not a routine
+- `0x2600807f` (register 0x26, value 127, `odsy_init.o`): **established** word and sender.
+  Stored by `odsyInitCfifo` before the microcode load. What register 0x26 limits is **unknown**. **Test that settles it:** find the microcode routine that reads register 0x26 and the quantity it compares with 127 ([`ucode/buzz_isa.md`](../../software/ucode/buzz_isa.md), "Sequencer registers"). It is not a routine
   address; 127 only coincides with an entry number in `AddProgram`'s lists.
 - `0x27008000` (register 0x27, value 0, `odsy_init.o`): **established.**
   Sets the instruction write address to 0. `odsyInitCfifo` stores it before the first of 2048 six-word records of the
@@ -404,10 +403,10 @@ to bit 23 ([`ucode/buzz_isa.md`](../../software/ucode/buzz_isa.md)), so bit 23 a
 - `0x29808062` (register 0x29, value 1122, `libGLcore.so`): **inferred.**
   The 4103 patch's libGLcore sends it from `__glOdysseySetProgram`; the older kernel copy of the program has records
   from 891 on 99 lower, and 1221 minus 99 is 1122, so this is the same one-record routine as 1221.
-- `0x298080c5` (register 0x29, value 1221, `libGLcore.so`).
+- `0x298080c5` (register 0x29, value 1221, `libGLcore.so`): **established.**
   Routine 1221 of `buzz_xform.bin`, a single-record routine, sent by `__glOdysseyValidateProgram` and
   `__glOdysseySetProgram` (the program module) as the program-entry word.
-- `0x2e008380` (register 0x2e, value 896, `odsy_init.o`).
+- `0x2e008380` (register 0x2e, value 896, `odsy_init.o`): **established** word and senders.
   Stored by `odsyInitCfifo` before the microcode load and by the GL context default
   (`__glOdysseyInitDefaultValues`) with the same value 896. What register 0x2e holds is **unknown**
   ([`ucode/buzz_isa.md`](../../software/ucode/buzz_isa.md), "Sequencer registers"). **Test:** read the microcode routines in `software/ucode/disasm/buzz_xform.lst` and `buzz_ucode_kernel.lst` for the instructions that consume sequencer register 0x2e and name what the value 896 is compared against. It is not a routine address, which is
@@ -442,7 +441,7 @@ to bit 23 ([`ucode/buzz_isa.md`](../../software/ucode/buzz_isa.md)), so bit 23 a
   Index 36, the third block of the full replay, which carries 16 words in `odsyRestoreXform`.
 - `0x34008034` (register 0x34, index 52, `odsy_ctxsw.o`): **established.**
   Index 52, the fourth block of the full replay in `odsyRestoreXform`.
-- `0x35008000` (register 0x35, value 0, `libGLcore.so`) (by inference).
+- `0x35008000` (register 0x35, value 0, `libGLcore.so`): **established** word and sender, **inferred** role.
   The colour-material copy enable of register 0x35 ([`ucode/buzz_isa.md`](../../software/ucode/buzz_isa.md) names it that way, and gives the context default 0). `ValidateColorMaterial` (`software/opengl/decomp/ODYSSEY/ody_attrib.c`) stores the word with the value it computes when the flag at context +0xC94 is set, and records the same value at context +0xa228. The default-state routine `__glOdysseyInitDefaultValues` (the context module) sends the word with the zeroed +0xa228 word, so the default value is 0.
 
 ## GLX request-code words stored by libGL (not command words)
@@ -574,7 +573,7 @@ These words are not FIFO commands. `libGL.so` (the IP30 build under `usr/gfx/arc
 - `0x00013c2b` (block 0x02b, sixteen operands, `libGLcore.so`): **established.**
   Fourth of the sixteen-operand set, ending the mode in which the 64 shadow words go out as four blocks, from
   `__glOdysseyValidateHardware`; contents unknown.
-- `0x0001103a` (block 0x03a, four operands, `odsy_ctxsw.o`).
+- `0x0001103a` (block 0x03a, four operands, `odsy_ctxsw.o`): **established** word and replay sender; contents unknown.
   The four-word layout of the same 64-word region, chosen by the mode word at 0x106c of the shadow (3 selects this one);
   libGLcore sends it only from the context module and the kernel's `odsyRestoreRaster` replays it. Contents unknown.
 - `0x00013c38` (block 0x038, sixteen operands, `odsy_ctxsw.o`): **established.**
@@ -593,13 +592,13 @@ These words are not FIFO commands. `libGL.so` (the IP30 build under `usr/gfx/arc
 for each bit set, sends the settle group and then one block from its shadow; the kernel's `odsyRestoreRaster` replays
 the same blocks after a lost context.
 
-- `0x00010404` (block 0x004, one operand, `libGLcore.so`).
+- `0x00010404` (block 0x004, one operand, `libGLcore.so`): **established** word and senders; bit roles **inferred** ([tokens.md](tokens.md)).
   The raster enable word, one bit or small field per fragment operation, from context +31740 when dirty bit 1 is set:
   bit 0 point smoothing, 1 line smoothing, 2 polygon smoothing, 3 and 4 line and polygon stipple, 5 to 7 polygon offset
   for points, lines and fill, 8 cull enable with 9 and 10 for back and front, 11 two-sided lighting, 12 flat shading,
   14 alpha test, 15 stencil test, 16 depth test, 17 blending, 18 dither, 19 and 20 index and colour logic op, 22 fog,
   23 clockwise front face. The setters are `__glOdyim_Enable`, `__glOdyim_CullFace` and `__glOdyim_ShadeModel`; the
-  kernel textport's the text-port state set-up routine stores the word with the constant its own drawing needs.
+  kernel textport's state set-up routine stores the word with the constant its own drawing needs.
   *Culling enabled with no face selected* (bit 8 set, bits 10:9 both clear): **established** that no shipped software sends
   it. Bit 8 is set only by the `GL_CULL_FACE` case of `__glOdyim_Enable` (0xd956bc0) and cleared by the same case of
   `__glOdyim_Disable`. Bits 10:9 are written only by `__glOdyim_CullFace` (0xd95b690), which stores 01 (back), 10 (front)
@@ -625,7 +624,7 @@ the same blocks after a lost context.
   Bits 5:0 are the index of the first texture level descriptor the texture unit reads, from context +32736 when dirty
   bit 11 is set. `__glOdysseyTextureActivate` writes 0 for level 0, and `DownsampleTextureThruHW` writes 60 so
   its draw reads descriptor 60; `odsyRestoreRaster` replays the word from hardware-shadow offset 0x468.
-- `0x00010407` (block 0x007, one operand, `libGLcore.so`).
+- `0x00010407` (block 0x007, one operand, `libGLcore.so`): **established** word and senders.
   Built in `ValidateFragmentLightColor`, `__glOdysseyInitDefaultValues` and `__glOdysseyValidateFragment`. Its one operand is an index from 0 to 7. `odsyRestoreRaster` replays it eight times, with operands 7 down to 0, and each is followed by the six-operand word for block 0x250 plus that index (0x257 down to 0x250), whose operands come from the context's hardware shadow at +7132 plus 24 bytes per index. `__glOdysseyInitDefaultValues` and `__glOdysseyValidateFragment` send operand 0 straight before block 0x250, and `ValidateFragmentLightColor` (the lighting module) sends a register index before a word it forms as 0x11800 or the index plus 592 (0x250). What the eight entries hold is unknown.
 - `0x0001041f` (block 0x01f, one operand, `libGLcore.so`): **established.**
   Sent by `__glOdysseyClear` twice and by `__glOdysseyValidateHardware`; `odsyRestoreRaster` replays it from hardware-shadow offset
@@ -656,7 +655,7 @@ the same blocks after a lost context.
   Built by `__glOdyim_PolygonOffsetEXT`, `__glOdysseyFindWindowSize` and `__glOdysseyValidateContext`; replayed from
   hardware-shadow offset 0x1cb0 by `odsyRestoreRaster`. The register's field layout is unknown.
 - `0x00010457` (block 0x057, one operand, `libGLcore.so`): **established.**
-  Sent by `__glOdysseyValidateContext` only and replayed from hardware-shadow offset 0x1cb4 by `odsyRestoreRaster`;
+  Sent only at context set-up, straight after blocks 0x023 and 0x056, with the operand 13 (0xd) from the context word at +0x982c, and replayed from hardware-shadow offset 0x1cb4 by `odsyRestoreRaster`;
   the register's field layout is unknown.
 - `0x00010842` (block 0x042, two operands, `libGLcore.so`): **established.**
   Built by `__glOdysseyImageChainAddOpAcceptSignedDataFromHost` twice and `__glOdysseyImageChainFree`, so it belongs to the
@@ -774,14 +773,14 @@ that carry it. The shadow offsets are the replay table of `odsyRestoreRaster` (`
 - `0x01f` (state block between alpha test and depth test): **established.**
   Word 0x0001041f with one operand, replayed from hardware-shadow offset 0xb4 beside 0x01e at 0xb0 and
   0x020 at 0xb8; libGLcore's `__glOdysseyClear` sends it twice. The register's field is unknown.
-- `0x021` (blender block: equation, factors, constant colour).
+- `0x021` (blender block: equation, factors, constant colour): **established.**
   Word 0x00010c21 with three operands, a control word (equation and blend factor codes) and a packed RG and BA colour, from the text-port state set-up routine and
   `__glOdysseyValidateHardware`; the kernel replays it from hardware-shadow offset 0xbc.
 - `0x020` (one-operand block, shadow offset 0xb8): **established.**
   One operand at hardware-shadow offset 0xb8, replayed by `odsyRestoreRaster` (`odsy_ctxsw.o`) next to the 0x01e and 0x01f blocks.
 - `0x022` (one-operand block, shadow offset 0xc8): **established.**
   One operand at hardware-shadow offset 0xc8; `odsyRestoreRaster` (`odsy_ctxsw.o`) replays it on a context restore.
-- `0x023` (texture-clip block) (by inference).
+- `0x023` (texture-clip block): **inferred.**
   Word 0x00011023, four operands, replayed from hardware-shadow offset 0xe8 and sent by the text-port state set-up routine twice; `opengl/opengl.md`
   records that the X module and textport send it with the 0x022 sequencer pair, which is why it reads as part of
   the colour-handling state.
@@ -817,7 +816,7 @@ that carry it. The shadow offsets are the replay table of `odsyRestoreRaster` (`
 - `0x03d` (mode-3 post-filter block, `odsy_ctxsw.o`): **established.**
   Word 0x0001083d, two operands, a scale of 0x1000 and a bias of 0 that the context's default-state routine
   writes; the kernel replays it in `odsyRestoreRaster`.
-- `0x03e` (texture offset block, `libGLcore.so`) (by inference).
+- `0x03e` (texture offset block, `libGLcore.so`): **inferred.**
   Three words, the texture offset values. `__glOdysseyValidateHardware` (`software/opengl/decomp/ODYSSEY/ody_context.c`) sends them as word 0x00010c3e with operands from the context at +0x8d6c, +0x8d70 and +0x8d74. `__glOdysseyValidateTextureState` (the texture module) copies those three from the texture state's +0xd0, +0xd4 and +0xd8 words, and `SetTexOffsetValues` (the texture module) zeroes the same three words, so the block sends the texture's offset set. Replayed from hardware-shadow offset 0x11f4 by `odsyRestoreRaster`.
 - `0x03f` (glyph set-up block, one operand at 0x80): **established.**
   The textport's glyph set-up sends the block (`buzz/README.md`, command-stream table), and `odsyRestoreRaster`
@@ -863,13 +862,13 @@ that carry it. The shadow offsets are the replay table of `odsyRestoreRaster` (`
 - `0x053` (rectangle-copy block): **established.**
   Word 0x00011453, five operands from context +6964 to +6980, sent by `odsyCopyRectBody` after block 0x258;
   replayed from hardware-shadow offset 0x1b34.
-- `0x054` (command FIFO set-up block, `odsy_init.o`): **inferred.**
-  Word 0x00010854 with operands 0 and 0x0fffffff, built by `odsyInitCfifo` before the microcode download. The two operands look like the bottom and top byte addresses of a range of board memory; the role is **unknown** from the binaries read here (`BUZZ.h` section 5). The 6.5.30 code sends 0 and 0x0fffffff, read from `odsyInitCfifo`.
+- `0x054` (command FIFO set-up block, `odsy_init.o`): **established** word and sender; role **established** from the IRIX 6.5.7 standalone driver, **unknown** from the 6.5.30 binaries.
+  Word 0x00010854 with operands 0 and 0x0fffffff, built by `odsyInitCfifo` before the microcode download. The two operands are the bottom and top byte addresses of the range of board memory that writes other than the command FIFO may reach ([software-expectations.md](software-expectations.md), block 0x054; `BUZZ.h` section 5). The 6.5.30 code sends 0 and 0x0fffffff, read from `odsyInitCfifo`.
 - `0x056` (state block replayed from 0x1cb0, `libGLcore.so`): **established.**
   Word 0x00010456, one operand, built by `__glOdyim_PolygonOffsetEXT`, `__glOdysseyFindWindowSize` and
   `__glOdysseyValidateContext`. Field layout unknown.
 - `0x057` (state block replayed from 0x1cb4, `libGLcore.so`): **established.**
-  Word 0x00010457, one operand, sent by `__glOdysseyValidateContext` only. Field layout unknown.
+  Word 0x00010457, one operand, sent only at context set-up, always 13 (0xd). Field layout unknown.
 - `0x058` (one-operand block, shadow offset 0xd8): **established.**
   One operand at hardware-shadow offset 0xd8, which `odsyRestoreRaster` (`odsy_ctxsw.o`) replays in the row of blocks
   that also holds 0x01e, 0x01f and 0x020.
@@ -885,7 +884,7 @@ that carry it. The shadow offsets are the replay table of `odsyRestoreRaster` (`
   a texture level; word 0 is the level's board address and word 1 its pitch in tiles (inferred, `buzz/README.md`).
 - `0x007` (block, `libGLcore.so`): **unknown: no shipped software or published source depends on it.**
   Word 0x00010407 carries it with one operand, an index from 0 to 7. `odsyRestoreRaster` (`odsy_ctxsw.o`) loops eight times with the index counting down from 7: it sends the word with the index, then the six-operand word for block 0x250 plus the index (0x257 down to 0x250), whose operands it loads from the context's hardware shadow at +7132 plus 24 bytes per index. `__glOdysseyInitDefaultValues` and `__glOdysseyValidateFragment` send the word with operand 0 just before block 0x250, and `ValidateFragmentLightColor` sends it with a register index before a word it forms as 0x11800 or the index plus 592 (0x250). The drivers never read a result back from it, so no shipped software or published source depends on what it sets. Routes tried: the binary scan for word 0x00010407, the decompiled senders in the Odyssey GL driver fragment source unit, the Odyssey GL driver lighting source unit and the Odyssey GL driver context source unit, `BUZZ.h`, and the replay table in `buzz/README.md`.
-- `0x024` (block, `odsy_tport.o`).
+- `0x024` (block, `odsy_tport.o`): **established** word and senders, **inferred** role.
   Word 0x00010424, one operand: the text-port state set-up routine writes and reads hardware-shadow offset 0x2b68, and `odsyRestoreRaster` replays
   that offset; `odsyPushBufferSelect` instead builds a 4-bit buffer mask from the board record's flags at +568
   (12 or 0 when the related record's +32 word has a bit of 0x3c00 set) and sends it after a settle sequence. The operand
@@ -902,12 +901,12 @@ that carry it. The shadow offsets are the replay table of `odsyRestoreRaster` (`
   words (576 zeros), sent through the command FIFO port. **established** for the sequence (IP30 `odsy_init.o` disassembly). So `0x3f41` frames 16 data words for the port that `0x340` addressed;
   that the port steps its address on each word is **inferred** from the single address store, and which memory it clears, and what register `0xcf809014` addresses, are unknown.
 
-- `0x8f80a944` (ten-operand state word, opcode 0x144, `libGLcore.so`) (by inference).
+- `0x8f80a944` (ten-operand state word, opcode 0x144, `libGLcore.so`): **inferred.**
   The clear-rectangle form. `__glOdysseyClear` (`software/opengl/decomp/ODYSSEY/ody_clear.c`) sends it after the primitive begin word 0x14400 with operand 7 and before the end word 0x14001, with ten operands: four floats loaded from words 0, 4, 8 and 12 of the record that the pointer at 196(sp) names, the first corner as two floats converted from the integers at 208(sp) and 212(sp), the float at 200(sp), the second corner as two floats (those integers plus the ones at 216(sp) and 220(sp)), and the float at 200(sp) again. The branch at 0xd96794c, taken when a3 is nonzero, skips these stores. `LoadAndSendStippledQuads` (the bitmap module) sends the same word.
 - Saved colour record reader (`libGLcore.so`): the library's reader of a saved colour record has a separate handler for each of the fourteen colour word types 8 to 21 (read as code, established; the board's integer conversion for those types is **unknown**).
-- `0x8f80b968` (fourteen-operand state word, opcode 0x168, `libGLcore.so`) (by inference).
+- `0x8f80b968` (fourteen-operand state word, opcode 0x168, `libGLcore.so`): **inferred.**
   The textured-rectangle form. `DownsampleTextureThruHW` (`software/opengl/decomp/ODYSSEY/ody_texture.c`) sends it between the begin word 0x14400 with operand 7 and the end word 0x14001, with fourteen operands: four zero words, the first corner as two floats, a zero word, the second corner as two floats, then a zero word and four more operands that the routine computes. the image-move module and the bitmap module send the same word.
-- `0x908091bb` (four-operand state word, opcode 0x1bb, `libGLcore.so`) (by inference).
+- `0x908091bb` (four-operand state word, opcode 0x1bb, `libGLcore.so`): **inferred.**
   A table write: four floats stored at the entry that the preceding register-0x31 word selects. `__glOdysseyInitLighting` (`software/opengl/decomp/ODYSSEY/ody_lighting.c`) sends it after the index words for entries 240 and 244 with four zero floats. `__glOdysseyValidateClipPlanes` (the context module) sends it once per enabled user clip plane, after register-0x31 index 288 plus four times the count of planes already sent, with the plane's four floats, copied from the array that the context word at +0x6d4 points to (16 bytes per plane) into the context's shadow words first. the texture-generation module sends it for texture-generation planes, and [`ucode/buzz_isa.md`](../../software/ucode/buzz_isa.md)'s register table places the 0x1bb stores at the register-0x31 parameter base.
 
 ## Constant words and operands the kernel builds that match no word family
@@ -919,7 +918,7 @@ The inventory's second store scan lists every constant the kernel and library st
   It is the context-select operand for slot 127, the value used when no context is incoming: 127 shifted to bits 18:12, ORed with 0xf (`kernel/driver-functions.md`, the context switch).
 - `0x00ffffff` (second operand of the reset form of block 0x04b, `odsy_clip.o`): **unknown: no shipped software or published source depends on it.**
   `odsyClipPush` builds it with `lui 0xff` and `ori 0xffff` at 0xa78 and stores it between a zero operand (0xa70) and six more zeros (0xa84, 0xa8c, 0xa94, 0xa9c, 0xaa4 and 0xab0), so the eight operands read 0, 0xffffff and six zeros. The host writes it into the FIFO and no shipped software reads it back, so no shipped software or published source depends on what the block sets. Routes tried: the binary scan, a text search of the kernel disassembly for the constant (none, since it is built with `lui` and `ori`), `BUZZ.h`, `buzz/README.md`.
-- `0x0fffffff` (second operand of block 0x054, `odsy_init.o`): **inferred.**
+- `0x0fffffff` (second operand of block 0x054, `odsy_init.o`): **established** value and site, **inferred** reading.
   `odsyInitCfifo` builds it with `lui 0xfff` and `ori 0xffff` at 0x23c0 and stores it at 0x23c4 straight after a zero operand, behind the word `0x00010854`.
   Inferred from the pair (0, 0x0fffffff) that these are the bottom and top byte addresses of the memory range unprivileged writes may reach (`buzz/README.md`, block 0x054); the code shows the values and their order only.
 - `0x8e809015` (data-load word, `odsy_ctxsw.o`): **established.**
