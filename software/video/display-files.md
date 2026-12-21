@@ -6,7 +6,7 @@ Also searched as: 1920x1200 on Octane2, V12 scanout limit, 1280x1024 crop, Flame
 
 ## Is the V12 scanout limited to 1280x1024? What limits 1920x1200 per board
 
-Grades: **established** (file, code or manual read), **inferred**, **unknown**.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 - **No shipped software or format file crops VPro output to 1280x1024.** Eight `1920x1200` files ship in the board's format directory (four single-channel, four dual-channel; the rows below), `1920x1200_60` is in the Octane2 guide's supported scan-rate list (007-4207-002, Table B-16), and the driver sizes the frame buffer from the format's own width and height (`odsyConfigFb`, [memory-layout.md](../../devices/board/memory-layout.md)). The same guide says 1280x1024 is the restricted case (only 96 Hz, on one monitor class), so nothing there favours a 1280x1024 ceiling. **established**. A 1280x1024 limit seen on a model is therefore a limit of that model, not of the board.
 - **What does limit a board, by kind.** Both are read from the 6.5.30 X module and kernel, **established** as rules, **inferred** as the reason for any one refusal:
