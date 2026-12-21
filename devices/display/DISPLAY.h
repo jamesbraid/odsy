@@ -263,7 +263,7 @@
                                          duration in pixel clocks in
                                          bits 14:8 and signal levels in
                                          bits 7:0; an event entry takes
-                                         no time. Every line type of 34
+                                         no time. Every line type of 71
                                          shipped timing files sums its
                                          timed entries to the pixels per
                                          line (inferred split, see
