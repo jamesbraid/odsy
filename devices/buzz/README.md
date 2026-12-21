@@ -411,7 +411,7 @@ The reset row's open items were block 0x054, register 0x7f0 with the ID word, an
 
 ## 9. Register and command rows
 
-Release IRIX 6.5.30m, IP30 kernel objects and the N32 libGLcore unless named. Each item is **established**, **inferred** or **unknown** with its open question in `questions/README.md`.
+Release IRIX 6.5.30m, IP30 kernel objects and the N32 libGLcore unless named. Each item is **established**, **observed**, **software expectation**, **inferred**, **approximation** or **unknown** with its open question in `questions/README.md`.
 
 ### The 0x4000 register group (`odsy_diag.o`)
 

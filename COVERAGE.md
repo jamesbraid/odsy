@@ -1,6 +1,6 @@
 # odsy coverage map
 
-Two views of what the VPro (Odyssey, `odsy`) workspace has covered. The first is measured from the binaries: `retools/tools/inventory.py` lists every function, board offset, command word, ioctl and microcode routine in the in-scope files and greps the repository's docs and headers for each. The second, below it, is the areas view: one row per area of one block, kept by hand. Block names follow `AGENTS.md`; a block's facts are labelled established, inferred or unknown in its header and docs.
+Two views of what the VPro (Odyssey, `odsy`) workspace has covered. The first is measured from the binaries: `retools/tools/inventory.py` lists every function, board offset, command word, ioctl and microcode routine in the in-scope files and greps the repository's docs and headers for each. The second, below it, is the areas view: one row per area of one block, kept by hand. Block names follow `AGENTS.md`; a block's facts are labelled established, observed, software expectation, inferred, approximation or unknown in its header and docs.
 
 <!-- inventory:begin -->
 ## Measured coverage

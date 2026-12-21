@@ -1,6 +1,6 @@
 # What a VPro driver must supply that it cannot compute
 
-An index for an OpenGL and display driver author: every image or table the 6.5.30m software loads onto a V6 to V12 board, where it lives, how big it is, where it goes and which page holds the reading. Release IRIX 6.5.30m, IP30 and IP35. "Recorded" cites the page and the commit that last changed it. Labels follow [array-or-image.md](array-or-image.md): **established**, **inferred**, **unknown**. Items marked "read here" were re-read for this index.
+An index for an OpenGL and display driver author: every image or table the 6.5.30m software loads onto a V6 to V12 board, where it lives, how big it is, where it goes and which page holds the reading. Release IRIX 6.5.30m, IP30 and IP35. "Recorded" cites the page and the commit that last changed it. Labels follow [array-or-image.md](array-or-image.md): **established**, **observed**, **software expectation**, **inferred**, **approximation** or **unknown**. Items marked "read here" were re-read for this index.
 
 ## Transform microcode
 
