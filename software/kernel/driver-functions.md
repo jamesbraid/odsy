@@ -2541,7 +2541,7 @@ Release IRIX 6.5.30m, `odyssey.a` members of the IP30 kernel build. Each entry s
 - `mm_init_freespace` (`odsy_pmm.o`, offset 0x50c, 484 bytes): **established.**
   Build: `6.5.30-media/usr/cpu/sysgen/IP30boot/odyssey.a(odsy_pmm.o)`.
   Sets up the free-extent list and the host-memory limits on first use. The board's memory size (+252 of the
-  board at +0, shifted left 20 and right 9) less the reserved start (+216 divided by 32) becomes the budget at
+  board at +0, shifted left 20 and right 9) less the reserved start (+216 divided by 32; the manager record sits at +872 of the board record, so that word is board +1088, where `odsyConfigFb` stores the end of the screen regions) becomes the budget at
   +4856. When the four configured figures at +4828, +4840, +4844 and +4852 add up to more than that budget, it logs
   twice with `cmn_err` and zeroes those figures. It then writes a single free node at +1640 (start, size, no owner or
   links). The host limits come from `kabi_num_lockable_pages`: a global percentage clamped to 0..100 and raised to at
