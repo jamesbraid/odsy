@@ -1,6 +1,6 @@
 # Where the board sits: crossbar widget numbers and interrupt routing
 
-The crossbar widget number a VPro board takes in each host, from published `hinv -v` captures, and what the driver says about interrupt routing. Labels: **established** (read in the captures or in code), **inferred**, **unknown**. A fact about one host does not fill a gap in another ([AGENTS.md](../../AGENTS.md)).
+The crossbar widget number a VPro board takes in each host, from published `hinv -v` captures, and what the driver says about interrupt routing. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. A fact about one host does not fill a gap in another ([AGENTS.md](../../AGENTS.md)).
 
 ## Widget numbers in published captures
 

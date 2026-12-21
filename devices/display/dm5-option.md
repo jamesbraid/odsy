@@ -2,7 +2,7 @@
 
 How the VPro stack drives the DMediaPro DM5, the graphics-to-video-out option that sits in a video breakout box (VBOB) and takes the two DVI outputs of the Dual Channel Display (DCD) daughterboard. First configuration only: the IRIX 6.5.30m `odyssey.so` and the 6.5.30 media `odyssey.a` ([references/irix-files.md](../../references/irix-files.md)); the V12 Octane2. The DM5 is not a host-attached board: it has no PIO window, DMA or interrupt, and the only thing the host can do to it is send messages to one I2C slave. [video-sync-hooks.md](video-sync-hooks.md) section 3 has the survey; this page has the byte-level account.
 
-Grades: **established** (read in full from a routine, cited), **inferred**, **unknown**. A software expectation says what the software requires or does, not what hardware does. No hardware was used.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. No hardware was used.
 
 Builds read: `usr/lib/X11/dyDDX/odyssey.so` (N32, sha256 `0fb2a1debd2b3145a2ad962943f7599ca75039a0781fbc8f67f7fa7d5605a600`) and `builds/6.5.30-media/usr/cpu/sysgen/IP30boot/odyssey.a` (member `odsy_ddc.o`, sha256 of the archive `16a46ad763bd9be0bf5634b31cb6a85298e138f5c0f8de6c2987711b1dd5cc67`).
 

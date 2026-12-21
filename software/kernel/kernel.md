@@ -1,6 +1,6 @@
 # Kernel driver notes
 
-Companion to `software/kernel/ip30/include/odsy_kern.h`. Labels: **established** (read from a binary, with where), **inferred** (reasoned, with the reasoning), **unknown**. IRIX 6.5.30m, IP30 objects (`odsy_init.o` unless named). IP35 was not diffed for anything here: **unknown**.
+Companion to `software/kernel/ip30/include/odsy_kern.h`. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. IRIX 6.5.30m, IP30 objects (`odsy_init.o` unless named). IP35 was not diffed for anything here: **unknown**.
 
 ## Attach and probe
 

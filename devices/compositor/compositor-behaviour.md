@@ -1,6 +1,6 @@
 # Compositor: attachment, probe, use and what is observed
 
-How the compositor is found, reached and driven, and what real boards report. Release IRIX 6.5.30m, IP30 and IP35 `odyssey.a`, `usr/gfx/gfxinfo`, the X module `odyssey.so` and the `STINGRAY` install files. Labels: **established** (code or file read), **observed** (published captures), **inferred**, **unknown**. Registers are in [compositor-registers.md](compositor-registers.md); the probe's routine-level entries are in [the compositor probe](../../software/kernel/compositor-probe.md), the firmware files in [compositor install files](../../software/firmware/compositor-files.md) and the X module routines in [odyssey-so-reads.md](../../software/xsgi/odyssey-so-reads.md).
+How the compositor is found, reached and driven, and what real boards report. Release IRIX 6.5.30m, IP30 and IP35 `odyssey.a`, `usr/gfx/gfxinfo`, the X module `odyssey.so` and the `STINGRAY` install files. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Registers are in [compositor-registers.md](compositor-registers.md); the probe's routine-level entries are in [the compositor probe](../../software/kernel/compositor-probe.md), the firmware files in [compositor install files](../../software/firmware/compositor-files.md) and the X module routines in [odyssey-so-reads.md](../../software/xsgi/odyssey-so-reads.md).
 
 ## Where it sits and how it is reached
 

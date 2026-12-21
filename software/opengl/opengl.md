@@ -1,6 +1,6 @@
 # OpenGL core and X module notes
 
-Companion to `software/opengl/include/glcore_odsy.h` and the Odyssey kernel driver header 2. Labels: **established** (read from a binary, with where), **inferred**, **unknown**. IRIX 6.5.30m, IP30 V12. Disassembly of `software/xsgi/odyssey.so` is `software/xsgi/asm/odyssey/odsy/odsy.s` (functions below by name; the line numbers are for that file); libGLcore is `software/opengl/asm/ODYSSEY/`. Words are written one 32-bit store at a time through a pointer the X module keeps in the screen record (every `sw ..., 0($s0)` below goes to the command FIFO window, `BUZZ.h` section 1).
+Companion to `software/opengl/include/glcore_odsy.h` and the Odyssey kernel driver header 2. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. IRIX 6.5.30m, IP30 V12. Disassembly of `software/xsgi/odyssey.so` is `software/xsgi/asm/odyssey/odsy/odsy.s` (functions below by name; the line numbers are for that file); libGLcore is `software/opengl/asm/ODYSSEY/`. Words are written one 32-bit store at a time through a pointer the X module keeps in the screen record (every `sw ..., 0($s0)` below goes to the command FIFO window, `BUZZ.h` section 1).
 
 ## X server 2D drawing paths (odyssey.so)
 

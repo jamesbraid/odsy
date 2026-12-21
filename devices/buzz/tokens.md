@@ -1,6 +1,6 @@
 # Command words found in code, by family
 
-Release IRIX 6.5.30m (libGLcore in `usr/gfx/arch/IP30ODSY*`, kernel `odyssey.a`, `odyssey.so`), with the 4103 patch's libGLcore where named. Labels: **established** (read from a binary, with where), **inferred**, **unknown**. This page gives the full 32-bit value of command words the inventory scan (`generated/inventory/tokens.tsv`) found in code and had no row for, grouped by what the word is. Word layouts are in `BUZZ.h` section 1; the block ids and shadow offsets are those of `buzz/README.md` section 4.
+Release IRIX 6.5.30m (libGLcore in `usr/gfx/arch/IP30ODSY*`, kernel `odyssey.a`, `odyssey.so`), with the 4103 patch's libGLcore where named. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. This page gives the full 32-bit value of command words the inventory scan (`generated/inventory/tokens.tsv`) found in code and had no row for, grouped by what the word is. Word layouts are in `BUZZ.h` section 1; the block ids and shadow offsets are those of `buzz/README.md` section 4.
 
 ## Attribute words
 

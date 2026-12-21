@@ -1,6 +1,6 @@
 # The command windows, flow-control credits and a writer that holds none
 
-Release IRIX 6.5.30m, IP30 and IP35 kernel objects, the N32 `libGLcore.so`, the VPro patch 4103 and 4104 builds, and the IRIX 6.5.7 standalone graphics library read from the IRIX source tree (its flow-control header and source, internals header, textport source and start-up source), restated in our words. Labels: **established** (whole routine, table or source passage read), **inferred** (reasoned, with the reasoning), **unknown** (routes tried, and what would settle it). A fact about one host does not fill a gap in the other. Written for a driver author who feeds the board from a host that is not IRIX.
+Release IRIX 6.5.30m, IP30 and IP35 kernel objects, the N32 `libGLcore.so`, the VPro patch 4103 and 4104 builds, and the IRIX 6.5.7 standalone graphics library read from the IRIX source tree (its flow-control header and source, internals header, textport source and start-up source), restated in our words. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. A fact about one host does not fill a gap in the other. Written for a driver author who feeds the board from a host that is not IRIX.
 
 ## Short answers: FIFO depth, level unit, a full FIFO, the +0x1074 store, credit timing
 

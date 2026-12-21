@@ -1,6 +1,6 @@
 # A fresh context: what the kernel replays at first switch-in, and the save record
 
-Release IRIX 6.5.30m, IP30 and IP35 `odsy_ctxsw.o` and `odsy_ddrn.o`, and the N32 `libGLcore.so` of 6.5.30m (`__glOdysseyInitDefaultValues`, `__glOdysseyValidateHardware`). Labels: **established** (whole routine read), **inferred** (including probe runs under `retools/tools/odsy/glcore_probe.py`, which show what the shipped code stores and say nothing about the board), **unknown**. The context-switch protocol itself is in [README.md](README.md) sections 4 and 7; this page adds the decision the kernel makes at the first switch-in and the start-up stream of the library. Written for a driver author who wants to start a context without IRIX's full replay.
+Release IRIX 6.5.30m, IP30 and IP35 `odsy_ctxsw.o` and `odsy_ddrn.o`, and the N32 `libGLcore.so` of 6.5.30m (`__glOdysseyInitDefaultValues`, `__glOdysseyValidateHardware`). Labels: **established** (whole routine read), **inferred** (including probe runs under `retools/tools/odsy/glcore_probe.py`, which show what the shipped code stores and say nothing about the board), **unknown**. **Observed** and **software expectation** are as in [AGENTS.md](../../AGENTS.md), and so is **approximation**. The context-switch protocol itself is in [README.md](README.md) sections 4 and 7; this page adds the decision the kernel makes at the first switch-in and the start-up stream of the library. Written for a driver author who wants to start a context without IRIX's full replay.
 
 ## The kernel's decision in `gf_OdsyPcxSwap`
 

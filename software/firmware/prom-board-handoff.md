@@ -1,6 +1,6 @@
 # What the boot PROMs leave on the board
 
-Which parts of the VPro bring-up the IP30 and IP35 boot PROMs run, and what a client that starts after them (a kernel, OpenBSD, an NT driver) can rely on. Release IRIX 6.5.30m, `usr/cpu/firmware/IP30prom.bin` (flash offset = address minus 0xbfc00000) and the inflated BASEIO PROM inside `usr/cpu/firmware/ip35prom.img` (gzip stream at file offset 0x8cbb0, an ELF executable linked at 0x13000000; file offset = address minus 0x13000000). Labels: **established** (code read in full, address given), **inferred**, **unknown**. Disassembly was done with a flat big-endian MIPS64 decode; the PROM text is not committed.
+Which parts of the VPro bring-up the IP30 and IP35 boot PROMs run, and what a client that starts after them (a kernel, OpenBSD, an NT driver) can rely on. Release IRIX 6.5.30m, `usr/cpu/firmware/IP30prom.bin` (flash offset = address minus 0xbfc00000) and the inflated BASEIO PROM inside `usr/cpu/firmware/ip35prom.img` (gzip stream at file offset 0x8cbb0, an ELF executable linked at 0x13000000; file offset = address minus 0x13000000). Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Disassembly was done with a flat big-endian MIPS64 decode; the PROM text is not committed.
 
 ## Short answer
 
