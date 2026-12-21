@@ -874,8 +874,14 @@ evidence only: it fixes the words the library sends and the bytes it expects, no
   caller's image; otherwise it is read into a host scratch image and converted (what that word is: unknown). Read from the code path for
   pixel classes of 10 and above. The source class (+0x34) indexes a ten-entry jump table at 0x0dae9060 (`ody_image_chain.s`):
   classes 0 to 6 and 9 go to 0x0d9a59e8, which never asks the suitable-format routine; classes 7 and 8 go with 10 and above to
-  0x0d9a5d88, which does. What the 0x0d9a59e8 route builds for classes 0 to 6 and 9 is **unknown**: it was not followed past the
-  branch to 0x0d9a5dc0. The source description byte +11, when set,
+  0x0d9a5d88, which does. The 0x0d9a59e8 route for classes 0 to 6 and 9 is **established** (N32 listing and the jump table's bytes read from the file):
+  it makes no scratch object and no copy. With the suitable-format result still zero it goes through 0x0d9a5dc0 with the convert-on-host
+  flag forced to 1, then builds a host scratch image on the stack (0x0d9a5b84 to 0x0d9a5dec: byte 0 and alignment field +24 set to 1,
+  image words +8 and +12 copied from words +12 and +16 of the read-parameter record, width and height the absolute size of the
+  source rectangle) and calls `DMAtoHost` (0x0d9a5cf4) from the window description straight into it. Then `ConvertHostImage` converts it into the
+  caller's image with scale 1.0 and bias 0, scale zero when image word +8 equals 0x1900, the `COLOR_INDEX` enumerant (compared at 0x0d9a5d30).
+  This is the same code as the converted read that classes 7, 8 and 10 up take when the suitable-format routine refuses the pair, so
+  those classes never see the object copy either. The source description byte +11, when set,
   draws a textured rectangle instead of copying.
 - **established** (`__glOdysseyImageDescribeWindow`, 0x0d989710, store at its start): a window description's word +4 is 1. The
   read-image description `__glOdyim_ReadPixels` builds and the scratch object description have word +4 equal to 0.
@@ -980,8 +986,8 @@ eight floats (a2: source x0, y0, x1, y1 then destination x0, y0, x1, y1) and the
   bit 30 is 64 shifted by 24 when the source description's word +4 differs from the host image's word +4, else 0.
 - **established**: `DescribeWindow` stores 1 at word +4 (0xd989724) after zeroing the rest; the read-back step
   (0x0d9a58c0) builds its scratch object description with word +4 zero (0xd9a5a18) and its host image description with word +4
-  zero (0xd9a5c5c). So the object read has bit 30 clear and a window read to a host image has it set. The jump-table branch for
-  pixel classes 0 to 6 and 9 (above) was not followed.
+  zero (0xd9a5c5c). So the object read has bit 30 clear and a window read to a host image has it set. The route for pixel classes 0 to 6
+  and 9 (above) reads the window itself into a host image whose word +4 is zero (`sw zero,228(sp)`), so that read has bit 30 set; **established**.
 
 ### The post-filter block 0x203b
 
