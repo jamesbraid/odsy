@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 8b57a6bcb5e461b989405ef31e001ae37cbf3fb7bb607037822c358001297b31 */
+/* input sha256 6f05a21bdc088f8c4ba4347c73450a2d04b8eaf452e4a76a85aa2e1f6995977a */
 /* VPro (Odyssey) "Buzz" graphics ASIC: command and image */
 #ifndef BUZZ_GEN_H
 #define BUZZ_GEN_H

@@ -8,7 +8,7 @@ VPro is the V6, V8, V10 and V12 line, used in the Octane2 (IP30) and in IP35 sys
 
 The software on that install has an IP30 kernel driver, three `libGLcore.so` ABIs (o32, N32, 64-bit), IrisGL libraries, an X server module and a transform microcode image. **BUZZ** (the graphics ASIC) and **PB&J** (inferred to be the display back end behind the display FIFO) are names from the software. They are not findings until a header gives them a labelled description.
 
-Label every fact **established** (read directly, with function, offset or path), **observed** (what a published capture or dump from real hardware shows, for that machine only), **software expectation** (what shipped software or a public driver, read in full, expects the chip to do; it says the code is established, not the silicon), **inferred** (with the reasoning), **approximation** (a simplification with its limit stated) or **unknown**. Anything unlabelled is unknown. Do not fill gaps from memory, from other SGI graphics families or from other emulators.
+Label every fact **established** (read directly, or from a real-hardware capture for what it literally shows, with function, offset or path), **inferred** (with the reasoning) or **unknown**. Anything unlabelled is unknown. Do not fill gaps from memory, from other SGI graphics families or from other emulators.
 
 ## 2. Binaries and public sources
 

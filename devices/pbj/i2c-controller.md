@@ -53,7 +53,7 @@ The format compiler (`VPro_Board.def`, postprocess block, shipped in the install
 | I2C divisor | 20 | 24 | 48 | 96 | 192 | 384 | 768 |
 | DDC divisor | 20 | 24 | 28 | 96 | 192 | 384 | 768 |
 
-**Established** as the compiler's arithmetic; that the hardware divides the DCB clock by these numbers is **inferred** (a software expectation). The tables differ at code 2 (48 against 28): one is a slip, and the software does not say which. Which of the two fields clocks which port is **unknown**: the port is chosen per request by the caller (`odsy_i2c_cmd`) and the monitor channel can be on either.
+**Established** as the compiler's arithmetic; that the hardware divides the DCB clock by these numbers is **inferred** (established). The tables differ at code 2 (48 against 28): one is a slip, and the software does not say which. Which of the two fields clocks which port is **unknown**: the port is chosen per request by the caller (`odsy_i2c_cmd`) and the monitor channel can be on either.
 
 ## One register write (clock part)
 

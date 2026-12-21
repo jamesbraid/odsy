@@ -2,7 +2,7 @@
 
 Also searched as: VPro, Odyssey, `odsy`, BUZZ transform and lighting microcode, V6 to V12, `buzz_xform.bin`, half vector, shininess, `GL_NORMALIZE`, lighting precision.
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Release IRIX 6.5.30m. "Image" means `software/ucode/ODSY/buzz_xform.bin` unless the kernel's copy (`buzz_ucode`, see `buzz_ucode.md`) is named. Record numbers are 0-based indices of 12-byte records in the image.
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. Release IRIX 6.5.30m. "Image" means `software/ucode/ODSY/buzz_xform.bin` unless the kernel's copy (`buzz_ucode`, see `buzz_ucode.md`) is named. Record numbers are 0-based indices of 12-byte records in the image.
 
 The listing is `software/ucode/disasm/buzz_xform.lst` (and `buzz_ucode_kernel.lst` for the kernel copy), made by `retools/tools/odsy/buzz_ucode_disasm.py`. It prints each record's six halfwords and the field groups below. "The instruction set" gives each field its role: register file, vector dot-product unit, two write ports, parameter memory, scalar unit, output stage and colour unit.
 

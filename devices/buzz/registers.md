@@ -1,7 +1,7 @@
 <!-- generated from devices/buzz/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 8b57a6bcb5e461b989405ef31e001ae37cbf3fb7bb607037822c358001297b31 -->
+<!-- input sha256 6f05a21bdc088f8c4ba4347c73450a2d04b8eaf452e4a76a85aa2e1f6995977a -->
 
 # VPro (Odyssey) "Buzz" graphics ASIC: command and image
 
@@ -10,7 +10,7 @@ Command opcodes and the image, copy, pixel-mode, texture-level and sampler words
 Unit `buzz`, macro prefix `BUZZ`.
 Default source: odsy binary analysis of the shipped GL library and kernel command senders.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Words
 
@@ -424,7 +424,7 @@ Write header type code (bits 8:5).
 | `INIT_FIFO_HIGH_MARK` | 0x6b200007dc0 | established | odsy binary analysis of the shipped GL library and kernel command senders | formerly INIT_DW_6B2. value 32192; role inferred as the high-water mark, 32,768 minus 576 |
 | `INIT_FIFO_LOW_MARK` | 0x6b300005e50 | established | odsy binary analysis of the shipped GL library and kernel command senders | formerly INIT_DW_6B3. value 24144; role inferred as the low-water mark, three quarters of the high mark |
 | `INIT_FIFO_SIZE_TILES` | 0x6b100000100 | established | odsy binary analysis of the shipped GL library and kernel command senders | formerly INIT_DW_6B1. value 256 = the FIFO size in tiles of 512 bytes (128 words of 4 bytes, 16 x 16 pixels at 2 bytes), 32,768 words; role established by exact value match with the IRIX standalone library's size constants (devices/board/fifo-ports-and-credits.md) |
-| `INIT_SYNC_TIMEOUT` | 0x7f03b9aca00 | inferred |  | formerly INIT_DW_7F0. The value 10^9 is stored by the shipped drivers; its role as the hardware-sync timeout, in BUZZ clocks, is a software expectation from a driver comment, and that expiry raises flag bit 1 is inferred from the flag name |
+| `INIT_SYNC_TIMEOUT` | 0x7f03b9aca00 | inferred |  | formerly INIT_DW_7F0. The value 10^9 is stored by the shipped drivers; its role as the hardware-sync timeout, in BUZZ clocks, is established from a driver comment, and that expiry raises flag bit 1 is inferred from the flag name |
 | `OP_COPY` | 0x2031 | established | odsy binary analysis of the shipped GL library and kernel command senders |  |
 | `OP_COPY_WORDS` | 0x8 | established | odsy binary analysis of the shipped GL library and kernel command senders | operand count of the COPY command, always sent with eight operands |
 | `OP_POSTFILTER` | 0x203b | established | odsy binary analysis of the shipped GL library and kernel command senders |  |

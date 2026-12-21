@@ -2,7 +2,7 @@
 
 Question: for a VPro (Odyssey) format with two fields to a frame, such as `1920x1200_30f`, does the board raise its retrace interrupt, and does the counter that `glXGetVideoSyncSGI` returns advance, once per field or once per frame? A model that raised one per field made a 30 frame-per-second clip play at double speed.
 
-Release IRIX 6.5.30m. Kernel objects `usr/cpu/sysgen/IP30boot/odyssey.a(odsy_retrace.o)`, `usr/cpu/sysgen/IP35boot/odyssey.a(odsy_retrace.o)`, `usr/cpu/sysgen/IP30boot/rrm.o`; library `usr/gfx/arch/IP30ODSY64/libGL.so`; X module `usr/lib/X11/dyDDX/odyssey.so`; format file `usr/gfx/ucode/ODSY/vof/1920x1200_30f.vfo`; compiler rules `usr/gfx/ucode/vfc/rules/VPro_Board.def`. The line-table decode is `tools/vfo_line_tables.py`, which reads all 71 files of `usr/gfx/ucode/ODSY/vof/`. Offsets are in the member or image named. Ratings: established, observed, software expectation, inferred, approximation or unknown. Nothing here is observed: no board was read.
+Release IRIX 6.5.30m. Kernel objects `usr/cpu/sysgen/IP30boot/odyssey.a(odsy_retrace.o)`, `usr/cpu/sysgen/IP35boot/odyssey.a(odsy_retrace.o)`, `usr/cpu/sysgen/IP30boot/rrm.o`; library `usr/gfx/arch/IP30ODSY64/libGL.so`; X module `usr/lib/X11/dyDDX/odyssey.so`; format file `usr/gfx/ucode/ODSY/vof/1920x1200_30f.vfo`; compiler rules `usr/gfx/ucode/vfc/rules/VPro_Board.def`. The line-table decode is `tools/vfo_line_tables.py`, which reads all 71 files of `usr/gfx/ucode/ODSY/vof/`. Offsets are in the member or image named. Ratings: established, inferred or unknown. Nothing here is observed: no board was read.
 
 ## Answers
 

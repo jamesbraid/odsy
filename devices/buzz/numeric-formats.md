@@ -2,7 +2,7 @@
 
 Also searched as: VPro, Odyssey, `odsy`, BUZZ, V6 to V12, `f32`, `f64`, float widths, fixed-point raster, raster engines, pixel pipelines, mipmap LOD precision.
 
-What number format each stage of BUZZ uses between the host's vertex words and the pixel the rasteriser stores, and how well each is known. Four questions, one section each. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. "Vendor simulation" means a frame stored by the board's field diagnostics, drawn by the vendor's C simulator of the board; [raster.md](raster.md) explains why it is evidence for the board's rules and not a board measurement.
+What number format each stage of BUZZ uses between the host's vertex words and the pixel the rasteriser stores, and how well each is known. Four questions, one section each. Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. "Vendor simulation" means a frame stored by the board's field diagnostics, drawn by the vendor's C simulator of the board; [raster.md](raster.md) explains why it is evidence for the board's rules and not a board measurement.
 
 Published sources used: the VPro porting guide (007-4271-001), SGI's white paper "Benefits of VPro Graphics Architecture with 12-Bit Component Support" (J13937), and US 6,259,460, US 6,417,858 and US 6,104,415 ([published-sources.md](../../references/documents/published-sources.md) sources 1 to 3, 5 and 6). Addresses are in the 6.5.30m N32 `usr/gfx/arch/IP30ODSY32/libGLcore.so` unless another file is named.
 

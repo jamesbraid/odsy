@@ -1,6 +1,6 @@
 # Which microcode a driver must load: the kernel's array or buzz_xform.bin
 
-Release IRIX 6.5.30m, `usr/gfx/ucode/ODSY/buzz_xform.bin` (the image, 2794 records), the `buzz_ucode` array of IP30 and IP35 `odsy_init.o` (2266 records and a 4-byte trailer), and the program table of the N32 `libGLcore.so` of 6.5.30m (`IP30ODSY32`). Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. A record is 12 bytes, 0-based, as in [buzz_isa.md](buzz_isa.md); "paged" is the overlay mechanism of its "Overlays" section. Written for a driver author who starts the board himself and so chooses the microcode.
+Release IRIX 6.5.30m, `usr/gfx/ucode/ODSY/buzz_xform.bin` (the image, 2794 records), the `buzz_ucode` array of IP30 and IP35 `odsy_init.o` (2266 records and a 4-byte trailer), and the program table of the N32 `libGLcore.so` of 6.5.30m (`IP30ODSY32`). Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. A record is 12 bytes, 0-based, as in [buzz_isa.md](buzz_isa.md); "paged" is the overlay mechanism of its "Overlays" section. Written for a driver author who starts the board himself and so chooses the microcode.
 
 ## Answer first
 

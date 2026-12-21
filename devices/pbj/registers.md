@@ -10,7 +10,7 @@ Host-interface, I2C and scanout-buffer registers of the Odyssey board, and the h
 Unit `pbj`, macro prefix `PBJ`.
 Default source: odsy binary analysis of the shipped display driver.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 

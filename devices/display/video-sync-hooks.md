@@ -2,7 +2,7 @@
 
 What the VPro (Odyssey) display side offers for swap groups, framelock, genlock, external status lines and video input, what the shipped software expects of each, and what SGI's own diagnostic exercises. Written for someone building a model that must pass `odydiags`.
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. IRIX 6.5.30m, IP30 kernel objects, unless IP35 (Fuel, Tezro, Onyx 350) is named; `odydiags` is the Internal Support Tools 2.7 build, 6.5.15 (`usr/diags/ody/odydiags`). Addresses are image addresses of the binary named. Register numbers are display addresses, see [../pbj/README.md](../pbj/README.md).
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. IRIX 6.5.30m, IP30 kernel objects, unless IP35 (Fuel, Tezro, Onyx 350) is named; `odydiags` is the Internal Support Tools 2.7 build, 6.5.15 (`usr/diags/ody/odydiags`). Addresses are image addresses of the binary named. Register numbers are display addresses, see [../pbj/README.md](../pbj/README.md).
 
 ## Summary
 

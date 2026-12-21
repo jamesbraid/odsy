@@ -1,6 +1,6 @@
 # A command cut short: what IRIX does at a context switch
 
-Release IRIX 6.5.30m, IP30 `odyssey.a(odsy_ctxsw.o)` (disassembly in `ip30/disasm/odsy_ctxsw/`, offsets are `.text` offsets of the object). IP35 and the patch 4103 build have the same paths ([driver-functions.md](driver-functions.md)). Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Written for a driver author who must survive a client that stops inside a multi-word command. No board is involved; what the board does is only what the kernel's code expects of it.
+Release IRIX 6.5.30m, IP30 `odyssey.a(odsy_ctxsw.o)` (disassembly in `ip30/disasm/odsy_ctxsw/`, offsets are `.text` offsets of the object). IP35 and the patch 4103 build have the same paths ([driver-functions.md](driver-functions.md)). Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. Written for a driver author who must survive a client that stops inside a multi-word command. No board is involved; what the board does is only what the kernel's code expects of it.
 
 ## Answer first
 

@@ -5,7 +5,7 @@ Fuel, Tezro and Onyx 350, and the IRIX code that drives them. VPro was SGI's las
 none of it was documented outside SGI.
 
 It's read from IRIX 6.5.30 on a V12 Octane2, with IP35 objects where they've been looked at, plus SGI manuals,
-patents and public drivers. Every fact notes where it came from and whether it's established, observed, software expectation, inferred, approximation or unknown.
+patents and public drivers. Every fact notes where it came from and whether it's established, inferred or unknown.
 
 ## What's covered
 
