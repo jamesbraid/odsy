@@ -21,7 +21,7 @@ The kernel turns it into this message, to the slave at I2C address 0x77 (bytes 0
 
 ## 3. What the X module sends
 
-**Established** (`odsyLoadDenali..NC`, as read; "pairs" are the high and the low byte of one word of the combination block, each as its own payload word; m is the block's word at +0x1484, SD means m is 12 or 13, which is the standard-definition case). Ten requests, in this order:
+**Established** (`odsyLoadDenali..NC`, as read; "pairs" are the high and the low byte of one word of the combination block, each as its own payload word; m is the block's word at +0x1484, the SD branch is taken when m is 12 or 13, which the page reads as the standard-definition pair, inferred: see Unknown). Ten requests, in this order:
 
 | # | Command byte | Payload words | SD differences |
 |---|---|---|---|
