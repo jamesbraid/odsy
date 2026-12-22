@@ -1,7 +1,7 @@
 // @generated from devices/pbj/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 07475fa6f6cbfa15836beb214bd9cb71903205a2ea81911e0f0feb3ffec18db0
+// input sha256 758d0355a078a5197e81dc61159692a40c88f11ec359d7688e374c45b94913e0
 // VPro (Odyssey) PB&J display back end (publish-safe subset)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

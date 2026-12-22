@@ -1,5 +1,7 @@
 # Board memory and board configuration
 
+A VPro board is two SGI ASICs, [BUZZ](../buzz/README.md) (graphics pipeline) and [PB&J](../pbj/README.md) (display back end), plus SDRAM: 32 MB on the V6 and V10, 128 MB on the V8 and V12, at 133 MHz (SGI diagnostic reference 108-0314-001). BUZZ owns the SDRAM; one pool holds the command FIFO, frame buffer and textures. The board reaches the host over a 16-bit XIO link.
+
 Labels: **established**, **inferred**, **unknown**. **established** on a fact read from shipped code (IRIX kernel, user programs, PROM) means the code does that, and is the software's behaviour, not a measurement of the board. **established** from a published manual, datasheet or capture is that document's statement, or what that capture shows for that board. IRIX 6.5.30m, IP30 `odsy_init.o` (`odsyGatherInfo`, `odsyReset`). A fact about IP35 is **unknown** unless named.
 
 Also searched as: V6, V8, V10, V12, VPro, Odyssey, BUZZ A and B, ODY32, ODY128, ODY32VERSIONB, ODY128VERSIONB, ODY32B1_2, ODY128B1_2, ASTODY, ASTODYB, ASTODYV10, 030-1403, 030-1404, 030-1611, 030-1655, 013-3513, 013-3416, board NIC, board identity string, board memory size, SDRAM strap, V-brick, XBridge, L1 board EEPROM record.

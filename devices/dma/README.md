@@ -1,6 +1,6 @@
 # dma
 
-DMA-engine descriptor words of the Odyssey board: the kick words, the transfer entry and its tag.
+The DMA engine sits in the front end of the [BUZZ](../buzz/README.md) ASIC, not in a separate chip (**inferred** from the patent family and the diagnostic reference's front-end formatter tests; the kick words are stored to BUZZ's FIFO ports). DMA-engine descriptor words of the Odyssey board: the kick words, the transfer entry and its tag.
 
 Source: odsy binary analysis of the shipped kernel DMA routines.
 

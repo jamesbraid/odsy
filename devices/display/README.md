@@ -1,5 +1,7 @@
 # Display notes
 
+The display path is the [PB&J](../pbj/README.md) ASIC (SGI's "pixel blaster and jammer", the display back end) plus the parts it drives: two video clock synthesizers (an ICS1523 and an AMI/ON Semiconductor FS-series part, both **inferred** below), a 10-bit DAC whose part is unknown, and the optional Dual Channel Display daughterboard.
+
 Companion to `DISPLAY.h`. Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. IRIX 6.5.30m; IP30 (Octane2) V12 unless a note says IP35.
 
 Also searched as: display, video output, scanout, hardware cursor, crosshair, overlay planes, DM5 option, video timing table, genlock, gamma table, DDC EDID, monitor identification, back-end initialisation, display FIFO.
@@ -393,7 +395,7 @@ Everything left in the display rows is a property of the hardware that no softwa
 
 - **Registers, bit fields of the display registers and the colour-map top:** the read-backs in `pbj/README.md` (last bullet).
 - **Interrupts, what raises the retrace and genlock sources:** the flags register read at each event (`buzz/README.md`, interrupts comparison; `pbj/README.md`).
-- **Event entries (which presumably carry B7 to B13 and C0 to C6):** a decode of one line type's events against the rules' edges comes first; a logic-analyser capture of the video output signals with a known timing loaded, changing one table entry bit at a time, settles what stays open.
+- **Event entries (**inferred** to carry B7 to B13 and C0 to C6):** a decode of one line type's events against the rules' edges comes first; a logic-analyser capture of the video output signals with a known timing loaded, changing one table entry bit at a time, settles what stays open.
 - **Display-mode word bits 3:0 and bit 24:13's hardware meaning (`DISPLAY.h` section 2) and the repeat-versus-scale reading of the mode field:** the display-FIFO mode word for each id read back through +0x220000 (`pbj/README.md`), with the displayed width of a known test image at each id.
 - **Narrow-visual scanout and overlays:** a screenshot of a known 12-bit and 15-bit image through the real output (compare with the widened values in the tables above), and a run of the X server that lists overlay visuals with its call trace of the overlay capability registration.
 - **Which pixels move from BUZZ memory to PB&J:** the bus trace named in `pbj/README.md`.

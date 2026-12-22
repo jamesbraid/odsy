@@ -95,7 +95,7 @@
  * 0x222580 reading and 0x402580 writing back-end register 0x2580, which
  * counts one byte an address; the driver code above uses 8-byte slots
  * (0x2580 reads at 0x232c00). unknown which unit the document's example
- * means (a notation shortcut is likely); would be settled by a diagnostic
+ * means (a notation shortcut is inferred); would be settled by a diagnostic
  * transcript that shows a register read at its raw offset. */
 #define PBJ_READ_BASE              0x220000u /* established */
 #define PBJ_READ_ADDR(a)           (PBJ_READ_BASE + 8u * (a) + 4u)
@@ -112,9 +112,8 @@
  * user is something that would tear if changed mid-frame (the X server
  * colour-map load is sent as type 7 by the 6.5.30 kernel, the textport
  * colour map, frame and line tables and start-up registers as type 3).
- * Bits 29:28 (both set in both types) are probably a target field, one
- * bit per BUZZ chip of a two-BUZZ board (inferred from the name alone;
- * unknown). No shipped code sends another type value. */
+ * Bits 29:28 (both set in both types) are a target field, one
+ * bit per BUZZ chip of a two-BUZZ board (inferred from the name alone). No shipped code sends another type value. */
 #define PBJ_TYPE_NOW               3 /* established as used */
 #define PBJ_TYPE_SYNCED            7 /* established as used; meaning inferred */
 

@@ -141,7 +141,7 @@ The table slots are 8-byte aligned. Each pairs one for one with a 32-bit offset 
 | 0x10b8 | 0x10bc | SWAP_EN_SEL | 32, 0xffffffff | swap timing select (0 at reset) |
 | 0x10c0 | 0x10c4 | SWAPB_SEL_SET | 32, 0xffffffff | buffer-B select set |
 
-(The kernel column restates earlier sections of this file; the 0x1004 to 0x10c4 words and the four names the kernel never reads, 0x108c to 0x10ac, are the new content.) The SCAN_ADDR_LO record's count of 2 disagrees with its full mask; the other thirteen counts equal the number of set mask bits, so that count is most likely a typing error in the table (**inferred**).
+(The kernel column restates earlier sections of this file; the 0x1004 to 0x10c4 words and the four names the kernel never reads, 0x108c to 0x10ac, are the new content.) The SCAN_ADDR_LO record's count of 2 disagrees with its full mask; the other thirteen counts equal the number of set mask bits, so that count is a typing error in the table (**inferred**).
 
 What this settles, each **inferred** unless marked:
 

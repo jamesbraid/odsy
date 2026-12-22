@@ -394,7 +394,7 @@
  * own. established as a negative search over those binaries only. What
  * the hardware does with ids 0x230-0x23f: unknown. The dirty bit exists
  * and the table sits between the 0x7fe4 table and the detail table, so it
- * may be an unused sibling of the detail table: inferred, weak.
+ * is inferred (weakly) to be an unused sibling of the detail table.
  *
  * The kernel resends the table on a context restore
  * (odsyRestoreRaster, sixteen 0x00013e30 | i words from hardware-shadow

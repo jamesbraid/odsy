@@ -4,10 +4,10 @@
 
 | Page | Title | Summary |
 |---|---|---|
-| [board/](board/README.md) | Board memory and board configuration | Labels: established, inferred, unknown. established on a fact read from shipped code (IRIX kernel, user programs... |
-| [buzz/](buzz/README.md) | BUZZ notes | Also searched as: VPro, Odyssey, `odsy`, V6, V8, V10, V12 (the same graphics ASIC in the Octane2, Fuel, Tezro and... |
-| [compositor/](compositor/README.md) | compositor | VPro (Odyssey) compositor chip: register numbers. |
-| [display/](display/README.md) | Display notes | Companion to `DISPLAY.h`. |
-| [dma/](dma/README.md) | dma | DMA-engine descriptor words of the Odyssey board: the kick words, the transfer entry and its tag. |
-| [pbj/](pbj/README.md) | PB&J notes | Companion to `PBJ.h`. |
-| [texture/](texture/README.md) | texture | Texture state words of the Odyssey command stream: environment, mode, LOD, offset and target blocks, and the opcodes... |
+| [board/](board/README.md) | Board memory and board configuration | A VPro board is two SGI ASICs, BUZZ (graphics pipeline) and PB&J (display back end), plus SDRAM: 32 MB on the V6 and... |
+| [buzz/](buzz/README.md) | BUZZ notes | BUZZ ("buzz" in Wikipedia's SGI VPro article and SGI's VPro Odyssey Graphics Diagnostic Reference) is the graphics... |
+| [compositor/](compositor/README.md) | compositor | The compositor of VPro (Odyssey) InfinitePerformance systems: register numbers. |
+| [display/](display/README.md) | Display notes | The display path is the PB&J ASIC (SGI's "pixel blaster and jammer", the display back end) plus the parts it drives... |
+| [dma/](dma/README.md) | dma | The DMA engine sits in the front end of the BUZZ ASIC, not in a separate chip (inferred from the patent family and... |
+| [pbj/](pbj/README.md) | PB&J notes | PB&J ("pixel blaster and jammer", SGI's name in the VPro Odyssey Graphics Diagnostic Reference, 108-0314-003... |
+| [texture/](texture/README.md) | texture | The texture unit is a block of the BUZZ ASIC (SGI's VPro white paper puts the rasterization, texture and shading... |

@@ -6,7 +6,7 @@ This repository reverse-engineers the SGI VPro (Odyssey, `odsy`) graphics subsys
 
 VPro is the V6, V8, V10 and V12 line, used in the Octane2 (IP30) and in IP35 systems such as the Fuel, Tezro and Onyx 350. The software calls the driver `odyssey` (`odyssey.a`, `odyssey.so`). The first configuration read is a V12 Octane2 on IRIX 6.5.30m. Other boards and hosts are separate configurations, and a fact from one does not fill a gap in another.
 
-The software on that install has an IP30 kernel driver, three `libGLcore.so` ABIs (o32, N32, 64-bit), IrisGL libraries, an X server module and a transform microcode image. **BUZZ** (the graphics ASIC) and **PB&J** (inferred to be the display back end behind the display FIFO) are names from the software. They are not findings until a header gives them a labelled description.
+The software on that install has an IP30 kernel driver, three `libGLcore.so` ABIs (o32, N32, 64-bit), IrisGL libraries, an X server module and a transform microcode image. **BUZZ** (the graphics ASIC) and **PB&J** ("pixel blaster and jammer", the display back-end ASIC) are SGI's own chip names, from its diagnostic reference and the software. [README.md](README.md) tabulates the chips.
 
 Label every fact **established** (read directly, or from a real-hardware capture for what it literally shows, with function, offset or path), **inferred** (with the reasoning) or **unknown**. Anything unlabelled is unknown. Do not fill gaps from memory, from other SGI graphics families or from other emulators.
 

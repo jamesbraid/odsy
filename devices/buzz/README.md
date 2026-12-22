@@ -1,5 +1,7 @@
 # BUZZ notes
 
+BUZZ ("buzz" in [Wikipedia's SGI VPro article](https://en.wikipedia.org/wiki/SGI_VPro) and SGI's VPro Odyssey Graphics Diagnostic Reference) is the graphics ASIC of every VPro board: a single-chip pipeline with a host interface (16-bit, 400 MHz XIO), command FIFO, front end, transform and lighting engine, rasterizer, texture unit, shader and SDRAM controller. The display back end is the second chip, [PB&J](../pbj/README.md). Revision A is on the V6 and V8, revision B on the V10 and V12 ([board page](../board/README.md)).
+
 Also searched as: VPro, Odyssey, `odsy`, V6, V8, V10, V12 (the same graphics ASIC in the Octane2, Fuel, Tezro and Onyx 350), BUZZ A.1 and B.1 revisions, the command FIFO, context save and restore, Buzz geometry and raster ASIC, transform and lighting microcode (`buzz_xform.bin`, `buzz_ucode`), `odyssey.a` and `odsy_*.o` kernel objects, `libGLcore` Odyssey driver, `odyssey.so` X module, Octane2 graphics, VPro command words, sequencer registers, host-write fence (`0x0a5a`), drawable-id test, V6/V8/V10/V12 differences.
 
 Companion to `BUZZ.h`. Facts are labelled **established** (read from a binary, with where), **inferred** (a reasoned reading) or **unknown**. Release is IRIX 6.5.30 unless said. "IP35" means the kernel objects under `usr/cpu/sysgen/IP35boot/` (`software/kernel/ip35/`), read from the 6.5.30 Installation Tools and Overlays disc; the IP30 objects are under `software/kernel/ip30/`. A fact about one host does not fill a gap in the other.

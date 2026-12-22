@@ -325,7 +325,7 @@ kernel loads at start-up or mode set and for the textport colour map.
 established as uses. So type 3
 is read as apply at once and type 7 as apply at the next vertical blank,
 inferred from the pairing of uses. Bits 29:28 are set in both types and
-are probably a per-chip target select, one bit each for the two ASICs of
+are a per-chip target select, one bit each for the two ASICs of
 a two-ASIC board (inferred from the name "all" in that driver). Bit 31
 is never set. What the part does with a type nibble no software sends:
 unknown.

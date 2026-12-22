@@ -1,6 +1,6 @@
 # compositor
 
-VPro (Odyssey) compositor chip: register numbers.
+The compositor of VPro (Odyssey) InfinitePerformance systems: register numbers. SGI sells it as the Scalable Graphics Compositor (user's guides 007-4489-001 and 007-4602-001 to -003), an enclosure that merges the video of two to four pipes (Onyx 350, Onyx 3000) into one output. The register tables are those of its programmable logic parts CCX and CTX and its flash controller CHIC, the names the shipped diagnostic uses.
 
 Source: odsy analysis of the compositor diagnostic table in the shipped tools.
 

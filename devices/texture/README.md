@@ -1,6 +1,6 @@
 # texture
 
-Texture state words of the Odyssey command stream: environment, mode, LOD, offset and target blocks, and the opcodes that carry them.
+The texture unit is a block of the [BUZZ](../buzz/README.md) ASIC (SGI's VPro white paper puts the rasterization, texture and shading engine on the same chip as the transform engine), not a separate chip. Texture state words of the Odyssey command stream: environment, mode, LOD, offset and target blocks, and the opcodes that carry them.
 
 Source: odsy binary analysis of the shipped GL library texture routines.
 

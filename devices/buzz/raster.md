@@ -325,7 +325,7 @@ The conversion routines, all in the Odyssey GL driver image conversion source un
   16-bit depth word, and every other visual with depth has the 24-bit one. By inference bytes +6
   and +9 of the mode record are the double-buffer and depth flags, since a double-buffered 8-bit
   RGBA visual with byte +9 clear gets no depth readback. Why the 48-bit colour visuals get the
-  shorter word is not shown; the likely reason is room in the pixel, which a
+  shorter word is not shown; the reason is **inferred** to be room in the pixel, which a
   2005 comp.sys.sgi.hardware post describes as 8 or 16 bytes holding colour and every auxiliary
   buffer. The porting guide's "packed into one 4-byte value on reads and writes" ("Stencil and
   Depth Buffers") is the host-side format, which the library builds from either width.
