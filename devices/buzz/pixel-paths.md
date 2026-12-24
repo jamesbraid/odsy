@@ -643,7 +643,7 @@ address, not the listing's label. No vendor source was read for these three item
   advance; with x zoom the destination width is the box's, so x zoom is the ratio of the destination and source x ranges. With the destination's byte 12 set (copied from
   context +0x704 bit 5 by the callers) rows are taken two at a time with doubled steps. The first four zeros-and-one words and the repeated z are
   **unknown** in meaning; **inferred** to be a constant colour (0, 0, 0, 1) and the two corners' depth.
-- **unknown.** Which texture filter the sampler uses for the magnification: the move sends no filter word of its own.
+- The magnification filter: the move sends no filter word of its own, and it is the one the transfer's default block carries, nearest (below, [the zoom filter](#the-raster-state-an-image-transfer-runs-under-the-zoom-filter-the-z-of-a-colour-write-and-stencil-shift-and-offset); **established** for what the library sends).
 
 ## Stencil word position, the DMA question, the move's sampler words and depth test on colour writes
 
@@ -1277,6 +1277,6 @@ library facts are **established** from the shipped library; the code is in the c
 Checked against the shipped libGLcore and kernel:
 
 - The copy block's front bit (operand 2 bit 31) is set only from the GL draw-buffer selection when the copy is built; the swap routine sends no copy words. The swap tracking evidence belongs to bit 31 of registers 0x608 and 0x609, so the copy's front bit does not follow swaps.
-- Copy operand 7 bits 23:19 hold the destination's first field code (bits 23:20) and one 4-bit size field (bits 19:16). The 3-bit pixel-size pin for ordinary write headers (18:16) is unchanged; the copy sender writes a 4-bit field.
+- Copy operand 7 bits 23:16 hold the destination's first field code (bits 23:20) and one 4-bit size field (bits 19:16). The 3-bit pixel-size pin for ordinary write headers (18:16) is unchanged; the copy sender writes a 4-bit field.
 - The destination base unit is **established** as 16 bytes by the memory manager, not by the sender: `odsy_mm_commit` shifts a 512-byte extent number left 5, which is the same quantity in 16-byte units (512 / 16 = 32), so the shift does not suggest 32 bytes ([measured.md section 4](measured.md#4-the-frame-buffer-the-driver-configures-traced-driver-in-iris), [board memory layout](../board/memory-layout.md)).
-- The select-between-bases reading of the front bit is not supported: the pixel-buffer attach path zeroes the second base when its flag bit 1 is set.
+- The select-between-bases reading of the front bit is weak: the pixel-buffer attach path zeroes the second base when its flag bit 1 is set ([front and back of a pixel buffer](#front-and-back-of-a-pixel-buffer-what-writes-0x609-bit-31)).

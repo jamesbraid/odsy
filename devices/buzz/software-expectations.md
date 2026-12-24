@@ -57,7 +57,7 @@ The library computes the value from `glColorMaterial`'s face and mode while `GL_
 
 What the board does with the word is **inferred**: it lights with the current colour in place of the named material colours, since the library keeps sending `glColor` and never material words before lit vertices. The sender is `ValidateColorMaterial` ([words.md](words.md) has the word). Which microcode routine reads sequencer register 0x35: **unknown**.
 
-Register `0x10c1c` is not the colour-material control: in the same probe its operands stayed `0x333333 0x3333aaa 0x2aa` with colour material on and off. What it controls: **unknown**.
+Word `0x10c1c` (block 0x01c) is not the colour-material control: in the same probe its operands stayed `0x333333 0x3333aaa 0x2aa` with colour material on and off. It is the fragment light model block, whose operands carry the model's ambient colour scaled by 4096 and, in the low bits of operands 1 and 2, the fragment colour-material selection (**inferred**; a separate state from `glColorMaterial`) ([tokens.md](tokens.md), [words.md](words.md); **established** as the sender, the board's reading **unknown**).
 
 ## Opaque patterns, the GC function and the blend word
 

@@ -412,7 +412,7 @@ to bit 23 ([`ucode/buzz_isa.md`](../../software/ucode/buzz_isa.md)), so bit 23 a
   ([`ucode/buzz_isa.md`](../../software/ucode/buzz_isa.md), "Sequencer registers"). **Test:** read the microcode routines in `software/ucode/disasm/buzz_xform.lst` and `buzz_ucode_kernel.lst` for the instructions that consume sequencer register 0x2e and name what the value 896 is compared against. It is not a routine address, which is
   why it does not move with the 99-record insertion.
 - `0x3000c02e` (register 0x30, value 46, `odsy_ctxsw.o`): **established.**
-  Bits 15:14 are 11, unlike the others. `odsyResetHwShadow`, `odsyRestoreGfe` (four sites), `odsyRestoreVB`
+  Bits 15:14 are 11, unlike the sequencer words above, and this is the edge-flag-false word of [edge-flag words](#edge-flag-words-stored-to-the-fifo): sequencer registers 0x2f and 0x30 are read as the set and reset of the edge flag ([`ucode/buzz_isa.md`](../../software/ucode/buzz_isa.md), "Sequencer registers"; **inferred**). `odsyResetHwShadow`, `odsyRestoreGfe` (four sites), `odsyRestoreVB`
   (seventeen sites) and `odsyRestoreVertex` use it as the count-0 word that must end a replayed vertex; libGLcore sends
   its twin `0x2f00c02e` at 26 clipped-vertex sites.
 - `0x31008000` (register 0x31, index 0, `odsy_ctxsw.o`): **established.**
@@ -628,7 +628,7 @@ the same blocks after a lost context.
   Built in `ValidateFragmentLightColor`, `__glOdysseyInitDefaultValues` and `__glOdysseyValidateFragment`. Its one operand is an index from 0 to 7. `odsyRestoreRaster` replays it eight times, with operands 7 down to 0, and each is followed by the six-operand word for block 0x250 plus that index (0x257 down to 0x250), whose operands come from the context's hardware shadow at +7132 plus 24 bytes per index. `__glOdysseyInitDefaultValues` and `__glOdysseyValidateFragment` send operand 0 straight before block 0x250, and `ValidateFragmentLightColor` (the lighting module) sends a register index before a word it forms as 0x11800 or the index plus 592 (0x250). What the eight entries hold is unknown.
 - `0x0001041f` (block 0x01f, one operand, `libGLcore.so`): **established.**
   Sent by `__glOdysseyClear` twice and by `__glOdysseyValidateHardware`; `odsyRestoreRaster` replays it from hardware-shadow offset
-  0xb4 beside 0x01e, 0x020 and 0x058. What field it holds is unknown.
+  0xb4 beside 0x01e, 0x020 and 0x058. It carries the stencil function, reference, mask and three operations (**inferred**, [raster-reference.md](raster-reference.md#stencil)).
 - `0x00010452` (block 0x052, one operand, `libGLcore.so`): **established.**
   The write masks, from context +31836 when dirty bit 7 is set: bits 11:0 the colour-index write mask, 19:12 the
   stencil write mask (zero when the visual has no stencil), bits 20 to 23 red, green, blue and alpha write enables, and bit 24
@@ -653,7 +653,7 @@ the same blocks after a lost context.
   colour-material selection that `ValidateFragmentColorMaterial` sets (inferred).
 - `0x00010456` (block 0x056, one operand, `libGLcore.so`): **established.**
   Built by `__glOdyim_PolygonOffsetEXT`, `__glOdysseyFindWindowSize` and `__glOdysseyValidateContext`; replayed from
-  hardware-shadow offset 0x1cb0 by `odsyRestoreRaster`. The register's field layout is unknown.
+  hardware-shadow offset 0x1cb0 by `odsyRestoreRaster`. Bits 11:0 take the context's window height (**inferred**, [registers.md](registers.md); [libglcore-odyssey-reads.md](../../software/opengl/libglcore-odyssey-reads.md), the window-moved routine); the other bits are unknown.
 - `0x00010457` (block 0x057, one operand, `libGLcore.so`): **established.**
   Sent only at context set-up, straight after blocks 0x023 and 0x056, with the operand 13 (0xd) from the context word at +0x982c, and replayed from hardware-shadow offset 0x1cb4 by `odsyRestoreRaster`;
   the register's field layout is unknown.
@@ -772,7 +772,7 @@ that carry it. The shadow offsets are the replay table of `odsyRestoreRaster` (`
   One operand at hardware-shadow offset 0xb0, replayed by `odsyRestoreRaster` (`odsy_ctxsw.o`) beside 0x01f at 0xb4 and 0x020 at 0xb8.
 - `0x01f` (state block between alpha test and depth test): **established.**
   Word 0x0001041f with one operand, replayed from hardware-shadow offset 0xb4 beside 0x01e at 0xb0 and
-  0x020 at 0xb8; libGLcore's `__glOdysseyClear` sends it twice. The register's field is unknown.
+  0x020 at 0xb8; libGLcore's `__glOdysseyClear` sends it twice. The operand is the stencil function, reference, mask and operations (**inferred**, [raster-reference.md](raster-reference.md#stencil)).
 - `0x021` (blender block: equation, factors, constant colour): **established.**
   Word 0x00010c21 with three operands, a control word (equation and blend factor codes) and a packed RG and BA colour, from the text-port state set-up routine and
   `__glOdysseyValidateHardware`; the kernel replays it from hardware-shadow offset 0xbc.
@@ -833,7 +833,7 @@ that carry it. The shadow offsets are the replay table of `odsyRestoreRaster` (`
 - `0x044` (block around save and DMA, `odsy_ctxsw.o`): **unknown: no shipped software or published source depends on it.**
   Block 0x044 with operand 0. Word 0x00010444 is stored once by `gf_OdsyPcxSwap`, twice by `odsyDMAOps`, including on the DMA error drain (`kernel/kernel.md`), and twice by `odsyRestartContext`, and libGLcore's `__glOdysseyVertexWARClip` sends it too. The drivers never read a result from it, so no shipped software or published source depends on its effect. Routes tried: the binary scan, a literal search of the decompiled libGLcore listing (no store of the word), `BUZZ.h`, `kernel/kernel.md`.
 - `0x045` (gamma-fit block, `odyssey.so`): **unknown: no shipped software or published source depends on it.**
-  Block 0x045 with two operands, sent only by the X module: `odsyGammaFit` (`+0x16f6884` to `+0x16f6938`, whole tail read) stores the words 0x00010845, then 292.0 divided by the fitted exponent converted to an integer by truncation, then 0x76ff, through the board-private record's port pointer reloaded before each store; the middle value is limited to 255 (that the first operand is a display gain tied to the exponent is **inferred** from the routine that builds the default ramp, which stores the same two values), and it sends one operand equal to its float result truncated and limited to 255 (an unsigned comparison, so a negative result also gives 255) and the constant 0x76ff, and `odsyInitDefaultHW` sends two screen set-up words. The drivers never read a result back from the board for it, so no shipped software or published source depends on what the two operands set. Routes tried: a text search of the X module and kernel listings under `software/xsgi/` and `software/kernel/ip30/` for the word and the constant, the binary scan, `BUZZ.h`, and [`tokens.md`](tokens.md).
+  Block 0x045 with two operands, sent only by the X module: `odsyGammaFit` (`+0x16f6884` to `+0x16f6938`, whole tail read) stores the words 0x00010845, then 292.0 divided by the fitted exponent converted to an integer by truncation, then 0x76ff, through the board-private record's port pointer reloaded before each store; the middle value is limited to 255 by an unsigned comparison, so a negative result also gives 255 (that the first operand is a display gain tied to the exponent is **inferred** from the routine that builds the default ramp, which stores the same two values), and `odsyInitDefaultHW` sends two screen set-up words. The drivers never read a result back from the board for it, so no shipped software or published source depends on what the two operands set. Routes tried: a text search of the X module and kernel listings under `software/xsgi/` and `software/kernel/ip30/` for the word and the constant, the binary scan, `BUZZ.h`, and [`tokens.md`](tokens.md).
 - `0x046` (pad block, `odsy_init.o`): **inferred.**
   Word 0x00010046, no operand, repeated after each wait of the settle sequence and stored by `odsyInitCfifo` before the
   2000 microsecond delay of microcode load; read as a no-op filler from the repeats.
@@ -866,7 +866,7 @@ that carry it. The shadow offsets are the replay table of `odsyRestoreRaster` (`
   Word 0x00010854 with operands 0 and 0x0fffffff, built by `odsyInitCfifo` before the microcode download. The two operands are the bottom and top byte addresses of the range of board memory that writes other than the command FIFO may reach ([software-expectations.md](software-expectations.md), block 0x054; `BUZZ.h` section 5). The 6.5.30 code sends 0 and 0x0fffffff, read from `odsyInitCfifo`.
 - `0x056` (state block replayed from 0x1cb0, `libGLcore.so`): **established.**
   Word 0x00010456, one operand, built by `__glOdyim_PolygonOffsetEXT`, `__glOdysseyFindWindowSize` and
-  `__glOdysseyValidateContext`. Field layout unknown.
+  `__glOdysseyValidateContext`. Bits 11:0 take the window height (**inferred**, [registers.md](registers.md); [libglcore-odyssey-reads.md](../../software/opengl/libglcore-odyssey-reads.md), the window-moved routine); the other bits are unknown.
 - `0x057` (state block replayed from 0x1cb4, `libGLcore.so`): **established.**
   Word 0x00010457, one operand, sent only at context set-up, always 13 (0xd). Field layout unknown.
 - `0x058` (one-operand block, shadow offset 0xd8): **established.**
