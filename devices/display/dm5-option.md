@@ -54,5 +54,5 @@ A failure of any request prints "odsy I2C sendbytes platform param: ioctl failed
 |---|---|
 | What each command byte does in the VBOB; the meaning of the +0x14a4 to +0x14c0 block words | the VBOB operating firmware (not in any held package) or a bus capture |
 | What the option card clock part's registers 0 and 5 select | the card's schematic or a capture of the two-wire port |
-| The mapping from `dmconf`'s twelve formats to m (which values 12 and 13 are is read as the SD pair) | the constants the `doDenaliFormat*` callbacks pass to `vfcModifyDmxCombination` in `usr/gfx/dmconf`; the committed reading ([usr-gfx-dmconf.md](../../software/userland/readings/usr-gfx-dmconf.md)) lists those routines without their constants |
+| The mapping from `dmconf`'s twelve formats to m (which values 12 and 13 are is read as the SD pair) | how `vfcParseCommand` (`usr/gfx/dmconf` 0x1000e950) turns a `format=` value into the parsed command's word +0x16c4, which `vfcModifyDmxCombination` (0x10010260) copies to block word +0x1484 ([usr-gfx-dmconf.md](../../software/userland/readings/usr-gfx-dmconf.md)). The menu's `doDenaliFormat*` handlers do not set it: they are empty (0x1000b0d0 to 0x1000b30c) or only call `VkUnimplemented` |
 | Which VBOB firmware answers the presence message, and what the 5-to-10 length rule is for | the VBOB firmware |

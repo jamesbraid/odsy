@@ -69,13 +69,13 @@ Which of these outputs reach a pin, a PB&J register or the interrupt logic is **
 | 0x27c6, 0x27c7 | `ODY_GEN_lPSD`, `hPSD` | phase detector: l, 31:24 low 8 bits of the line count that gains lock, 23:0 frame period in DCB clocks; h, bit 10 enable, 9:7 frames to lose lock (6), 6:4 frames to gain (3), 3:0 high bits of the line count | e.g. 1024x768_60: 0x4207f3c2, 0x731 |
 | 0x27c8, 0x27c9 | `ODY_GEN_lHMASK`, `hHMASK` | horizontal mask: l, 31:24 start low byte, 23:16 divider (0), 15:1 line length in DCB clocks, 0 edge (0); h, 21:7 width (three sync widths), 6:0 start high bits | 1024x768_60: 0x4100050c, 0x6200 |
 | 0x27ca | `ODY_GEN_BP_CLAMP` | back-porch clamp: 25:16 width (0), 15:1 delay (one sync width), 0 edge (1) | 1024x768_60: 0x83 |
-| 0x27cb | `ODY_GENLOCK` | 2 horizontal-rate divide (0), 1:0 clocking (0) | 0 |
+| 0x27cb | `ODY_GENLOCK` | 31:2 horizontal-rate divide (0), 1:0 clocking (0) | 0 |
 | 0x27cc | `ODY_GEN_CONTROL` ORed with 0x40 | 7 test, 6 enable, 5 and 4 source select, mux 3b from bit 2, mux 3a at bit 0 | 0x40 in every file |
 | 0x27cd | read only | bit 0 valid, bit 1 lost | see below |
 
 Lines to gain lock as a percentage of the frame (psd lines): scan type 1, 40; 2, 40; 3, 25; 4, 15; 5, 20. The rules take the DCB clock as 250 MHz divided by 8 and by the `ODY_DCBClockSpeed` power of two for these words, and as 266 MHz for the divider choice itself; which is right is **unknown**.
 
-Other words in the same load: `ODY_VTG_Control` (0x2481) is 0x1f0 plus a frame-reset delay in bits 21:9; the rules export a second form, `VTG_Control_mask`, whose delay is the frame length minus (pattern-detect delay of 4 to 8 lines, plus 2, plus the vertical sync lines), the line count after which the generator restarts its frame when locked. On the external-sync path the loader ORs 0x42 into word 28 before the store, and it sets bit 1 when a framelock target is active ([README.md](README.md#the-order-of-one-mode-set) steps 11 and 12).
+Other words in the same load: `ODY_VTG_Control` (0x2481) is 0x1f0 plus a frame-reset delay in bits 21:9 (zero in all 71 shipped files, whose word is 496); the rules export a second form, `VTG_Control_mask`, whose delay is the frame length minus (pattern-detect delay of 4 to 8 lines, plus 2, plus the vertical sync lines), the line count after which the generator restarts its frame when locked. On the external-sync path the loader ORs 0x42 into word 28 before the store ([README.md](README.md#the-order-of-one-mode-set) steps 11 and 12), and the X module sets bit 1 when a framelock target is active ([the builder table](README.md#the-320-byte-structure-builder-in-the-x-module), word 28).
 
 ### 1.5 Genlock and framelock in software
 
