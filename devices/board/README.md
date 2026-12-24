@@ -29,7 +29,7 @@ Grades follow the labels line above. Octane and Octane2 are IP30, Fuel and Tezro
 | 31:30 | SDRAM size code | +252 (MB) | 0 -> 32, 1 -> 64, 2 -> 128, 3 -> 33 | **established** (`odsy_init.o` `.text` 0xbdc to 0xc18, with the value stores at 0xc98 to 0xcbc) |
 | 29 | SDRAM banks | +260 | 0 -> 2, 1 -> 4 | **established** (same routine, 0xc38 to 0xc5c, with the 2-bank store at 0xcac) |
 | 28 | CAS latency | +256 | 1 -> 2, 0 -> 3 | **established** (same routine, 0xc18 to 0xc38, with the latency-2 store at 0xca4) |
-| 27:24 | board type nibble (the printed revision and variant derive from it; whether the strap is a revision, a product variant or an option strap is **unknown**) | +292 | raw nibble; 0 selects the first clock part, 1 or more the second (`display/README.md`, clock parts) | nibble and its store at 0xbf8 **established**; the link to the clock part is **inferred** (below) |
+| 27:24 | board type nibble (the IP35 PROM prints it as "Board version"; the Buzz revision and variant come from +0x04, not from here; whether the nibble is a revision, a product variant or an option strap is **unknown**) | +292 | raw nibble; 0 selects the first clock part, 1 or more the second (`display/README.md`, clock parts) | nibble and its store at 0xbf8 **established**; the link to the clock part is **inferred** (below) |
 
 Grade covers the bit positions and the decoded values read from the kernel's attach code. What each field means on the board is graded separately in the paragraphs that follow.
 
@@ -107,7 +107,7 @@ Labels here are **established (published)** unless marked: an SGI manual says it
 
 - **Board sizes and texture share.** V6 and V10 carry 32 MB of which up to 8 MB can be texture; V8 and V12 carry 128 MB of which up to 104 MB can be texture (the Octane2 datasheet p. 4, the Fuel datasheet p. 2 and the May 2001 product table agree; the datasheets are the only manual-grade source for the 8 MB figure, and the porting guide gives the 32 and 128 MB sizes and "up to 104 MB" but no 8 MB figure; the [texture page](../texture/README.md#texture-memory-on-each-board-kind-and-paging) repeats this). The Fuel datasheet gives 80 MB of texture on a V12 when the dual channel option is used; the reason is **unknown**, and **inferred** to be that the second output takes board memory. **Test:** compare an `odydiags -getinfo` or `gfxinfo` dump from a dual-channel V12 with one from a single-channel V12 for the reported texture memory, and look for a dual-channel memory split in the diagnostic reference (108-0314-003). The strap word's size field ([The strap word](#the-strap-word-at-board-0x106c)) is the only software view of the 32 versus 128 MB split; the guides add no organisation.
 - **Second source for the strap decode.** An `odydiags -getinfo` sample from a V12 reads "buzz revision is 10", 128 MB, 4 banks, CAS latency 3, board version 1 and PB&J version 1 (108-0314-003 p. 23). Those are the fields of the decode above: 128 MB is size code 2, 4 banks is bit 29, latency 3 is bit 28 clear, and raw type 10 falls in the 9-to-15 row (value 2, variant flag 1). **inferred** that `gfxinit` prints it as BUZZ B.1, from its letter and number rule in `pbj/README.md`.
-- **Tile arithmetic.** 32 MB is more than 65,000 tiles in the diagnostic's address-unique test (p. 16). Exactly 65,536 tiles of 512 bytes, a 16 x 16-pixel tile at 2 bytes per pixel, is the same figure and the tile of the memory manager above (**inferred**; the text does not give the tile size). The same pages say a tile is 16 pixels wide and strides are counted in tiles (Table 7, p. 31).
+- **Tile arithmetic.** 32 MB is more than 65,000 tiles in the diagnostic's address-unique test (p. 16). Exactly 65,536 tiles of 512 bytes, a 16 x 16-pixel tile at 2 bytes per pixel, is the same figure and the tile of the [memory manager](memory-layout.md#units) (**inferred**; the text does not give the tile size). The same pages say a tile is 16 pixels wide and strides are counted in tiles (Table 7, p. 31).
 - **Memory chips.** Chips are numbered 0 to 15 for diagnostic software and named by bank and letter ("SDRAM Bank 2_A"); a 4-byte pixel has components 0 and 1 in one chip and components 2 and 3 in another (pp. 31 and 35). Chip width, count per board and the address map are still **unknown** (same settling test as the memory organisation item in the strap section above: a legible board photograph and the chip's datasheet).
 - **Ports.** A V6, V8, V10 or V12 board on an Octane2 has a 13W3 monitor port with a DDC variant, a genlock port, a StereoView port and a swap-ready port (007-4210-003 pp. 30-33). Fuel and Tezro boards have one DVI-I port with analog and digital video instead, plus the same three small ports (007-4480-001 p. 35, 007-4643-003 p. 32); the swap-ready feature is "not functional at this time" on the Fuel. A V12 in a V-brick has two DVI-I ports, a blocked 13W3 connector, genlock, swap-ready and stereo (007-4264-002 pp. 56-57). The dual channel option is a daughterboard under the main board that adds two DVI-I ports (007-4209-003; 007-4480-001 p. 35).
 - **Host requirements.** V10 and V12 need a Crossbow of revision 1.4 or later; the power supply must be part 060-0035-00x for an Octane taking its first VPro; V6 and V8 need PROM 4.0 and V10 and V12 PROM 4.5 (007-4210-003 pp. 2-6). IRIX 6.5.8 is the first release to name VPro support (007-3897-007).
@@ -224,18 +224,19 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 43af3b5e1646 on 2026-12-21: 12 gaps fixed, 12 hardware-only, 14 model approximations listed below.
-- Bit 24 of +0x106c: the model sets it for every product and never presents size code 3; this page says only what the shipped code reads.
+Last read at 8d172eb6eb07 on 2026-12-24: 9 gaps fixed, 16 hardware-only, 15 model approximations listed below.
+- Strap bits 27:24 are 1 (bit 24 set) for every product, measured only on one V12, and size code 3 is never presented.
 - +0x106c bits 15:7: the model clamps at 0x1ff, but the input FIFO is 256 doublewords.
-- +0x1064: the model reads `0x10030000` (bit 28 set, bits 14 and 7 clear); the one measured read is `0x00034080` at the PROM monitor, before the kernel starts.
-- Low-water mark: the model uses 16 words and the guest-written +0x6b2; the driver programs +0x6b3 = 24144 and +0x6b2 = 32192.
-- +0x10d8: the model aliases it to the +0x10dc NIC slot and invents the serial and record layout; this page lists no shipped reader of +0x10d8.
-- NIC identity: the model answers the Octane identity record on Fuel, Tezro and Onyx350, where IP35 reads the L1 board record, not the NIC register.
-- Revision and aperture: the model fixes the revision word (A = 2, B = 10, against the measured `0xac013047` for V12) and maps 0x410000 where the kernel maps 0x401000.
-- Routing: a flag latched before +0x1044, +0x104c and +0x1054 are all nonzero is never sent afterwards, where interrupts-fifo-reset.md says a model should hold it; the flag source sends a clear packet when the masked flag falls, which this page leaves unknown.
-- Interrupts: the model never raises the error source (+0x34, +0x3c), fires the retrace source every frame once routed whatever the mask, and lets bits 18:16 of +0x1044 gate nothing.
-- Unmodelled registers: six system-block words, seven context-save words and the window at 0x120000 read zero and drop stores; a store at command port +4, the lane the little-endian advice in fifo-ports-and-credits.md uses, is also dropped.
-- Reset: any store of 0x200 or 0x16d to +0x100c resets the whole board, clears memory and sets the flags to 0x200; this page leaves what a pulse clears unknown.
+- +0x1064: the model's idle value is `0x10030000`; the one measured read is `0x00034080` at the PROM monitor, before the kernel starts.
+- Water marks: the model raises flag 9 below 16 words (not at the 24144 the driver sends with command 0x6b3) and uses the 0x6b2 word for flag 25.
+- +0x10d8 and +0x10dc are aliases of one NIC slot, with an invented serial and record layout; this page lists no shipped reader of +0x10d8.
+- NIC identity: the one-wire record names the Octane board on every host, and IP35's L1 record for component 2 is absent unless supplied (reply -104).
+- Widget revision: each product's nibble is a model choice; only V12's `0xac013047` is measured.
+- Routing: a source raised before +0x1044, +0x104c and +0x1054 are all nonzero is lost (this page says to hold it), and the flag source sends a clear packet when the masked flag falls.
+- Interrupts: the model never raises the error source (+0x34, +0x3c), and bits 18:16 of +0x1044 gate nothing.
+- Flow words: +0x1070 reads `0x0001c000` and +0x1074 reads 0 at reset, though the PROM's `0x0001c000` print is of the +0x1074 word (**inferred** from its table's slot pairing); +0x107c is plain storage.
+- Unlisted offsets (+0x5c, +0x105c, +0x1084, +0x108c, +0x109c, +0x10a4, +0x10ac, +0x4014, +0x4044 to +0x405c, +0x120000, and command port +4) read zero and drop stores, per the model's manual page.
+- Reset: any store of 0x200 or 0x16d to +0x100c resets the whole board and clears memory; the manual page also says IRIX writes 0 after 0x200, where the IP30 driver zeroes only its shadow.
 - Command FIFO: the model queues 64K stores of any width and returns a credit when the queue takes the store, where this page infers 256 entries of 64 bits.
-- Memory order: tiles are stored row-major, pixels row-major inside a tile, and addresses wrap at the end of memory; this page does not say.
-- Memory controller word: the model stores and logs the word and reads zero.
+- Memory order: tiles and pixels are row-major and addresses wrap at the end of memory; the board's layout is unknown.
+- Memory controller word +0x1004: write-only, stored and logged with no effect.
