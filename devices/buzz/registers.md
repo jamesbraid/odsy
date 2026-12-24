@@ -1,7 +1,7 @@
 <!-- generated from devices/buzz/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 f8a1232cd4f8fe07623b0d668a96b61cb3e4bf7865f6b0cbedae54d39e8a82e4 -->
+<!-- input sha256 8d77b4e4b027ea54958f72007094139675215933738d7c04b8412b5905ead0be -->
 
 # VPro (Odyssey) "Buzz" graphics ASIC: command and image
 
@@ -396,7 +396,7 @@ Write header type code (bits 8:5).
 | `CMD_PRECLIP_DEPTH_FLAGS` | 0x10451 | established | odsy binary analysis of the shipped GL library and kernel command senders | formerly CMD_BLK_051. bit 0 and bit 1 are set from the vertex pre-clip class and a reversed depth range (roles inferred); one operand |
 | `CMD_PRIM_BEGIN` | 0x14400 | established | odsy binary analysis of the shipped GL library and kernel command senders | bit 14 set, id 0, one operand: the primitive type |
 | `CMD_PRIM_END` | 0x14001 | established | odsy binary analysis of the shipped GL library and kernel command senders | no operand |
-| `CMD_RANGE_BLOCK` | 0x10854 | established | odsy binary analysis of the shipped GL library and kernel command senders | word; two operands, the lowest and highest byte addresses of board memory that writes other than the command FIFO may reach (an early IRIX standalone driver calls it a memory-protect command). IRIX 6.5.30 sends the pair below at start-up, which leaves no region below the bottom; what that asks of the board is unknown |
+| `CMD_RANGE_BLOCK` | 0x10854 | established | odsy binary analysis of the shipped GL library and kernel command senders | word; two operands, the lowest and highest byte addresses of board memory that writes other than the command FIFO may reach (an early IRIX standalone driver calls it a memory-protect command). The last IRIX release sends the pair below at start-up, which leaves no region below the bottom; what that asks of the board is unknown |
 | `CMD_RASTER_ENABLE` | 0x10404 | established | odsy binary analysis of the shipped GL library and kernel command senders | one operand, section 9 bits below |
 | `CMD_RECT_COPY` | 0x11453 | established | odsy binary analysis of the shipped GL library and kernel command senders | five operands, sent ahead of a rectangle copy |
 | `CMD_REGION_BLOCK_0` | 0x13c28 | established | odsy binary analysis of the shipped GL library and kernel command senders | sixteen operands |

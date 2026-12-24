@@ -476,7 +476,7 @@ CMD_POSTFILTER_SET_3 = { value = 0x12033, grade = "established", doc = "formerly
 CMD_POSTFILTER_SCALE_BIAS = { value = 0x1083d, grade = "established", doc = "formerly CMD_POSTFILTER_M3. two operands, identity scale 0x1000 and bias 0 by default" }
 CMD_PRIM_BEGIN = { value = 0x14400, grade = "established", doc = "bit 14 set, id 0, one operand: the primitive type" }
 CMD_PRIM_END = { value = 0x14001, grade = "established", doc = "no operand" }
-CMD_RANGE_BLOCK = { value = 0x10854, grade = "established", doc = "word; two operands, the lowest and highest byte addresses of board memory that writes other than the command FIFO may reach (an early IRIX standalone driver calls it a memory-protect command). IRIX 6.5.30 sends the pair below at start-up, which leaves no region below the bottom; what that asks of the board is unknown" }
+CMD_RANGE_BLOCK = { value = 0x10854, grade = "established", doc = "word; two operands, the lowest and highest byte addresses of board memory that writes other than the command FIFO may reach (an early IRIX standalone driver calls it a memory-protect command). The last IRIX release sends the pair below at start-up, which leaves no region below the bottom; what that asks of the board is unknown" }
 CMD_RASTER_ENABLE = { value = 0x10404, grade = "established", doc = "one operand, section 9 bits below" }
 CMD_RECT_COPY = { value = 0x11453, grade = "established", doc = "five operands, sent ahead of a rectangle copy" }
 CMD_REGION_BLOCK_0 = { value = 0x13c28, grade = "established", doc = "sixteen operands" }

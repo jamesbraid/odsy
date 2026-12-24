@@ -1,7 +1,7 @@
 // @generated from devices/buzz/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 f8a1232cd4f8fe07623b0d668a96b61cb3e4bf7865f6b0cbedae54d39e8a82e4
+// input sha256 8d77b4e4b027ea54958f72007094139675215933738d7c04b8412b5905ead0be
 // VPro (Odyssey) "Buzz" graphics ASIC: command and image
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
