@@ -300,3 +300,33 @@ The text always starts `VPRO/`. The shipped boards the repository documents read
 - **GLX.** `libGL.so` carries the GLX version string "1.3 Irix 6.5" and the extension names `GLX_ARB_get_proc_address`, `GLX_EXT_import_context`, `_visual_info`, `_visual_rating`, `GLX_SGI_make_current_read`, `_swap_control`, `_video_sync`, `GLX_SGIS_color_range`, `_multisample`, `GLX_SGIX_fbconfig`, `_fbconfig_float`, `_hyperpipe`, `_pbuffer`, `_swap_barrier`, `_swap_group`, `_video_resize` and `_video_source`.
 - **Accumulation.** An accumulation depth of 16 is the host float buffer and 24 the board-resident one ([libglcore-odyssey-reads.md](libglcore-odyssey-reads.md), `__glOdysseyInitAccum`).
 - **Frame-buffer depths the X module offers.** 8 and 16 only (table at 0x01738240 of `odyssey.so`), with accumulation type 0 or 1 ([board.md](../../devices/board/README.md), [published-sources.md](../../references/documents/published-sources.md) first two leads).
+
+## Selection as the Discreet desktop pick uses it
+
+The clip pick behind the desktop's Export Image, Name, Cut and Colour Correct in Discreet Flame 9.5.1
+(`flame_IRIX_6.5_64`) and Inferno 6.2.5 (`inferno_IRIX_6.5_n32`) is OpenGL selection. Addresses are in those
+two executables; `Reel::pick` is the name in their dynamic symbol tables.
+
+**Established** (Flame `Reel::pick` 0x1102c840, read whole): the routine calls `glSelectBuffer` with 100 words,
+`glRenderMode(GL_SELECT)` (0x1c02), `glInitNames` and `glPushName(-1)`; sets a pick volume one pixel square at
+the pointer (`GraphicsPick` 0x110da840, through `gluPickMatrix`); enables the scissor test on the reel; redraws
+the reel's clips; and calls `glRenderMode(GL_RENDER)`. The names are the clip's index on the reel, a frame name
+and a zone, 100 for the frame image and 101 to 105 for the items drawn over it. A zero hit count makes the
+routine store -1 and return false. Any other count makes it return the three names of the first record (buffer
+words 3, 4 and 5); it reads no depth, and no pixel, stencil or overlay plane. **Inferred** for Inferno
+(`Reel::pick` 0x10d06800): the same GL calls and record words; only those parts of the routine were read.
+
+**Established** (Flame 0x11001248) and **inferred** (Inferno 0x10ccd76c, read at its calls): the reel's click
+handler drops a miss without a message and treats the click as a drag of the reel (`Reel::pointerCB`). On a hit
+in zone 100 it hands the clip to `DesktopHotSpot` (Flame 0x10ff7140, Inferno 0x10cc4100), which runs the
+desktop mode in force; if that returns zero the click is dropped the same way. **Inferred:** this handler is
+the one behind the applications' `Reel(n)` log line.
+
+**No board operation decides the hit on VPro.** **Established** (`IP30ODSY32/libGLcore.so` 6.5.30, `__glOdyim_RenderMode` 0xd96f780 and
+`__glOdysseyValidateDispatchTable` 0xd970d30): entering
+`GL_SELECT`, `__glOdysseyValidateDispatchTable` fills the context's dispatch table from the block the library
+keeps for every mode other than render, which [the Odyssey reads](libglcore-odyssey-reads.md) identify as the
+all-software table (`__glSoftim_*`), and `__glOdyim_RenderMode` then puts `__glTRim_Begin`, `__glTRim_End` and
+the `__glTRim_` vertex entries in front of it unless `GL_ODY_STANDARD_SELECTION` is set. **Inferred:** hits are
+therefore computed by the host processor, with no framebuffer or feedback readback from the board; not every
+routine on that path has been read.
