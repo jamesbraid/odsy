@@ -94,7 +94,7 @@
  * range 0x220000-0x23ffff and the write range from 0x400000 and shows
  * 0x222580 reading and 0x402580 writing back-end register 0x2580, which
  * counts one byte an address; the driver code above uses 8-byte slots
- * (0x2580 reads at 0x232c00). unknown which unit the document's example
+ * (0x2580's value word is at 0x232c04). unknown which unit the document's example
  * means (a notation shortcut is inferred); would be settled by a diagnostic
  * transcript that shows a register read at its raw offset. */
 #define PBJ_READ_BASE              0x220000u /* established */
