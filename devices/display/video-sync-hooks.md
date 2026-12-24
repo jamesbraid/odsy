@@ -38,7 +38,7 @@ All **established** by reading the named routines, objdump-checked where marked 
 
 ### 1.3 Timing generator outputs
 
-The format compiler's board rules (`usr/gfx/ucode/vfc/rules/VPro_Board.def`, shipped with the install) wire the timing generator's 21 outputs to named signals (the compiler adds two internal dummy signals) and give each one's timing in every compiled `.vfo` file. **established** as the rules. The compiled tables carry the A14 to A20 edges as bits 0 to 6 of each timed entry's low byte, matching the rules' times in `1920x1200_30f.vfo` and the `VINT` and `SWP_RDY_LCK` pulses in all 71 files (**established**, arithmetic: [retrace-field-or-frame.md](../../software/kernel/ip30/readings/retrace-field-or-frame.md) section 3a). B7 to B13 and C0 to C6 are not in the low byte and are not decoded.
+The format compiler's board rules (`usr/gfx/ucode/vfc/rules/VPro_Board.def`, shipped with the install) wire the timing generator's 21 outputs to named signals (the compiler adds two internal dummy signals) and give each one's timing in every compiled `.vfo` file. **established** as the rules. The compiled tables carry the A14 to A20 edges as bits 0 to 6 of each timed entry's low byte, matching the rules' times in `1920x1200_30f.vfo` and the `VINT` and `SWP_RDY_LCK` pulses in all 71 files (**established**, arithmetic: [retrace-field-or-frame.md](../../software/kernel/ip30/readings/retrace-field-or-frame.md) section 3a). B7 to B13 and C0 to C6 are in the line table's event entries ([README.md](README.md#which-signal-a-line-table-low-byte-bit-drives)).
 
 | Output | Signal | Timing the rules produce |
 |---|---|---|

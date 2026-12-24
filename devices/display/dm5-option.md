@@ -21,7 +21,7 @@ The kernel turns it into this message, to the slave at I2C address 0x77 (bytes 0
 
 ## 3. What the X module sends
 
-**Established** (`odsyLoadDenali..NC`, as read; "pairs" are the high and the low byte of one word of the combination block, each as its own payload word; m is the block's word at +0x1484, the SD branch is taken when m is 12 or 13, which the page reads as the standard-definition pair, inferred: see Unknown). Ten requests, in this order:
+**Established** (`odsyLoadDenali..NC`, as read; "pairs" are the high and the low byte of one word of the combination block, each as its own payload word; m is the block's word at +0x1484, the SD branch is taken when m is 12 or 13, the two standard-definition formats of the table below). Ten requests, in this order:
 
 | # | Command byte | Payload words | SD differences |
 |---|---|---|---|
@@ -37,6 +37,20 @@ The kernel turns it into this message, to the slave at I2C address 0x77 (bytes 0
 | 10 | 0x98 | 14 words: the pairs of block words +0x14a4 to +0x14b8 (the same pairs as request 3), then block words +0x14bc and +0x14c0 | same |
 
 A failure of any request prints "odsy I2C sendbytes platform param: ioctl failed. command = 0x%x retval = %d" and ends the routine; the routine then copies the block's rectangle, sync and gamma words into the head table. Two other routines use the chip: `odsySetChannelInputRectangle..IC` (0x156f690) sends command byte 0xa9 with the four pair words, and the screen control 11 in `odsySetCntrl..ID` (0x16a56d0) sends 0x9b with one word, 1 or 0, for blanking ([odyssey-so-reads.md](../../software/xsgi/odyssey-so-reads.md)). The word values are **established** as above; which block words are the format timings and which the pixel clock is **inferred** from the 14-byte info block having the same size as the one the InfiniteReality firmware builds.
+
+**Established** (`usr/gfx/dmconf`, sha256 `c575ec8d95fcd01d2febfb0851b9bcacabb66e2882b983ac61976d130a516ae7`; the string-to-number routine at 0x1000d880, its caller at 0x1000e234, and `vfcModifyDmxCombination` at 0x10010260). The `format=` string of the graphics-to-video output becomes the parsed command's word +0x16c4, and `vfcModifyDmxCombination` copies it to block word +0x1484. So m is:
+
+| m | `format=` | m | `format=` |
+|---|---|---|---|
+| 1 | `1080I_5994` | 8 | `1080P_25` |
+| 2 | `1080I_60` | 9 | `1080PsF_2398` |
+| 3 | `1080I_50` | 10 | `1080PsF_24` |
+| 4 | `720P_5994` | 12 | `525I_5994` |
+| 5 | `720P_60` | 13 | `625I_50` |
+| 6 | `1080P_2398` | 14 | `1080P_2997` |
+| 7 | `1080P_24` | 15 | `1080P_30` |
+
+No string gives 11, and the menu's 1080psf 25 has no command-line spelling in this binary.
 
 ## 4. The same command set on the InfiniteReality side
 
@@ -54,5 +68,4 @@ A failure of any request prints "odsy I2C sendbytes platform param: ioctl failed
 |---|---|
 | What each command byte does in the VBOB; the meaning of the +0x14a4 to +0x14c0 block words | the VBOB operating firmware (not in any held package) or a bus capture |
 | What the option card clock part's registers 0 and 5 select | the card's schematic or a capture of the two-wire port |
-| The mapping from `dmconf`'s twelve formats to m (which values 12 and 13 are is read as the SD pair) | how `vfcParseCommand` (`usr/gfx/dmconf` 0x1000e950) turns a `format=` value into the parsed command's word +0x16c4, which `vfcModifyDmxCombination` (0x10010260) copies to block word +0x1484 ([usr-gfx-dmconf.md](../../software/userland/readings/usr-gfx-dmconf.md)). The menu's `doDenaliFormat*` handlers do not set it: they are empty (0x1000b0d0 to 0x1000b30c) or only call `VkUnimplemented` |
 | Which VBOB firmware answers the presence message, and what the 5-to-10 length rule is for | the VBOB firmware |
