@@ -1,7 +1,7 @@
 """generated from devices/buzz/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 6f05a21bdc088f8c4ba4347c73450a2d04b8eaf452e4a76a85aa2e1f6995977a
+input sha256 e3c1a5c12420f3b99d9959b8049313f018a17a602b965ac2164f5b8016b42458
 VPro (Odyssey) "Buzz" graphics ASIC: command and image"""
 
 UNIT = 'buzz'
