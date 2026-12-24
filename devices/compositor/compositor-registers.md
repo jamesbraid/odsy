@@ -117,7 +117,7 @@ The register numbers, access directions and non-zero defaults of this table, exc
 
 ### CHIC register table (chip address bytes 0xd4 / 0xd5)
 
-13 named registers of 257 records.
+13 named records of 257: 11 registers and 2 dummy entries (see the note below the table).
 
 | Register | Number | Label | Code | Reading of the code | Default value |
 |---|---|---|---|---|---|

@@ -46,3 +46,11 @@ Also searched as: compositor, CCX, CTX, CHIC, Stingray, STINGRAY, USB compositor
 | board wiring | [where it sits and how it is reached](compositor-behaviour.md#where-it-sits-and-how-it-is-reached) and [what the published user's guides say](compositor-behaviour.md#what-the-published-users-guides-say) (DVI, USB, swap-ready and genlock connectors) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 8d172eb6eb07 on 2026-12-24: 7 gaps fixed, 7 hardware-only, 3 model approximations listed below.
+
+- The model has no compositor, so a refused address byte (status bit 8 set on `0xaa` and `0xab` only) stands in for the unknown wire behaviour of an absent board. Partial: whether a real board refuses the address byte, floats high or stalls the engine.
+- Every other I2C transfer acknowledges and reads zero, so the identity store (`0x52`), the option card (`0x1f`) and the flash controller (`0xd4`) answer zero.
+- No compositor register file, so reset values, wire byte order and register `0x57` above bits 31:28 and 1:0 are not modelled. Partial: reset values, the wire byte order and the upper bits of `0x57`.
