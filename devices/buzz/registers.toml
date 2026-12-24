@@ -476,7 +476,7 @@ CMD_POSTFILTER_SET_3 = { value = 0x12033, grade = "established", doc = "formerly
 CMD_POSTFILTER_SCALE_BIAS = { value = 0x1083d, grade = "established", doc = "formerly CMD_POSTFILTER_M3. two operands, identity scale 0x1000 and bias 0 by default" }
 CMD_PRIM_BEGIN = { value = 0x14400, grade = "established", doc = "bit 14 set, id 0, one operand: the primitive type" }
 CMD_PRIM_END = { value = 0x14001, grade = "established", doc = "no operand" }
-CMD_RANGE_BLOCK = { value = 0x10854, grade = "established", doc = "word; two operands. The operands sent at start-up are the pair below; the reading as the bounds of a range is inferred from the values alone" }
+CMD_RANGE_BLOCK = { value = 0x10854, grade = "established", doc = "word; two operands, the lowest and highest byte addresses of board memory that writes other than the command FIFO may reach (the IRIX 6.5.7 standalone driver names it a memory-protect command). IRIX 6.5.30 sends the pair below at start-up, which leaves no region below the bottom; what that asks of the board is unknown" }
 CMD_RASTER_ENABLE = { value = 0x10404, grade = "established", doc = "one operand, section 9 bits below" }
 CMD_RECT_COPY = { value = 0x11453, grade = "established", doc = "five operands, sent ahead of a rectangle copy" }
 CMD_REGION_BLOCK_0 = { value = 0x13c28, grade = "established", doc = "sixteen operands" }
@@ -485,7 +485,7 @@ CMD_REGION_BLOCK_2 = { value = 0x13c2a, grade = "established", doc = "sixteen op
 CMD_REGION_BLOCK_3 = { value = 0x13c2b, grade = "established", doc = "sixteen operands" }
 CMD_REGION_ONE_BLOCK = { value = 0x13c38, grade = "established", doc = "sixteen operands" }
 CMD_SCREEN_MASK = { value = 0x1204b, grade = "established", doc = "word; eight operands: four min/max pairs, x in 23:12 and y in 11:0, role inferred" }
-CMD_STIPPLE_MODE = { value = 0x1043f, grade = "established", doc = "word; the operand's meaning is unknown" }
+CMD_STIPPLE_MODE = { value = 0x1043f, grade = "established", doc = "word; one operand naming the row layout of the pattern in blocks 0x04e and 0x04f: 6 is 2 bytes a row and 64 rows, 4 is 4 bytes and 32 rows, 5 is 8 bytes and 16 rows, as the X module picks by bitmap width (the kernel textport sends 6). Bit 4 is a separate flag, inferred to paint the background where a pattern bit is 0. The board's reading of the field is inferred from these senders" }
 CMD_STIPPLE_ROWS_HI = { value = 0x13c4e, grade = "established", doc = "sixteen operands: rows 31 down to 16 of the 32 by 32 polygon stipple" }
 CMD_STIPPLE_ROWS_LO = { value = 0x13c4f, grade = "established", doc = "sixteen operands: rows 15 down to 0" }
 CMD_TAG_WRITEBACK = { value = 0x10a5a, grade = "established", doc = "word (block 0x25a, count 2); two operands: a host location (the record word at 5840 ORed with 0x8000, or a halfword index) and a 16-bit tag, 0x5a00 or an 8-bit value for the DMA completion tag. That the board writes the tag to that location is inferred (the host-write fence, README section 14)" }

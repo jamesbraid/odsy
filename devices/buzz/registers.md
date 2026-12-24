@@ -1,7 +1,7 @@
 <!-- generated from devices/buzz/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 6f05a21bdc088f8c4ba4347c73450a2d04b8eaf452e4a76a85aa2e1f6995977a -->
+<!-- input sha256 e3c1a5c12420f3b99d9959b8049313f018a17a602b965ac2164f5b8016b42458 -->
 
 # VPro (Odyssey) "Buzz" graphics ASIC: command and image
 
@@ -396,7 +396,7 @@ Write header type code (bits 8:5).
 | `CMD_PRECLIP_DEPTH_FLAGS` | 0x10451 | established | odsy binary analysis of the shipped GL library and kernel command senders | formerly CMD_BLK_051. bit 0 and bit 1 are set from the vertex pre-clip class and a reversed depth range (roles inferred); one operand |
 | `CMD_PRIM_BEGIN` | 0x14400 | established | odsy binary analysis of the shipped GL library and kernel command senders | bit 14 set, id 0, one operand: the primitive type |
 | `CMD_PRIM_END` | 0x14001 | established | odsy binary analysis of the shipped GL library and kernel command senders | no operand |
-| `CMD_RANGE_BLOCK` | 0x10854 | established | odsy binary analysis of the shipped GL library and kernel command senders | word; two operands. The operands sent at start-up are the pair below; the reading as the bounds of a range is inferred from the values alone |
+| `CMD_RANGE_BLOCK` | 0x10854 | established | odsy binary analysis of the shipped GL library and kernel command senders | word; two operands, the lowest and highest byte addresses of board memory that writes other than the command FIFO may reach (the IRIX 6.5.7 standalone driver names it a memory-protect command). IRIX 6.5.30 sends the pair below at start-up, which leaves no region below the bottom; what that asks of the board is unknown |
 | `CMD_RASTER_ENABLE` | 0x10404 | established | odsy binary analysis of the shipped GL library and kernel command senders | one operand, section 9 bits below |
 | `CMD_RECT_COPY` | 0x11453 | established | odsy binary analysis of the shipped GL library and kernel command senders | five operands, sent ahead of a rectangle copy |
 | `CMD_REGION_BLOCK_0` | 0x13c28 | established | odsy binary analysis of the shipped GL library and kernel command senders | sixteen operands |
@@ -406,7 +406,7 @@ Write header type code (bits 8:5).
 | `CMD_REGION_ONE_BLOCK` | 0x13c38 | established | odsy binary analysis of the shipped GL library and kernel command senders | sixteen operands |
 | `CMD_SCREEN_MASK` | 0x1204b | established | odsy binary analysis of the shipped GL library and kernel command senders | word; eight operands: four min/max pairs, x in 23:12 and y in 11:0, role inferred |
 | `CMD_STENCIL_CONTROL` | 0x1041f | established | odsy binary analysis of the shipped GL library and kernel command senders | formerly CMD_BLK_01F. stencil control: mask 15:8, reference 7:0, function 27:25, fail, depth-fail and pass operations in 24:22, 21:19 and 18:16 (inferred from shipped software, see Stencil in raster-reference.md); one operand |
-| `CMD_STIPPLE_MODE` | 0x1043f | established | odsy binary analysis of the shipped GL library and kernel command senders | word; the operand's meaning is unknown |
+| `CMD_STIPPLE_MODE` | 0x1043f | established | odsy binary analysis of the shipped GL library and kernel command senders | word; one operand naming the row layout of the pattern in blocks 0x04e and 0x04f: 6 is 2 bytes a row and 64 rows, 4 is 4 bytes and 32 rows, 5 is 8 bytes and 16 rows, as the X module picks by bitmap width (the kernel textport sends 6). Bit 4 is a separate flag, inferred to paint the background where a pattern bit is 0. The board's reading of the field is inferred from these senders |
 | `CMD_STIPPLE_ROWS_HI` | 0x13c4e | established | odsy binary analysis of the shipped GL library and kernel command senders | sixteen operands: rows 31 down to 16 of the 32 by 32 polygon stipple |
 | `CMD_STIPPLE_ROWS_LO` | 0x13c4f | established | odsy binary analysis of the shipped GL library and kernel command senders | sixteen operands: rows 15 down to 0 |
 | `CMD_TAG_WRITEBACK` | 0x10a5a | established | odsy binary analysis of the shipped GL library and kernel command senders | word (block 0x25a, count 2); two operands: a host location (the record word at 5840 ORed with 0x8000, or a halfword index) and a 16-bit tag, 0x5a00 or an 8-bit value for the DMA completion tag. That the board writes the tag to that location is inferred (the host-write fence, README section 14) |
