@@ -1,5 +1,5 @@
 {
-  "checklist_key": "4ebbef67cb155527de2deb1801e075def3049e506fa84ae74583c3fee70a4e37",
+  "checklist_key": "732b9f49ddaf542a0cc382d0bda83b00b68a27c8d460071e365c80d4a170db92",
   "functions_in": [
     {
       "address_unknown": 0,
@@ -3998,24 +3998,24 @@
       "audited_sample": 8,
       "done": 57,
       "grades": {
-        "located": 8,
-        "named-only": 2,
+        "located": 9,
+        "named-only": 1,
         "no-software-dependency": 0,
         "understood": 57,
         "undocumented": 0
       },
       "out_of_scope": 0,
-      "partial": 8,
+      "partial": 9,
       "pct_done": "85.1",
       "pct_mentioned": "100.0",
-      "pct_partial_or_done": "97.0",
+      "pct_partial_or_done": "98.5",
       "reused": 0,
       "rows": 67,
       "table": "mmio",
       "templated": 0,
-      "to_do": 2,
+      "to_do": 1,
       "understood_distinct": 57,
-      "understood_with_open": 6,
+      "understood_with_open": 7,
       "unresolved_sites": 56
     },
     {
@@ -4041,7 +4041,7 @@
       "templated": 0,
       "to_do": 1,
       "understood_distinct": 255,
-      "understood_with_open": 38
+      "understood_with_open": 37
     },
     {
       "audited_date": "2026-10-29",

@@ -22,7 +22,7 @@
 {"doc":"devices/board/board-registers.md#system-block-0x1000-to-0x10d4","grade":"understood","row":21,"section":"System block (0x1000 to 0x10d4)","state":"Done"}
 {"doc":"devices/board/board-registers.md#system-block-0x1000-to-0x10d4","grade":"understood","row":22,"section":"System block (0x1000 to 0x10d4)","state":"Done"}
 {"doc":"devices/board/board-registers.md#system-block-0x1000-to-0x10d4","grade":"understood","row":23,"section":"System block (0x1000 to 0x10d4)","state":"Done"}
-{"doc":"software/kernel/driver-functions.md#kernel-driver-functions-one-entry-each","grade":"named-only","row":24,"section":"Kernel driver functions, one entry each","state":"To do"}
+{"doc":"devices/board/README.md#cold-read","grade":"named-only","row":24,"section":"Cold read","state":"To do"}
 {"doc":"devices/board/board-registers.md#system-block-0x1000-to-0x10d4","grade":"located","row":25,"section":"System block (0x1000 to 0x10d4)","state":"Partial"}
 {"doc":"devices/board/board-registers.md#system-block-0x1000-to-0x10d4","grade":"located","row":26,"section":"System block (0x1000 to 0x10d4)","state":"Partial"}
 {"doc":"devices/board/board-registers.md#system-block-0x1000-to-0x10d4","grade":"located","row":27,"section":"System block (0x1000 to 0x10d4)","state":"Partial"}
@@ -40,7 +40,7 @@
 {"doc":"devices/board/board-registers.md#context-save-and-statistics-group-0x4000-to-0x405c","grade":"understood","row":39,"section":"Context-save and statistics group (0x4000 to 0x405c)","state":"Done"}
 {"doc":"devices/board/board-registers.md#context-save-and-statistics-group-0x4000-to-0x405c","grade":"understood","row":40,"section":"Context-save and statistics group (0x4000 to 0x405c)","state":"Done"}
 {"doc":"devices/board/board-registers.md#context-save-and-statistics-group-0x4000-to-0x405c","grade":"understood","row":41,"section":"Context-save and statistics group (0x4000 to 0x405c)","state":"Done"}
-{"doc":"software/kernel/driver-functions.md#kernel-driver-functions-one-entry-each","grade":"named-only","row":42,"section":"Kernel driver functions, one entry each","state":"To do"}
+{"doc":"devices/board/board-registers.md#context-save-and-statistics-group-0x4000-to-0x405c","grade":"located","row":42,"section":"Context-save and statistics group (0x4000 to 0x405c)","state":"Partial"}
 {"doc":"devices/board/board-registers.md#context-save-and-statistics-group-0x4000-to-0x405c","grade":"located","row":43,"section":"Context-save and statistics group (0x4000 to 0x405c)","state":"Partial"}
 {"doc":"devices/board/board-registers.md#context-save-and-statistics-group-0x4000-to-0x405c","grade":"located","row":44,"section":"Context-save and statistics group (0x4000 to 0x405c)","state":"Partial"}
 {"doc":"devices/board/board-registers.md#fifo-ports-and-windows","grade":"understood","row":45,"section":"FIFO ports and windows","state":"Done"}
